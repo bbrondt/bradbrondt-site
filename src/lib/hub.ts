@@ -67,6 +67,8 @@ export const hubTracking = { metaPixelId: idOf("tracking.meta_pixel_id", hubConf
 export const hubSnippets = { head: hubStr(hubConfig.snippets?.head), bodyStart: hubStr(hubConfig.snippets?.body_start), bodyEnd: hubStr(hubConfig.snippets?.body_end) };
 /** The chat widget embed pasted in the hub (Tracking & code → Chat widget): "" when unset. Loaded at the end of <body>. */
 export const hubBots = { chatWidgetEmbed: hubStr(hubConfig.bots?.chat_widget_embed) };
+/** True when the Workspace embed looks like a HighLevel chat widget (loader script plus a widget id), not some other code. */
+export const hubChatIsWidget = /leadconnectorhq\.com|msgsndr\.com/i.test(hubBots.chatWidgetEmbed) && /data-widget-id\s*=/i.test(hubBots.chatWidgetEmbed);
 /** Live posts in both languages, newest first (the hub's order). Posts without a usable slug, title or body are dropped. */
 const raw = obj(files["../data/hub-posts.json"]).posts;
 const seen = new Set<string>();

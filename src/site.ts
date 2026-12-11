@@ -1,4 +1,4 @@
-import { hubBots } from './lib/hub';
+import { hubChatIsWidget } from './lib/hub';
 
 // One place for the things that change on this site.
 
@@ -49,6 +49,6 @@ export const chatWidgetId = '';
 // contact and a chat CTA with no chat. Fail the build instead.
 if (!STAGING) {
   const missing = (['email', 'phone', 'cityState'] as const).filter((k) => !owner[k]);
-  if (!chatWidgetId && !hubBots.chatWidgetEmbed) missing.push('chat widget (Workspace → Tracking & code)' as never);
+  if (!chatWidgetId && !hubChatIsWidget) missing.push('chat widget (Workspace → Tracking & code)' as never);
   if (missing.length) throw new Error(`site.ts: set ${missing.join(', ')} before turning STAGING off`);
 }

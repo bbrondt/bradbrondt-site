@@ -34,7 +34,7 @@ export const owner = {
   site: 'bradbrondt.com',
   email: '',                      // support email (TODO: Brad)
   phone: '',                      // support phone, as people should dial it (TODO: Brad)
-  cityState: 'Medford Lakes, New Jersey',
+  cityState: '',                  // mailing city and state, as on the A2P registration (TODO: Brad)
   state: 'New Jersey',            // governing law
   lastUpdated: 'December 11, 2026',
 };

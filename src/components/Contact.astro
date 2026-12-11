@@ -1,9 +1,9 @@
 ---
 // Prints one owner contact value, or a visible "needed" marker on staging.
 import { owner, STAGING } from '../site';
-export interface Props { field: 'email' | 'phone' }
+export interface Props { field: 'email' | 'phone' | 'cityState' }
 const { field } = Astro.props;
 const v = owner[field];
 const href = field === 'email' ? `mailto:${v}` : `tel:${v.replace(/[^\d+]/g, '')}`;
 ---
-{v ? <a href={href}>{v}</a> : STAGING ? <mark class="needed">[support {field} needed]</mark> : null}
+{v ? (field === 'cityState' ? v : <a href={href}>{v}</a>) : STAGING ? <mark class="needed">[{field === 'cityState' ? 'mailing city and state' : 'support ' + field} needed]</mark> : null}

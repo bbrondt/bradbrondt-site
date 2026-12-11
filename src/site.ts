@@ -19,14 +19,14 @@ export const videos = {
     captions: '/video/vsl.vtt',
     length: '1:52',
   },
-  // For now (Brad, 2026-12-11, A2P submission): every slot plays the finished 1:22 story video (9:16) until each
+  // For now (Brad, 2026-12-11, A2P submission): every slot plays the styled 1:52 VSL (9:16) until each
   // section's own video is recorded; swap `src` per slot as they come in.
   // Story section: the long video about Brad.
-  story: { src: '/video/story.mp4', poster: '/video/poster.jpg', captions: '/video/story.vtt', label: 'Watch the whole story', ratio: '9:16', script: 'Brad Brondt site: my story (long video)' },
+  story: { src: '/video/vsl.mp4', poster: '/video/vsl-poster.jpg', captions: '/video/vsl.vtt', label: 'Watch my story', ratio: '9:16', script: 'Brad Brondt site: my story (long video)' },
   // One short video per service section (9:16, recorded on the phone).
-  mortgage: { src: '/video/story.mp4', poster: '/video/poster.jpg', captions: '/video/story.vtt', label: 'Watch my story', ratio: '9:16', script: 'Brad Brondt site: buying or refinancing' },
-  pros: { src: '/video/story.mp4', poster: '/video/poster.jpg', captions: '/video/story.vtt', label: 'Watch my story', ratio: '9:16', script: 'Brad Brondt site: loan officers and agents' },
-  local: { src: '/video/story.mp4', poster: '/video/poster.jpg', captions: '/video/story.vtt', label: 'Watch my story', ratio: '9:16', script: 'Brad Brondt site: local service businesses' },
+  mortgage: { src: '/video/vsl.mp4', poster: '/video/vsl-poster.jpg', captions: '/video/vsl.vtt', label: 'Watch my story', ratio: '9:16', script: 'Brad Brondt site: buying or refinancing' },
+  pros: { src: '/video/vsl.mp4', poster: '/video/vsl-poster.jpg', captions: '/video/vsl.vtt', label: 'Watch my story', ratio: '9:16', script: 'Brad Brondt site: loan officers and agents' },
+  local: { src: '/video/vsl.mp4', poster: '/video/vsl-poster.jpg', captions: '/video/vsl.vtt', label: 'Watch my story', ratio: '9:16', script: 'Brad Brondt site: local service businesses' },
 };
 
 // Who runs this site, for the privacy policy, terms and A2P (10DLC) registration.

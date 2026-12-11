@@ -13,11 +13,11 @@ export const videos = {
   // Hero: a silent loop plays until the visitor taps "Watch with sound",
   // then the full video plays with captions.
   hero: {
-    loop: '/video/loop.mp4',
-    full: '/video/story.mp4',
-    poster: '/video/poster.jpg',
-    captions: '/video/story.vtt',
-    length: '1:22',
+    loop: '/video/vsl-loop.mp4',
+    full: '/video/vsl.mp4',
+    poster: '/video/vsl-poster.jpg',
+    captions: '/video/vsl.vtt',
+    length: '1:52',
   },
   // For now (Brad, 2026-12-11, A2P submission): every slot plays the finished 1:22 story video (9:16) until each
   // section's own video is recorded; swap `src` per slot as they come in.

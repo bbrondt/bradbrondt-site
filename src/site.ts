@@ -17,11 +17,28 @@ export const videos = {
     captions: '/video/story.vtt',
     length: '1:22',
   },
-  // Story section: a 16:9 VSL about Brad, under "Built my own."
-  story: {
-    src: '',
-    poster: '',
-    captions: '',
-    label: 'Watch the story',
-  },
+  // Story section: the long video about Brad (16:9).
+  story: { src: '', poster: '', captions: '', label: 'Watch the whole story', ratio: '16:9', script: 'Brad Brondt site: my story (long video)' },
+  // One short video per service section (9:16, recorded on the phone).
+  mortgage: { src: '', poster: '', captions: '', label: 'How my mortgage team works', ratio: '9:16', script: 'Brad Brondt site: buying or refinancing' },
+  pros: { src: '', poster: '', captions: '', label: 'What I built for loan officers and agents', ratio: '9:16', script: 'Brad Brondt site: loan officers and agents' },
+  local: { src: '', poster: '', captions: '', label: 'Custom systems for local businesses', ratio: '9:16', script: 'Brad Brondt site: local service businesses' },
 };
+
+// Who runs this site, for the privacy policy, terms and A2P (10DLC) registration.
+// Brad registers as a sole proprietor, so these must match his A2P registration
+// exactly. An empty value shows a "needed" placeholder on staging.
+export const owner = {
+  name: 'Brad Brondt',            // legal name of the sole proprietor
+  brand: 'Brad Brondt',           // the SMS program / brand name
+  site: 'bradbrondt.com',
+  email: '',                      // support email (TODO: Brad)
+  phone: '',                      // support phone, as people should dial it (TODO: Brad)
+  cityState: 'Medford Lakes, New Jersey',
+  state: 'New Jersey',            // governing law
+  lastUpdated: 'December 11, 2026',
+};
+
+// HighLevel (Cerberus CRM) chat widget. Paste the widget ID from the
+// widget's embed code (data-widget-id="..."). Empty = no widget on the page.
+export const chatWidgetId = '';

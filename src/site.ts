@@ -1,3 +1,5 @@
+import { hubChatIsWidget } from './lib/hub';
+
 // One place for the things that change on this site.
 
 // Staging until bradbrondt.com is pointed here. Flip to false at launch:
@@ -39,14 +41,14 @@ export const owner = {
   lastUpdated: 'December 11, 2026',
 };
 
-// HighLevel (Cerberus CRM) chat widget. Paste the widget ID from the
-// widget's embed code (data-widget-id="..."). Empty = no widget on the page.
+// The chat widget normally comes from the Workspace (Website → Tracking & code →
+// chat widget embed). This ID is only a fallback when the Workspace has none.
 export const chatWidgetId = '';
 
 // Going live without the A2P details would publish policies with no support
 // contact and a chat CTA with no chat. Fail the build instead.
 if (!STAGING) {
   const missing = (['email', 'phone', 'cityState'] as const).filter((k) => !owner[k]);
-  if (!chatWidgetId) missing.push('chatWidgetId' as never);
+  if (!chatWidgetId && !hubChatIsWidget) missing.push('chat widget (Workspace → Tracking & code)' as never);
   if (missing.length) throw new Error(`site.ts: set ${missing.join(', ')} before turning STAGING off`);
 }

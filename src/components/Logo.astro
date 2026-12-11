@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/logo-portrait.png';
+
+export interface Props { size?: number; dark?: boolean }
+const { size = 46, dark = false } = Astro.props;
+---
+
+<span class:list={['logo', { dark }]} style={`--s:${size}px`}>
+  <Image src={portrait} alt="" widths={[size * 2, size * 3]} sizes={`${size}px`} loading="eager" />
+  <span class="word">Brad Brondt<i>.</i></span>
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: calc(var(--s) * .22); }
+  .logo :global(img) { height: var(--s); width: auto; }
+  .word {
+    font-family: var(--poster); font-weight: 900; text-transform: uppercase;
+    font-size: calc(var(--s) * .62); line-height: 1; letter-spacing: .01em; color: var(--ink);
+    padding-top: calc(var(--s) * .12);
+  }
+  .word i { font-style: normal; color: var(--olive); }
+  .dark .word { color: var(--cream); }
+  .dark .word i { color: var(--tan); }
+</style>

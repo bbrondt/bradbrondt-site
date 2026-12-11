@@ -1,0 +1,248 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import talk from '../assets/brad-talk.jpg';
+
+// STAGING: this calendar is a design preview with sample times.
+// Next step: connect it to the personal-brand HighLevel calendar
+// (free-slots + book-appointment through the Cerberus Workspace, or the
+// HighLevel API directly) so these times and bookings are real.
+---
+
+<Base title="Book a call · Brad Brondt" description="Pick a time to see Cerberus CRM, WebinarFuse or Scriptesia with Brad Brondt.">
+  <section class="demo">
+    <div class="wrap demo-inner">
+      <aside class="side">
+        <p class="kicker">Book a call</p>
+        <h1 class="serif">See it running on a <em>real mortgage business.</em></h1>
+        <div class="host">
+          <div class="avatar"><Image src={talk} alt="Brad Brondt" widths={[200]} sizes="72px" /></div>
+          <div>
+            <strong>Brad Brondt</strong>
+            <span>Loan officer since 2009 · NMLS 242550</span>
+          </div>
+        </div>
+        <ol class="agenda">
+          <li><b>What you run now.</b> Your CRM, your lead sources, your follow-up.</li>
+          <li><b>Where leads fall through.</b> We find the gaps first.</li>
+          <li><b>What fits, if anything.</b> A prebuilt system if you’re in mortgage or real estate, or a custom one for your business.</li>
+        </ol>
+        <p class="meta">Video call · I'll send the link after you book</p>
+        <p class="meta">Looking for a mortgage? <a class="link" href="https://thebrondtcookgroup.com" target="_blank" rel="noopener">Talk to my team at The Brondt Cook Group</a>.</p>
+      </aside>
+
+      <div class="booker" id="booker">
+        <div class="step" data-step="1">
+          <div class="cal-head">
+            <h2 class="serif" id="month-label"></h2>
+            <div class="cal-nav">
+              <button type="button" id="prev" aria-label="Previous month">‹</button>
+              <button type="button" id="next" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+          <div class="days" id="days"></div>
+          <div class="times-wrap">
+            <p class="times-label" id="times-label">Pick a day to see open times</p>
+            <div class="times" id="times"></div>
+          </div>
+          <p class="tz">Times shown in <b id="tz"></b></p>
+        </div>
+
+        <form class="step" data-step="2" id="details" hidden>
+          <button type="button" class="back" id="back">← Change time</button>
+          <div class="picked" id="picked"></div>
+          <div class="row">
+            <label>First name<input name="first" required autocomplete="given-name" /></label>
+            <label>Last name<input name="last" required autocomplete="family-name" /></label>
+          </div>
+          <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+          <label>Mobile phone<input name="phone" type="tel" required autocomplete="tel" /></label>
+          <label>What do you do?
+            <select name="role" required>
+              <option value="">Choose one</option>
+              <option>Loan officer</option>
+              <option>Branch manager or team lead</option>
+              <option>Real estate agent</option>
+              <option>Local service business owner</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend>What do you want to see?</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="interest" value="Cerberus CRM" /><span>Cerberus CRM</span></label>
+              <label class="chip"><input type="checkbox" name="interest" value="WebinarFuse" /><span>WebinarFuse</span></label>
+              <label class="chip"><input type="checkbox" name="interest" value="Scriptesia" /><span>Scriptesia</span></label>
+              <label class="chip"><input type="checkbox" name="interest" value="Website" /><span>A website</span></label>
+              <label class="chip"><input type="checkbox" name="interest" value="Custom system" /><span>A custom system</span></label>
+              <label class="chip"><input type="checkbox" name="interest" value="Not sure" /><span>Not sure yet</span></label>
+            </div>
+          </fieldset>
+          <label>Anything I should know first? <span class="opt">(optional)</span><textarea name="notes" rows="3"></textarea></label>
+          <button class="btn submit" type="submit">Confirm the call</button>
+        </form>
+
+        <div class="step done" data-step="3" hidden>
+          <h2 class="serif">You're on my calendar.</h2>
+          <p id="done-when"></p>
+          <p class="preview-note">Staging preview: this booking wasn't sent anywhere. Once the calendar is connected to HighLevel, this books the real appointment and sends the invite.</p>
+          <button type="button" class="link again" id="again">Start over</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Sample availability for the preview: weekdays, next 21 days, a few slots each.
+  const SLOTS_ET = ['10:00', '11:00', '13:00', '14:00', '15:30', '16:30'];
+  const DAYS_AHEAD = 21;
+
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  (document.getElementById('tz') as HTMLElement).textContent = tz.replace(/_/g, ' ');
+
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const last = new Date(today); last.setDate(last.getDate() + DAYS_AHEAD);
+  let view = new Date(today.getFullYear(), today.getMonth(), 1);
+  let selDay: Date | null = null;
+  let selTime: Date | null = null;
+
+  const $ = (id: string) => document.getElementById(id) as HTMLElement;
+  const steps = document.querySelectorAll<HTMLElement>('.step');
+  const show = (n: number) => steps.forEach((s) => (s.hidden = s.dataset.step !== String(n)));
+
+  // Build a slot in America/New_York and show it in the visitor's zone.
+  function slotFor(day: Date, hhmm: string) {
+    const [h, m] = hhmm.split(':').map(Number);
+    const guess = new Date(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate(), h + 5, m));
+    const etHour = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(guess));
+    guess.setUTCHours(guess.getUTCHours() + (h - etHour));
+    return guess;
+  }
+  const isOpen = (d: Date) => d > today && d <= last && d.getDay() !== 0 && d.getDay() !== 6;
+
+  function renderMonth() {
+    $('month-label').textContent = view.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+    const days = $('days'); days.innerHTML = '';
+    const first = view.getDay();
+    const count = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    for (let i = 0; i < first; i++) days.appendChild(document.createElement('span'));
+    for (let n = 1; n <= count; n++) {
+      const d = new Date(view.getFullYear(), view.getMonth(), n);
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = String(n);
+      if (d.getTime() === today.getTime()) b.classList.add('today');
+      if (isOpen(d)) {
+        b.classList.add('open');
+        b.onclick = () => { selDay = d; renderMonth(); renderTimes(); };
+      } else b.disabled = true;
+      if (selDay && d.getTime() === selDay.getTime()) b.classList.add('sel');
+      days.appendChild(b);
+    }
+    ($('prev') as HTMLButtonElement).disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+    ($('next') as HTMLButtonElement).disabled = view >= new Date(last.getFullYear(), last.getMonth(), 1);
+  }
+
+  function renderTimes() {
+    const wrap = $('times'); wrap.innerHTML = '';
+    if (!selDay) return;
+    $('times-label').textContent = selDay.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    SLOTS_ET.forEach((t) => {
+      const when = slotFor(selDay!, t);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = when.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+      b.onclick = () => {
+        selTime = when;
+        $('picked').innerHTML = `<span class="eyebrow">Your call</span><b>${when.toLocaleString(undefined, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</b>`;
+        show(2);
+        $('booker').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      wrap.appendChild(b);
+    });
+  }
+
+  $('prev').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderMonth(); };
+  $('next').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderMonth(); };
+  $('back').onclick = () => show(1);
+  $('again').onclick = () => { selDay = null; selTime = null; ($('details') as HTMLFormElement).reset(); $('times').innerHTML = ''; $('times-label').textContent = 'Pick a day to see open times'; renderMonth(); show(1); };
+  $('details').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target as HTMLFormElement);
+    $('done-when').textContent = `${f.get('first')}, you're set for ${selTime!.toLocaleString(undefined, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })}.`;
+    show(3);
+  });
+
+  renderMonth();
+</script>
+<style>
+  .demo { padding: clamp(36px, 6vw, 80px) 0 clamp(80px, 10vw, 130px); }
+  .demo-inner { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 6vw, 90px); align-items: start; }
+  .side { display: grid; gap: 26px; position: sticky; top: 30px; }
+  .side h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); }
+  .host { display: flex; align-items: center; gap: 14px; }
+  .host div:last-child { display: grid; font-size: .95rem; }
+  .host span { color: var(--muted); }
+  .avatar { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; flex: none; }
+  .avatar :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+  .agenda { list-style: none; counter-reset: a; display: grid; border-top: 1px solid var(--rule); }
+  .agenda li { padding: 14px 0; border-bottom: 1px solid var(--rule); color: var(--ink-2); }
+  .agenda b { color: var(--ink); font-weight: 600; }
+  .meta { font-size: .9rem; color: var(--muted); }
+
+  .booker { background: #f4efe4; border: 1px solid var(--rule); padding: clamp(20px, 3vw, 36px); scroll-margin-top: 20px; }
+  .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .cal-head h2 { font-size: 2rem; }
+  .cal-nav { display: flex; gap: 8px; }
+  .cal-nav button { width: 40px; height: 40px; border: 1px solid var(--rule); background: none; cursor: pointer; font-size: 1.3rem; }
+  .cal-nav button:disabled { opacity: .3; cursor: default; }
+  .dow, .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+  .dow span { font-size: .78rem; color: var(--muted); padding-bottom: 8px; }
+  .days :global(button) { aspect-ratio: 1; border: 1px solid transparent; background: none; color: var(--muted); opacity: .5; font-size: 1rem; }
+  .days :global(button.open) { opacity: 1; color: var(--ink); border-color: var(--rule); background: var(--paper); cursor: pointer; font-weight: 500; }
+  .days :global(button.open:hover) { border-color: var(--ink); }
+  .days :global(button.sel) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .days :global(button.today) { text-decoration: underline; text-underline-offset: 4px; }
+  .times-wrap { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--rule); }
+  .times-label { font-weight: 600; margin-bottom: 14px; }
+  .times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .times :global(button) { height: 48px; border: 1px solid var(--rule); background: var(--paper); cursor: pointer; font-weight: 500; }
+  .times :global(button:hover) { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .tz { margin-top: 18px; font-size: .85rem; color: var(--muted); }
+
+  form { display: grid; gap: 16px; }
+  .back { justify-self: start; background: none; border: 0; color: var(--muted); cursor: pointer; font-size: .9rem; }
+  .back:hover { color: var(--ink); }
+  .picked { display: grid; gap: 2px; padding: 16px 18px; background: var(--paper-2); border-left: 3px solid var(--olive); }
+  .picked :global(.eyebrow) { font-size: .85rem; color: var(--muted); }
+  .picked :global(b) { font-family: var(--serif); font-weight: 500; font-size: 1.45rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label { display: grid; gap: 6px; font-size: .9rem; font-weight: 500; color: var(--ink-2); }
+  .opt { color: var(--muted); font-weight: 400; }
+  input, select, textarea { width: 100%; padding: 13px 14px; border: 1px solid var(--rule); background: #fffdf8; color: var(--ink); font-size: 1rem; border-radius: 0; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ink); }
+  fieldset { border: 0; }
+  legend { font-size: .9rem; font-weight: 500; color: var(--ink-2); margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip span { padding: 9px 15px; border: 1px solid var(--rule); background: #fffdf8; font-size: .92rem; }
+  .chip input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .chip input:focus-visible + span { outline: 2px solid var(--olive); }
+  .submit { margin-top: 6px; justify-content: center; }
+
+  .done { display: grid; gap: 16px; padding: 20px 0; }
+  .done h2 { font-size: 2.6rem; }
+  .preview-note { font-size: .9rem; color: #8a5a1a; max-width: 460px; }
+  .again { justify-self: start; background: none; border: 0; cursor: pointer; }
+
+  @media (max-width: 900px) {
+    .demo-inner { grid-template-columns: 1fr; }
+    .side { position: relative; top: 0; }
+  }
+  @media (max-width: 480px) {
+    .times { grid-template-columns: repeat(2, 1fr); }
+    .row { grid-template-columns: 1fr; }
+  }
+</style>

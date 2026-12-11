@@ -1,50 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
 ---
 
-<Base title="Page Not Found — Brad Brondt">
-  <Nav />
-  <main>
-    <section class="notfound">
-      <div class="container">
-        <p class="notfound__num accent">404</p>
-        <h1 class="notfound__title">Page not found.</h1>
-        <p class="notfound__desc muted">That page doesn't exist — but your path to homeownership does.</p>
-        <div style="display:flex; flex-wrap:wrap; gap:var(--space-4); margin-top:var(--space-8);">
-          <a href="/" class="btn btn--primary btn--lg">Back to Home</a>
-          <a href="/webinar" class="btn btn--ghost btn--lg">Join the Free Webinar</a>
-        </div>
+<Base title="Page not found · Brad Brondt">
+  <section class="nf">
+    <div class="wrap nf-inner">
+      <p class="kicker">404</p>
+      <h1 class="serif">That page doesn’t exist. <em>Yet.</em></h1>
+      <div class="row">
+        <a href="/" class="btn">Back home</a>
+        <a href="/demo" class="link">Book a call</a>
       </div>
-    </section>
-  </main>
-  <Footer />
+    </div>
+  </section>
 </Base>
 
 <style>
-.notfound {
-  min-height: 70vh;
-  display: flex;
-  align-items: center;
-  padding-block: clamp(var(--space-20), 12vw, var(--space-32));
-}
-.notfound__num {
-  font-family: var(--font-display);
-  font-size: var(--text-hero);
-  font-weight: 900;
-  letter-spacing: -0.05em;
-  line-height: 1;
-  margin-bottom: var(--space-4);
-}
-.notfound__title {
-  font-size: var(--text-2xl);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  margin-bottom: var(--space-4);
-}
-.notfound__desc {
-  font-size: var(--text-lg);
-  line-height: 1.6;
-}
+  .nf { min-height: 64vh; display: grid; align-items: center; padding: 90px 0; }
+  .nf-inner { display: grid; gap: 26px; }
+  h1 { font-size: clamp(2.8rem, 7vw, 5.6rem); }
+  .row { display: flex; gap: 22px; align-items: center; }
 </style>

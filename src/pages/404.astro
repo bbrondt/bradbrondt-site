@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { cta } from '../site';
 ---
 
 <Base title="Page not found · Brad Brondt">
@@ -9,7 +10,7 @@ import Base from '../layouts/Base.astro';
       <h1 class="serif">That page doesn’t exist. <em>Yet.</em></h1>
       <div class="row">
         <a href="/" class="btn">Back home</a>
-        <a href="/demo" class="link">Book a call</a>
+        <a href={cta.href} class="link">{cta.short}</a>
       </div>
     </div>
   </section>

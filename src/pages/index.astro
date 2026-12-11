@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import point from '../assets/brad-point.jpg';
 import windowShot from '../assets/brad-window.jpg';
-import { STAGING, videos } from '../site';
+import { STAGING, videos, cta, BOOKING_ON } from '../site';
 import Vsl from '../components/Vsl.astro';
 const hv = videos.hero;
 const hasHero = Boolean(hv.loop && hv.full);
@@ -44,7 +44,7 @@ const beliefs = [
         <h1 class="serif">I help people build <em>authority,</em> so clients come to them.</h1>
         <p class="lede">I started with my own mortgage business. Now I build the same systems for loan officers, real estate agents and local service businesses: the website, the follow-up, the video.</p>
         <div class="row">
-          <a href="/demo" class="btn">Book a call with me</a>
+          <a href={cta.href} class="btn">{cta.label}</a>
           <a href="#rings" class="link">Find where you fit</a>
         </div>
       </div>
@@ -103,7 +103,7 @@ const beliefs = [
         <Vsl v={videos.pros} />
         <ul class="built">
           <li><a href="https://cerberuscrm.com" target="_blank" rel="noopener"><b>Cerberus CRM</b><span>Mortgage and realtor versions, built on HighLevel. Pipelines, 69 automated workflows, referral partner tools and funnels. It won’t make leads for you. It follows up on the ones you get.</span><i>↗</i></a></li>
-          <li><a href="/demo"><b>Your website</b><span>Built on your brand and wired into your CRM, so every lead lands where it should. Mortgage sites come with calculators and NMLS compliance; realtor sites come with home search.</span><i>→</i></a></li>
+          <li><a href={cta.href}><b>Your website</b><span>Built on your brand and wired into your CRM, so every lead lands where it should. Mortgage sites come with calculators and NMLS compliance; realtor sites come with home search.</span><i>→</i></a></li>
           <li><a href="https://webinarfuse.com" target="_blank" rel="noopener"><b>WebinarFuse</b><span>Researches your buyer, writes your webinar word for word, and runs it on a teleprompter while you present.</span><i>↗</i></a></li>
           <li><a href="https://scriptesia.com" target="_blank" rel="noopener"><b>Scriptesia</b><span>A video a day in your own voice. Talk out the idea, it writes the script, and the teleprompter scrolls when you talk.</span><i>↗</i></a></li>
         </ul>
@@ -118,7 +118,7 @@ const beliefs = [
       <h2 class="serif">Run a local service business? We’ll build it <em>custom.</em></h2>
       <div class="door-body">
         <p>Same playbook, built around how your business actually gets customers: a website that brings in leads, a CRM that catches them, follow-up that runs on its own, and a way to get you on video.</p>
-        <a class="link" href="/demo">Book a call and tell me about your business →</a>
+        <a class="link" href={cta.href}>{BOOKING_ON ? 'Book a call and tell me about your business →' : 'Chat with me about your business →'}</a>
         <Vsl v={videos.local} />
       </div>
     </div>
@@ -174,9 +174,9 @@ const beliefs = [
       <div class="close-photo"><Image src={windowShot} alt="Brad Brondt by a window" widths={[500, 800]} sizes="(max-width: 900px) 90vw, 420px" /></div>
       <div class="note">
         <h2 class="serif">Not sure which ring you’re in?</h2>
-        <p>Grab a time. We’ll look at what you run now and where your leads fall through. Then I’ll show you what fits, if anything does.</p>
+        <p>{BOOKING_ON ? 'Grab a time.' : 'Send me a message in the chat.'} We’ll look at what you run now and where your leads fall through. Then I’ll show you what fits, if anything does.</p>
         <p class="sig">Brad</p>
-        <a href="/demo" class="btn">Book a call with me</a>
+        <a href={cta.href} class="btn">{cta.label}</a>
       </div>
     </div>
   </section>

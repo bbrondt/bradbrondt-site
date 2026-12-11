@@ -84,6 +84,21 @@ const { metaPixelId, ga4Id, gtmId } = hubTracking;
           .catch(function () { fallback(false); });
       })();
     </script>
+    {/* "Chat with me" buttons (href="#chat") open the HighLevel chat widget; if it isn't loaded yet, point at the bubble. */}
+    <div id="chat-hint" class="chat-hint" role="status" hidden>Tap the chat bubble at the bottom right to message me.</div>
+    <script is:inline>
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href="#chat"]');
+        if (!a) return;
+        e.preventDefault();
+        try {
+          var w = window.leadConnector && window.leadConnector.chatWidget;
+          if (w && typeof w.openWidget === 'function') { w.openWidget(); return; }
+        } catch (err) {}
+        var h = document.getElementById('chat-hint');
+        h.hidden = false; clearTimeout(h._t); h._t = setTimeout(function () { h.hidden = true; }, 4000);
+      });
+    </script>
     {hubSnippets.bodyEnd && <Fragment set:html={hubSnippets.bodyEnd} />}
   </body>
 </html>

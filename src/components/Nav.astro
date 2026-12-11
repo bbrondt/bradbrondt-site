@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { cta } from '../site';
 const links = [
   { href: '/#rings', label: 'Where you fit' },
   { href: '/#pros', label: 'What I built' },
@@ -13,7 +14,7 @@ const links = [
     <a href="/" class="name" aria-label="Brad Brondt, home"><Logo size={52} dark /></a>
     <nav aria-label="Main">
       {links.map((l) => <a href={l.href} class="hide-sm">{l.label}</a>)}
-      <a href="/demo" class="book">Book a call</a>
+      <a href={cta.href} class="book">{cta.short}</a>
     </nav>
   </div>
 </header>

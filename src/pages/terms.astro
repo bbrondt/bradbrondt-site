@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
-import { owner } from '../site';
+import { owner, BOOKING_ON } from '../site';
 ---
 
 <Base title="Terms of Service · Brad Brondt" description="The terms for using bradbrondt.com, including the Brad Brondt text message program.">
@@ -67,7 +67,7 @@ import { owner } from '../site';
       <h2>9. Text message (SMS) terms</h2>
       <ul>
         <li><strong>Program:</strong> {owner.brand}. Replies to your questions, appointment confirmations and reminders for calls you book, and follow-up about the services you asked about.</li>
-        <li><strong>How you opt in:</strong> in the chat widget on {owner.site}, or on the booking form when you book a call, by entering your mobile number and checking the text-message consent box. The box is never checked for you, and you don't need it to chat or book. You must be 18 or older.</li>
+        <li><strong>How you opt in:</strong> in the chat widget on {owner.site}{BOOKING_ON ? ', or on the booking form when you book a call,' : ''} by entering your mobile number and checking the text-message consent box. The box is never checked for you, and you don't need it to {BOOKING_ON ? 'chat or book' : 'chat'}. You must be 18 or older.</li>
         <li><strong>Message frequency varies.</strong></li>
         <li><strong>Message and data rates may apply.</strong></li>
         <li><strong>Reply STOP</strong> to any message to opt out. You will get one confirmation message and no more after that.</li>

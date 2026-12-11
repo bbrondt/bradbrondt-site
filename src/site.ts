@@ -45,6 +45,17 @@ export const owner = {
 // chat widget embed). This ID is only a fallback when the Workspace has none.
 export const chatWidgetId = '';
 
+/**
+ * Booking page (/demo) on or off. OFF while A2P 10DLC review runs (2026-12-11, Brad's call): the chat widget must be
+ * the only place on the site that collects text-message consent, and /demo has its own SMS consent box.
+ * Off = /demo redirects home, every "Book a call" becomes "Chat with me" (opens the chat widget), /demo leaves the
+ * sitemap, and the legal pages name only the chat widget as the opt-in. Turn back on once Brad is A2P approved.
+ */
+export const BOOKING_ON = false;
+export const cta = BOOKING_ON
+  ? { href: '/demo', label: 'Book a call with me', short: 'Book a call' }
+  : { href: '#chat', label: 'Chat with me', short: 'Chat with me' };
+
 // Going live without the A2P details would publish policies with no support
 // contact and a chat CTA with no chat. Fail the build instead.
 if (!STAGING) {

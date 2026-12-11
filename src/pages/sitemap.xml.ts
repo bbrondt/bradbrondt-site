@@ -2,8 +2,9 @@
 // (Website → Pages, where each page can get a chat widget), and search engines use it.
 import type { APIRoute } from 'astro';
 import { postsFor, postDate } from '../lib/hub';
+import { BOOKING_ON } from '../site';
 
-const PAGES = ['/', '/blog/', '/demo/', '/privacy/', '/terms/'];
+const PAGES = ['/', '/blog/', ...(BOOKING_ON ? ['/demo/'] : []), '/privacy/', '/terms/'];
 
 export const GET: APIRoute = ({ site }) => {
   const base = (site?.href || 'https://bradbrondt.vercel.app/').replace(/\/$/, '');

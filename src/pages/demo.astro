@@ -2,6 +2,10 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import talk from '../assets/brad-talk.jpg';
+import { BOOKING_ON } from '../site';
+
+// Hidden while A2P review runs (see BOOKING_ON in site.ts): no booking form, and its SMS consent box, anywhere.
+if (!BOOKING_ON) return new Response('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/"><title>Brad Brondt</title><a href="/">Brad Brondt</a>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 
 // STAGING: this calendar is a design preview with sample times.
 // Next step: connect it to the personal-brand HighLevel calendar

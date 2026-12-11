@@ -5,6 +5,7 @@ import point from '../assets/brad-point.jpg';
 import windowShot from '../assets/brad-window.jpg';
 import { STAGING, videos } from '../site';
 const hv = videos.hero;
+const hasHero = Boolean(hv.loop && hv.full);
 const sv = videos.story;
 
 // Copy comes from ~/Second Brain plus Brad's own description of his rings (2026-11-19).
@@ -21,6 +22,7 @@ const beliefs = [
   <section class="hero" id="watch">
     <span class="checker" aria-hidden="true"></span>
     <div class="wrap hero-inner">
+      {hasHero ? (
       <div class="player" id="player">
         <video id="vid" src={hv.loop} poster={hv.poster} data-full={hv.full} autoplay muted loop playsinline preload="auto">
           <track kind="captions" src={hv.captions} srclang="en" label="English" default />
@@ -33,6 +35,9 @@ const beliefs = [
           <span id="time">0:00</span>
         </div>
       </div>
+      ) : STAGING ? (
+        <div class="player player-empty"><div class="slot"><b>VSL goes here</b><span>9:16 hero video · set it in src/site.ts</span></div></div>
+      ) : null}
 
       <div class="hero-copy">
         <p class="kicker">Loan officer since 2009 · NMLS 242550</p>
@@ -187,7 +192,8 @@ const beliefs = [
 </Base>
 
 <script>
-  const vid = document.getElementById('vid') as HTMLVideoElement;
+  const vid = document.getElementById('vid') as HTMLVideoElement | null;
+  if (vid) {
   const cap = document.getElementById('cap') as HTMLElement;
   const sound = document.getElementById('sound') as HTMLButtonElement;
   const bar = document.getElementById('bar') as HTMLElement;
@@ -230,6 +236,7 @@ const beliefs = [
     const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
     vid.currentTime = ((e.clientX - r.left) / r.width) * vid.duration;
   };
+  }
 </script>
 
 <style>
@@ -239,6 +246,9 @@ const beliefs = [
   .hero-inner { display: grid; grid-template-columns: minmax(300px, 440px) 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
   .player { position: relative; aspect-ratio: 9 / 16; max-height: 82vh; background: var(--ink); overflow: hidden; border: 3px solid var(--ink); }
   .player video { width: 100%; height: 100%; object-fit: cover; }
+  .player-empty { display: grid; place-content: center; text-align: center; gap: 8px; padding: 24px; background: var(--char); border: 3px dashed var(--gray); }
+  .player-empty b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.6rem; color: var(--yellow); }
+  .player-empty span { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gray); }
   .cap {
     position: absolute; left: 24px; right: 24px; bottom: 96px; text-align: center;
     font-family: var(--display); text-transform: uppercase; letter-spacing: -0.01em;

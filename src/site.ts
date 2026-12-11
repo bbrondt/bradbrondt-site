@@ -19,12 +19,14 @@ export const videos = {
     captions: '/video/story.vtt',
     length: '1:22',
   },
-  // Story section: the long video about Brad (16:9).
-  story: { src: '', poster: '', captions: '', label: 'Watch the whole story', ratio: '16:9', script: 'Brad Brondt site: my story (long video)' },
+  // For now (Brad, 2026-12-11, A2P submission): every slot plays the finished 1:22 story video (9:16) until each
+  // section's own video is recorded; swap `src` per slot as they come in.
+  // Story section: the long video about Brad.
+  story: { src: '/video/story.mp4', poster: '/video/poster.jpg', captions: '/video/story.vtt', label: 'Watch the whole story', ratio: '9:16', script: 'Brad Brondt site: my story (long video)' },
   // One short video per service section (9:16, recorded on the phone).
-  mortgage: { src: '', poster: '', captions: '', label: 'How my mortgage team works', ratio: '9:16', script: 'Brad Brondt site: buying or refinancing' },
-  pros: { src: '', poster: '', captions: '', label: 'What I built for loan officers and agents', ratio: '9:16', script: 'Brad Brondt site: loan officers and agents' },
-  local: { src: '', poster: '', captions: '', label: 'Custom systems for local businesses', ratio: '9:16', script: 'Brad Brondt site: local service businesses' },
+  mortgage: { src: '/video/story.mp4', poster: '/video/poster.jpg', captions: '/video/story.vtt', label: 'Watch my story', ratio: '9:16', script: 'Brad Brondt site: buying or refinancing' },
+  pros: { src: '/video/story.mp4', poster: '/video/poster.jpg', captions: '/video/story.vtt', label: 'Watch my story', ratio: '9:16', script: 'Brad Brondt site: loan officers and agents' },
+  local: { src: '/video/story.mp4', poster: '/video/poster.jpg', captions: '/video/story.vtt', label: 'Watch my story', ratio: '9:16', script: 'Brad Brondt site: local service businesses' },
 };
 
 // Who runs this site, for the privacy policy, terms and A2P (10DLC) registration.

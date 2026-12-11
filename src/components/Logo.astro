@@ -1,25 +1,40 @@
 ---
+// Logo B (Brad picked it 2026-12-10): the illustrated portrait in a Cobalt
+// circle with a Hot pink ring, "BRAD" over "BRONDT" on a tilted Yellow swipe,
+// both in Archivo Black capitals. Built in HTML so it stays sharp at any size.
+// Never change the face. Source: design/logo/lockup4.mjs (option B).
 import { Image } from 'astro:assets';
-import portrait from '../assets/logo-portrait.png';
+import portrait from '../assets/portrait-cut.png';
 
 export interface Props { size?: number; dark?: boolean }
+// size = height of the head circle in px. dark = sits on Ink (BRAD in white).
 const { size = 46, dark = false } = Astro.props;
 ---
 
 <span class:list={['logo', { dark }]} style={`--s:${size}px`}>
-  <Image src={portrait} alt="" widths={[size * 2, size * 3]} sizes={`${size}px`} loading="eager" />
-  <span class="word">Brad Brondt<i>.</i></span>
+  <span class="ring" aria-hidden="true">
+    <span class="disc"><Image src={portrait} alt="" widths={[size * 2, size * 3]} sizes={`${size}px`} loading="eager" /></span>
+  </span>
+  <span class="word"><span>Brad</span><span class="sw">Brondt</span></span>
 </span>
 
 <style>
-  .logo { display: inline-flex; align-items: center; gap: calc(var(--s) * .22); }
-  .logo :global(img) { height: var(--s); width: auto; }
-  .word {
-    font-family: var(--poster); font-weight: 900; text-transform: uppercase;
-    font-size: calc(var(--s) * .62); line-height: 1; letter-spacing: .01em; color: var(--ink);
-    padding-top: calc(var(--s) * .12);
+  .logo { display: inline-flex; align-items: center; gap: calc(var(--s) * .2); }
+  .ring {
+    width: var(--s); height: var(--s); flex: none; border-radius: 50%;
+    border: max(2px, calc(var(--s) * .028)) solid var(--pink);
+    padding: calc(var(--s) * .024); display: grid;
   }
-  .word i { font-style: normal; color: var(--olive); }
-  .dark .word { color: var(--cream); }
-  .dark .word i { color: var(--tan); }
+  .disc { position: relative; border-radius: 50%; background: var(--cobalt); overflow: hidden; }
+  .disc :global(img) { position: absolute; left: 50%; bottom: -2%; height: 97%; width: auto; max-width: none; transform: translateX(-50%); }
+  .word {
+    display: grid; justify-items: start; gap: calc(var(--s) * .03);
+    font-family: var(--display); text-transform: uppercase; letter-spacing: -0.02em; line-height: 1;
+    font-size: calc(var(--s) * .34); color: var(--ink);
+  }
+  .dark .word { color: var(--white); }
+  .sw {
+    background: var(--yellow); color: var(--ink); padding: .05em .16em .01em; margin-left: -.06em;
+    transform: rotate(-2deg); clip-path: polygon(1% 6%, 99% 0, 100% 92%, 0 100%);
+  }
 </style>

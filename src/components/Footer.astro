@@ -6,7 +6,7 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="wrap">
     <div class="top">
-      <div><Logo size={96} /></div>
+      <div><Logo size={96} dark /></div>
       <div class="cols">
         <div>
           <span class="kicker">What I built</span>
@@ -38,14 +38,15 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .footer { border-top: 1px solid var(--rule); padding: 70px 0 36px; }
+  .footer { background: var(--ink); color: var(--white); padding: 72px 0 40px; }
   .top { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
-  .sign { font-size: 2.6rem; font-style: italic; }
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .cols div { display: grid; gap: 8px; align-content: start; }
-  .cols a { color: var(--ink-2); }
-  .cols a:hover { color: var(--olive); }
-  .legal { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--rule); display: grid; gap: 10px; font-size: .8rem; color: var(--muted); max-width: 900px; }
+  .footer .kicker { color: var(--gray); }
+  .cols a { color: var(--white); font-weight: 700; }
+  .cols a:hover { color: var(--yellow); }
+  .legal { margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.22); display: grid; gap: 8px; font-size: .8rem; color: var(--gray); max-width: 900px; }
+  .legal .link { color: var(--white); text-decoration-thickness: 2px; }
   @media (max-width: 820px) {
     .top { grid-template-columns: 1fr; }
     .cols { grid-template-columns: 1fr 1fr; }

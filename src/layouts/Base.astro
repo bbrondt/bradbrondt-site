@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { STAGING } from '../site';
 
 export interface Props {
   title: string;
@@ -14,8 +15,6 @@ const {
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-// Staging until bradbrondt.com is pointed here. Flip to false at launch.
-const STAGING = true;
 ---
 
 <!doctype html>
@@ -30,7 +29,7 @@ const STAGING = true;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#ebe5d8" />
+    <meta name="theme-color" content="#0C0B0B" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

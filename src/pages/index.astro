@@ -3,6 +3,9 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import point from '../assets/brad-point.jpg';
 import windowShot from '../assets/brad-window.jpg';
+import { STAGING, videos } from '../site';
+const hv = videos.hero;
+const sv = videos.story;
 
 // Copy comes from ~/Second Brain plus Brad's own description of his rings (2026-11-19).
 const beliefs = [
@@ -16,13 +19,14 @@ const beliefs = [
 <Base title="Brad Brondt · I help people build authority, so clients come to them">
   <!-- HERO / WATCH -->
   <section class="hero" id="watch">
+    <span class="checker" aria-hidden="true"></span>
     <div class="wrap hero-inner">
       <div class="player" id="player">
-        <video id="vid" src="/video/loop.mp4" poster="/video/poster.jpg" autoplay muted loop playsinline preload="auto">
-          <track kind="captions" src="/video/story.vtt" srclang="en" label="English" default />
+        <video id="vid" src={hv.loop} poster={hv.poster} data-full={hv.full} autoplay muted loop playsinline preload="auto">
+          <track kind="captions" src={hv.captions} srclang="en" label="English" default />
         </video>
         <p class="cap" id="cap" aria-live="off"></p>
-        <button class="sound" id="sound" type="button">▶ Watch with sound <span>1:22</span></button>
+        <button class="sound" id="sound" type="button">▶ Watch with sound <span>{hv.length}</span></button>
         <div class="bar" id="bar" hidden>
           <button id="pp" type="button" aria-label="Pause">❚❚</button>
           <div class="track"><b id="prog"></b></div>
@@ -46,7 +50,7 @@ const beliefs = [
   <section class="rings" id="rings">
     <div class="wrap rings-inner">
       <div class="rings-copy">
-        <h2 class="serif">It starts in the middle, <em>with my own business.</em></h2>
+        <h2 class="serif">It starts in the middle, with my <em>own</em> business.</h2>
         <p>Everything gets built and tested on my mortgage business first. Then it moves out a ring.</p>
         <ol class="ring-list">
           <li><a href="#mortgage"><span class="dot d1"></span><b>Need a mortgage?</b> My team does loans for a living.</a></li>
@@ -74,7 +78,7 @@ const beliefs = [
   <!-- RING 1: MORTGAGE -->
   <section class="door" id="mortgage">
     <div class="wrap door-inner">
-      <p class="ring-tag"><span class="dot d1"></span>The middle ring</p>
+      <p class="ring-tag"><span class="num">01</span><span class="tag t1">The middle ring</span></p>
       <h2 class="serif">Buying a home or refinancing?</h2>
       <div class="door-body">
         <p>That’s my day job. My team at The Brondt Cook Group, a DBA of Acre Mortgage and Financial, Inc., helps people buy, refinance, invest and renovate. We explain your options with real numbers before you commit to anything.</p>
@@ -86,8 +90,8 @@ const beliefs = [
   <!-- RING 2: PROS -->
   <section class="door" id="pros">
     <div class="wrap door-inner">
-      <p class="ring-tag"><span class="dot d2"></span>The second ring</p>
-      <h2 class="serif">Loan officer or real estate agent? <em>It’s already built.</em></h2>
+      <p class="ring-tag"><span class="num">02</span><span class="tag t2">The second ring</span></p>
+      <h2 class="serif">Loan officer or real estate agent? It’s already <em>built.</em></h2>
       <div class="door-body">
         <p>I built these for my own business, and they’re set up and ready for yours.</p>
         <ul class="built">
@@ -103,8 +107,8 @@ const beliefs = [
   <!-- RING 3: LOCAL -->
   <section class="door" id="local">
     <div class="wrap door-inner">
-      <p class="ring-tag"><span class="dot d3"></span>The outer ring</p>
-      <h2 class="serif">Run a local service business? <em>We’ll build it custom.</em></h2>
+      <p class="ring-tag"><span class="num">03</span><span class="tag t3">The outer ring</span></p>
+      <h2 class="serif">Run a local service business? We’ll build it <em>custom.</em></h2>
       <div class="door-body">
         <p>Same playbook, built around how your business actually gets customers: a website that brings in leads, a CRM that catches them, follow-up that runs on its own, and a way to get you on video.</p>
         <a class="link" href="/demo">Book a call and tell me about your business →</a>
@@ -117,7 +121,7 @@ const beliefs = [
     <div class="cover-photo"><Image src={point} alt="Brad Brondt in a tan corduroy jacket" widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 55vw" /></div>
     <div class="wrap cover-inner">
       <p class="cover-kicker">Doing loans since 2009 · Grew up in Burlington, NJ</p>
-      <h2 class="poster">Built<br />my own.</h2>
+      <h2 class="poster">Built<br />my <em>own.</em></h2>
       <div class="lines">
         <div>
           <b>2009: I started as a marketer</b>
@@ -132,13 +136,26 @@ const beliefs = [
           <span>Then landing pages, my own website, and the systems other people run on now.</span>
         </div>
       </div>
+      {sv.src ? (
+        <figure class="vsl">
+          <video src={sv.src} poster={sv.poster || undefined} controls playsinline preload="metadata">
+            {sv.captions && <track kind="captions" src={sv.captions} srclang="en" label="English" />}
+          </video>
+          <figcaption>{sv.label}</figcaption>
+        </figure>
+      ) : STAGING && (
+        <figure class="vsl vsl-empty">
+          <div class="slot"><b>VSL goes here</b><span>16:9 video about Brad · set it in src/site.ts</span></div>
+          <figcaption>{sv.label} · staging only, hidden on the live site until a video is set</figcaption>
+        </figure>
+      )}
     </div>
   </section>
 
   <!-- QUOTE -->
   <section class="quote">
     <div class="wrap quote-inner">
-      <blockquote class="serif">“A good script doesn’t show. <em>It just works.</em>”</blockquote>
+      <blockquote class="serif">“A good script doesn’t show. It just <span class="nw"><em>works.</em>”</span></blockquote>
       <p>Jason Fraser had me on Brokers or Better to talk about webinars. I presented for 30 minutes, live, off the WebinarFuse teleprompter. Nobody knew until the last slide, when I showed them.</p>
     </div>
   </section>
@@ -146,7 +163,7 @@ const beliefs = [
   <!-- BELIEFS -->
   <section class="beliefs">
     <div class="wrap beliefs-inner">
-      <h2 class="serif">A few things <em>I believe.</em></h2>
+      <h2 class="serif">A few things I <em>believe.</em></h2>
       <dl>
         {beliefs.map((x) => (
           <div><dt class="serif">{x.t}</dt><dd>{x.b}</dd></div>
@@ -162,7 +179,7 @@ const beliefs = [
       <div class="note">
         <h2 class="serif">Not sure which ring you’re in?</h2>
         <p>Grab a time. We’ll look at what you run now and where your leads fall through. Then I’ll show you what fits, if anything does.</p>
-        <p class="sig serif">Brad</p>
+        <p class="sig">Brad</p>
         <a href="/demo" class="btn">Book a call with me</a>
       </div>
     </div>
@@ -192,7 +209,7 @@ const beliefs = [
 
   sound.onclick = () => {
     vid.loop = false;
-    vid.src = '/video/story.mp4';
+    vid.src = vid.dataset.full!;
     vid.muted = false;
     vid.currentTime = 0;
     vid.play();
@@ -216,123 +233,141 @@ const beliefs = [
 </script>
 
 <style>
-  /* HERO */
-  .hero { padding: clamp(28px, 4vw, 48px) 0 clamp(70px, 9vw, 120px); }
-  .hero-inner { display: grid; grid-template-columns: minmax(300px, 470px) 1fr; gap: clamp(36px, 6vw, 90px); align-items: center; }
-  .player { position: relative; aspect-ratio: 9 / 16; max-height: 82vh; background: #2a241c; overflow: hidden; }
+  /* HERO: Paper, checkerboard at the top right edge, video left, type right */
+  .hero { position: relative; padding: clamp(32px, 4vw, 48px) 0 clamp(64px, 9vw, 96px); overflow: hidden; }
+  .hero .checker { top: 0; right: 0; }
+  .hero-inner { display: grid; grid-template-columns: minmax(300px, 440px) 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .player { position: relative; aspect-ratio: 9 / 16; max-height: 82vh; background: var(--ink); overflow: hidden; border: 3px solid var(--ink); }
   .player video { width: 100%; height: 100%; object-fit: cover; }
   .cap {
-    position: absolute; left: 22px; right: 22px; bottom: 92px; text-align: center;
-    font-weight: 600; font-size: clamp(1.15rem, 1.9vw, 1.6rem); line-height: 1.25; color: #fff;
+    position: absolute; left: 24px; right: 24px; bottom: 96px; text-align: center;
+    font-family: var(--display); text-transform: uppercase; letter-spacing: -0.01em;
+    font-size: clamp(1.1rem, 1.7vw, 1.45rem); line-height: 1.1; color: var(--yellow);
     text-shadow: 0 2px 14px rgba(0,0,0,.65); pointer-events: none;
   }
   .sound {
-    position: absolute; left: 20px; right: 20px; bottom: 22px; display: flex; justify-content: space-between; align-items: center;
-    background: var(--cream); color: var(--ink); border: 0; padding: 15px 18px; font-weight: 600; font-size: .95rem; cursor: pointer;
+    position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; justify-content: space-between; align-items: center;
+    background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); padding: 14px 16px;
+    font-family: var(--display); text-transform: uppercase; font-size: .9rem; cursor: pointer;
   }
-  .sound span { font-weight: 400; color: var(--muted); }
-  .sound:hover { background: #fff; }
-  .bar { position: absolute; left: 20px; right: 20px; bottom: 26px; display: flex; align-items: center; gap: 14px; color: #fff; font-size: .85rem; }
+  .sound span { font-family: var(--sans); font-weight: 800; }
+  .sound:hover { background: var(--white); }
+  .bar { position: absolute; left: 16px; right: 16px; bottom: 24px; display: flex; align-items: center; gap: 16px; color: var(--white); font-size: .85rem; font-weight: 700; }
   .bar[hidden] { display: none; }
-  .bar button { width: 42px; height: 42px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); cursor: pointer; font-size: .85rem; flex: none; }
-  .track { flex: 1; height: 4px; background: rgba(255,255,255,.35); cursor: pointer; }
-  .track b { display: block; height: 100%; width: 0; background: #fff; }
+  .bar button { width: 44px; height: 44px; border: 3px solid var(--ink); background: var(--yellow); color: var(--ink); cursor: pointer; font-size: .85rem; flex: none; }
+  .track { flex: 1; height: 6px; background: rgba(255,255,255,.35); cursor: pointer; }
+  .track b { display: block; height: 100%; width: 0; background: var(--yellow); }
 
-  .hero-copy { display: grid; gap: 26px; }
-  h1 { font-size: clamp(2.7rem, 6vw, 5.4rem); }
-  .lede { font-size: clamp(1.1rem, 1.5vw, 1.3rem); color: var(--ink-2); max-width: 580px; }
-  .row { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+  .hero-copy { display: grid; gap: 24px; justify-items: start; }
+  h1 { font-size: clamp(2.5rem, 5.4vw, 5rem); }
+  .lede { font-size: clamp(1.1rem, 1.4vw, 1.2rem); color: var(--ink); max-width: 560px; }
+  .row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
 
-  /* RINGS */
-  .rings { padding: clamp(70px, 10vw, 130px) 0; border-top: 1px solid var(--rule); }
-  .rings-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
-  .rings-copy { display: grid; gap: 22px; }
-  .rings-copy h2 { font-size: clamp(2.4rem, 4.8vw, 4.2rem); }
-  .rings-copy > p { color: var(--ink-2); font-size: 1.15rem; max-width: 520px; }
-  .ring-list { list-style: none; border-top: 1px solid var(--rule); margin-top: 8px; }
+  /* RINGS: a 3px Ink rule on top; rings in Yellow, Cobalt, Ink */
+  .rings { padding: clamp(64px, 10vw, 128px) 0; border-top: 3px solid var(--ink); }
+  .rings-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .rings-copy { display: grid; gap: 24px; }
+  .rings-copy h2 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); color: var(--cobalt); }
+  .rings-copy > p { font-size: 1.15rem; max-width: 520px; }
+  .ring-list { list-style: none; border-top: 3px solid var(--ink); margin-top: 8px; }
   .ring-list li { border-bottom: 1px solid var(--rule); }
-  .ring-list a { display: flex; gap: 14px; align-items: baseline; padding: 18px 0; color: var(--ink-2); transition: padding .2s ease; }
+  .ring-list a { display: flex; gap: 16px; align-items: baseline; padding: 16px 0; color: var(--graphite); transition: padding .2s ease; }
   .ring-list a:hover { padding-left: 8px; color: var(--ink); }
-  .ring-list b { color: var(--ink); font-weight: 600; margin-right: 4px; }
-  .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; display: inline-block; transform: translateY(1px); }
+  .ring-list b { color: var(--ink); font-weight: 800; margin-right: 4px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; display: inline-block; transform: translateY(1px); border: 2px solid var(--ink); }
   .d1 { background: var(--ink); }
-  .d2 { background: var(--olive); }
-  .d3 { background: var(--tan); }
+  .d2 { background: var(--cobalt); }
+  .d3 { background: var(--yellow); }
   .target { width: 100%; max-width: 520px; justify-self: center; overflow: visible; }
-  .target circle { transition: opacity .2s ease; cursor: pointer; }
-  .target a:hover circle { opacity: .85; }
-  .r3 { fill: var(--tan); }
-  .r2 { fill: var(--olive); }
+  .target circle { transition: opacity .2s ease; cursor: pointer; stroke: var(--ink); stroke-width: 3; }
+  .target a:hover circle { opacity: .88; }
+  .r3 { fill: var(--yellow); }
+  .r2 { fill: var(--cobalt); }
   .r1 { fill: var(--ink); }
-  .arc { font-family: var(--sans); font-size: 15px; font-weight: 500; letter-spacing: .04em; fill: var(--ink); pointer-events: none; }
-  .a2 { fill: var(--cream); }
-  .mid { font-family: var(--serif); font-size: 28px; fill: var(--cream); pointer-events: none; }
-  .mid-s { font-family: var(--sans); font-size: 13px; fill: var(--tan); letter-spacing: .06em; pointer-events: none; }
+  .arc { font-family: var(--sans); font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; fill: var(--ink); pointer-events: none; }
+  .a2 { fill: var(--white); }
+  .mid { font-family: var(--display); font-size: 26px; text-transform: uppercase; fill: var(--white); pointer-events: none; }
+  .mid-s { font-family: var(--sans); font-weight: 800; font-size: 12px; fill: var(--yellow); letter-spacing: .16em; text-transform: uppercase; pointer-events: none; }
 
-  /* DOORS */
-  .door { padding: clamp(60px, 8vw, 100px) 0; border-top: 1px solid var(--rule); scroll-margin-top: 10px; }
-  .door-inner { display: grid; grid-template-columns: .9fr 1.1fr; column-gap: clamp(40px, 6vw, 90px); row-gap: 14px; align-items: start; }
-  .ring-tag { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; font-size: .9rem; color: var(--muted); }
-  .door h2 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); }
-  .door-body { display: grid; gap: 22px; justify-items: start; padding-top: 8px; }
-  .door-body > p { font-size: 1.15rem; color: var(--ink-2); max-width: 600px; }
-  #pros { background: var(--paper-2); }
-  .built { list-style: none; width: 100%; border-top: 1px solid var(--ink); }
+  /* DOORS: numbered sections on a 3px Ink rule */
+  .door { padding: clamp(56px, 8vw, 96px) 0; border-top: 3px solid var(--ink); scroll-margin-top: 8px; }
+  .door-inner { display: grid; grid-template-columns: .9fr 1.1fr; column-gap: clamp(40px, 6vw, 96px); row-gap: 16px; align-items: start; }
+  .ring-tag { grid-column: 1 / -1; display: flex; gap: 16px; align-items: center; }
+  .num { font-family: var(--display); font-size: 2rem; line-height: 1; color: var(--cobalt); }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding: 6px 10px; transform: rotate(-2deg); }
+  .t1 { background: var(--ink); color: var(--white); }
+  .t2 { background: var(--cobalt); color: var(--white); }
+  .t3 { background: var(--yellow); color: var(--ink); }
+  .door h2 { font-size: clamp(2rem, 3.8vw, 3.3rem); }
+  .door-body { display: grid; gap: 24px; justify-items: start; padding-top: 8px; }
+  .door-body > p { font-size: 1.15rem; max-width: 600px; }
+  #pros { background: var(--white); }
+  .built { list-style: none; width: 100%; border-top: 3px solid var(--ink); }
   .built li { border-bottom: 1px solid var(--rule); }
-  .built a { display: grid; grid-template-columns: 180px 1fr 20px; gap: 20px; padding: 20px 0; align-items: baseline; transition: padding .2s ease; }
-  .built a:hover { padding-left: 10px; padding-right: 10px; background: var(--paper); }
-  .built b { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1.1; }
-  .built span { color: var(--ink-2); }
-  .built i { font-style: normal; color: var(--muted); }
+  .built a { display: grid; grid-template-columns: 190px 1fr 20px; gap: 24px; padding: 24px 0; align-items: baseline; transition: padding .2s ease, background .2s ease; }
+  .built a:hover { padding-left: 8px; padding-right: 8px; background: var(--paper); }
+  .built b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.35rem; line-height: 1; letter-spacing: -0.01em; }
+  .built span { color: var(--graphite); }
+  .built i { font-style: normal; font-weight: 800; color: var(--cobalt); }
 
-  /* COVER */
-  .cover { position: relative; background: var(--night); color: var(--cream); overflow: hidden; }
-  .cover-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 55%; }
-  .cover-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
-  .cover-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--night) 0%, rgba(26,22,17,.6) 22%, rgba(26,22,17,0) 50%); }
-  .cover-inner { position: relative; padding-top: clamp(70px, 9vw, 120px); padding-bottom: clamp(70px, 9vw, 120px); }
-  .cover-kicker { font-size: .9rem; opacity: .75; }
-  .poster { font-family: var(--poster); font-weight: 900; text-transform: uppercase; font-size: clamp(5.5rem, 15vw, 14rem); line-height: .82; margin: 18px 0 clamp(40px, 6vw, 70px); }
-  .lines { display: grid; gap: 26px; max-width: 520px; }
-  .lines div { border-top: 1px solid rgba(244,237,224,.3); padding-top: 14px; display: grid; gap: 6px; }
-  .lines b { font-family: var(--poster); font-weight: 700; text-transform: uppercase; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1; color: var(--tan); }
-  .lines span { opacity: .85; }
+  /* STORY: Ink statement with a black and white photo bleeding off the right */
+  .cover { position: relative; background: var(--ink); color: var(--white); overflow: hidden; }
+  .cover-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 45%; }
+  .cover-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: grayscale(1) contrast(1.25); }
+  .cover-inner { position: relative; padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp(64px, 9vw, 128px); }
+  .cover-kicker { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gray); }
+  .poster { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(4.2rem, 11vw, 10rem); line-height: .84; margin: 16px 0 clamp(40px, 6vw, 64px); }
+  .poster em { display: inline-block; background: var(--yellow); color: var(--ink); padding: .05em .12em 0; transform: rotate(-2deg); clip-path: polygon(1% 6%, 99% 0, 100% 93%, 0 100%); }
+  .lines { display: grid; gap: 24px; max-width: 520px; }
+  .lines div { border-top: 1px solid rgba(255,255,255,.22); padding-top: 16px; display: grid; gap: 8px; }
+  .lines b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1; color: var(--yellow); }
+  .lines span { color: var(--white); opacity: .88; }
+  .vsl { margin-top: 64px; max-width: 560px; display: grid; gap: 8px; }
+  .vsl video, .vsl .slot { width: 100%; aspect-ratio: 16 / 9; background: var(--char); border: 3px solid var(--yellow); object-fit: cover; }
+  .vsl .slot { display: grid; place-content: center; text-align: center; gap: 8px; padding: 24px; border-style: dashed; border-color: var(--gray); }
+  .vsl .slot b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.6rem; color: var(--yellow); }
+  .vsl .slot span, .vsl figcaption { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gray); }
 
-  /* QUOTE */
-  .quote { background: var(--paper-2); padding: clamp(80px, 11vw, 140px) 0; border-bottom: 1px solid var(--rule); }
-  .quote-inner { display: grid; gap: 30px; max-width: 1000px; }
-  blockquote { font-size: clamp(2.6rem, 6.5vw, 5.8rem); }
-  .quote p { font-size: 1.15rem; color: var(--ink-2); max-width: 620px; }
+  /* QUOTE: the one full Cobalt block */
+  .quote { background: var(--cobalt); color: var(--white); padding: clamp(80px, 11vw, 136px) 0; }
+  .quote-inner { display: grid; gap: 32px; max-width: 1040px; }
+  blockquote { font-size: clamp(2.3rem, 5.6vw, 5rem); }
+  .nw { white-space: nowrap; }
+  .quote p { font-size: 1.15rem; max-width: 620px; }
 
-  /* BELIEFS */
-  .beliefs { padding: clamp(80px, 11vw, 140px) 0; }
-  .beliefs-inner { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; }
-  .beliefs h2 { font-size: clamp(2.4rem, 4.6vw, 4rem); }
-  dl div { border-top: 1px solid var(--rule); padding: 24px 0; display: grid; gap: 6px; }
-  dl div:last-child { border-bottom: 1px solid var(--rule); }
-  dt { font-size: clamp(1.5rem, 2.3vw, 2rem); }
-  dd { color: var(--ink-2); }
+  /* BELIEFS: numbered rows */
+  .beliefs { padding: clamp(80px, 11vw, 136px) 0; }
+  .beliefs-inner { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; }
+  .beliefs h2 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); color: var(--cobalt); }
+  dl { border-top: 3px solid var(--ink); counter-reset: b; }
+  dl div { border-bottom: 1px solid var(--rule); padding: 24px 0 24px 64px; display: grid; gap: 8px; position: relative; counter-increment: b; }
+  dl div::before { content: counter(b, decimal-leading-zero); position: absolute; left: 0; top: 22px; font-family: var(--display); font-size: 1.6rem; color: var(--cobalt); }
+  dt { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+  dd { color: var(--graphite); }
 
-  /* CLOSE */
-  .close { padding: 0 0 clamp(80px, 11vw, 140px); }
-  .close-inner { display: grid; grid-template-columns: 420px 1fr; gap: clamp(36px, 6vw, 90px); align-items: center; }
-  .close-photo :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
-  .note { display: grid; gap: 22px; justify-items: start; max-width: 600px; }
-  .note h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
-  .note p { font-size: 1.15rem; color: var(--ink-2); }
-  .sig { font-size: 2.6rem !important; font-style: italic; color: var(--ink) !important; }
+  /* CLOSE: black and white photo with a pink tape strip, the signature in marker */
+  .close { padding: 0 0 clamp(80px, 11vw, 136px); }
+  .close-inner { display: grid; grid-template-columns: 420px 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .close-photo { position: relative; }
+  .close-photo :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.25); border: 3px solid var(--ink); }
+  .close-photo::after { content: ''; position: absolute; top: 14px; right: -26px; width: 132px; height: 30px; background: var(--pink); transform: rotate(8deg); clip-path: polygon(2% 10%, 98% 0, 100% 88%, 0 100%); }
+  .note { display: grid; gap: 24px; justify-items: start; max-width: 600px; }
+  .note h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
+  .note p { font-size: 1.15rem; }
+  .sig { font-family: var(--scrawl); font-size: 2.4rem !important; line-height: 1; color: var(--pink) !important; transform: rotate(-4deg); }
 
   @media (max-width: 900px) {
     .hero-inner, .rings-inner, .door-inner { grid-template-columns: 1fr; }
-    .player { max-height: none; width: 100%; max-width: 440px; margin: 0 auto; order: 2; }
+    .hero .checker { display: none; }
+    .player { max-height: none; width: 100%; max-width: 420px; margin: 0 auto; order: 2; }
     .hero-copy { order: 1; }
     .target { max-width: 420px; }
-    .built a { grid-template-columns: 1fr 20px; }
+    .built a { grid-template-columns: 1fr 20px; gap: 8px 16px; }
     .built span { grid-column: 1 / 2; }
-    .cover-photo { position: relative; width: 100%; height: 70vw; max-height: 520px; }
-    .cover-photo::after { background: linear-gradient(0deg, var(--night) 0%, rgba(26,22,17,0) 45%); }
-    .cover-inner { padding-top: 10px; }
-    .beliefs-inner, .close-inner { grid-template-columns: 1fr; }
+    .cover-photo { position: relative; width: 100%; height: 72vw; max-height: 520px; }
+    .cover-inner { padding-top: 24px; }
+    .beliefs-inner, .close-inner { grid-template-columns: 1fr; gap: 40px; }
     .close-photo { max-width: 420px; }
+    .close-photo::after { right: -8px; }
   }
 </style>

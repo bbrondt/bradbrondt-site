@@ -9,7 +9,7 @@ const links = [
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a href="/" class="name" aria-label="Brad Brondt, home"><Logo size={48} /></a>
+    <a href="/" class="name" aria-label="Brad Brondt, home"><Logo size={52} dark /></a>
     <nav aria-label="Main">
       {links.map((l) => <a href={l.href} class="hide-sm">{l.label}</a>)}
       <a href="/demo" class="book">Book a call</a>
@@ -18,11 +18,12 @@ const links = [
 </header>
 
 <style>
-  .nav { border-bottom: 1px solid var(--rule); }
-  .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 78px; }
+  .nav { background: var(--ink); color: var(--white); border-bottom: 6px solid var(--pink); }
+  .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 82px; }
   .name { display: flex; }
-  nav { display: flex; gap: 34px; font-size: .95rem; color: var(--ink-2); }
-  nav a:hover { color: var(--ink); }
-  .book { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
-  @media (max-width: 720px) { .hide-sm { display: none; } }
+  nav { display: flex; gap: 30px; align-items: center; font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+  nav a { color: var(--white); }
+  nav a:hover { color: var(--yellow); }
+  .book { color: var(--yellow); text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  @media (max-width: 760px) { .hide-sm { display: none; } }
 </style>

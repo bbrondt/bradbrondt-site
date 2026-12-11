@@ -14,7 +14,7 @@ import talk from '../assets/brad-talk.jpg';
     <div class="wrap demo-inner">
       <aside class="side">
         <p class="kicker">Book a call</p>
-        <h1 class="serif">See it running on a <em>real mortgage business.</em></h1>
+        <h1 class="serif">See it running on a <em>real</em> mortgage business.</h1>
         <div class="host">
           <div class="avatar"><Image src={talk} alt="Brad Brondt" widths={[200]} sizes="72px" /></div>
           <div>
@@ -191,7 +191,7 @@ import talk from '../assets/brad-talk.jpg';
   .agenda b { color: var(--ink); font-weight: 600; }
   .meta { font-size: .9rem; color: var(--muted); }
 
-  .booker { background: #f4efe4; border: 1px solid var(--rule); padding: clamp(20px, 3vw, 36px); scroll-margin-top: 20px; }
+  .booker { background: var(--white); border: 3px solid var(--ink); padding: clamp(20px, 3vw, 36px); scroll-margin-top: 20px; }
   .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
   .cal-head h2 { font-size: 2rem; }
   .cal-nav { display: flex; gap: 8px; }
@@ -212,6 +212,7 @@ import talk from '../assets/brad-talk.jpg';
   .tz { margin-top: 18px; font-size: .85rem; color: var(--muted); }
 
   form { display: grid; gap: 16px; }
+  .step[hidden] { display: none; }
   .back { justify-self: start; background: none; border: 0; color: var(--muted); cursor: pointer; font-size: .9rem; }
   .back:hover { color: var(--ink); }
   .picked { display: grid; gap: 2px; padding: 16px 18px; background: var(--paper-2); border-left: 3px solid var(--olive); }
@@ -220,21 +221,21 @@ import talk from '../assets/brad-talk.jpg';
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   label { display: grid; gap: 6px; font-size: .9rem; font-weight: 500; color: var(--ink-2); }
   .opt { color: var(--muted); font-weight: 400; }
-  input, select, textarea { width: 100%; padding: 13px 14px; border: 1px solid var(--rule); background: #fffdf8; color: var(--ink); font-size: 1rem; border-radius: 0; }
+  input, select, textarea { width: 100%; padding: 13px 14px; border: 1px solid var(--rule); background: var(--white); color: var(--ink); font-size: 1rem; border-radius: 0; }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ink); }
   fieldset { border: 0; }
   legend { font-size: .9rem; font-weight: 500; color: var(--ink-2); margin-bottom: 8px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { display: inline-flex; cursor: pointer; }
   .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .chip span { padding: 9px 15px; border: 1px solid var(--rule); background: #fffdf8; font-size: .92rem; }
+  .chip span { padding: 9px 15px; border: 1px solid var(--rule); background: var(--white); font-size: .92rem; }
   .chip input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .chip input:focus-visible + span { outline: 2px solid var(--olive); }
   .submit { margin-top: 6px; justify-content: center; }
 
   .done { display: grid; gap: 16px; padding: 20px 0; }
   .done h2 { font-size: 2.6rem; }
-  .preview-note { font-size: .9rem; color: #8a5a1a; max-width: 460px; }
+  .preview-note { font-size: .9rem; color: var(--graphite); max-width: 460px; }
   .again { justify-self: start; background: none; border: 0; cursor: pointer; }
 
   @media (max-width: 900px) {

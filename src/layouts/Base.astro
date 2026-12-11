@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { STAGING } from '../site';
+import { STAGING, chatWidgetId } from '../site';
+import LegalModal from '../components/LegalModal.astro';
 
 export interface Props {
   title: string;
@@ -39,5 +40,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <Nav />
     <main><slot /></main>
     <Footer />
+    <LegalModal />
+    {!chatWidgetId && STAGING && <div class="chat-stub" aria-hidden="true">Chat widget goes here</div>}
+    {chatWidgetId && (
+      <script is:inline src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id={chatWidgetId}></script>
+    )}
   </body>
 </html>

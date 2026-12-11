@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
+import { owner } from '../site';
+---
+
+<Base title="Privacy Policy · Brad Brondt" description="How Brad Brondt collects, uses and protects your information on bradbrondt.com, including text messages.">
+  <section class="legal-page">
+    <div class="wrap legal-prose">
+      <p class="legal-kicker">Legal</p>
+      <h1>Privacy Policy</h1>
+      <p class="legal-date">Last updated: {owner.lastUpdated}</p>
+
+      <p>
+        This Privacy Policy explains how <strong>{owner.name}</strong>, an individual doing business as
+        &ldquo;{owner.brand}&rdquo; (&ldquo;I,&rdquo; &ldquo;me,&rdquo; &ldquo;we&rdquo; or &ldquo;us&rdquo;),
+        collects, uses, shares and protects your information when you visit {owner.site}, chat with us,
+        book a call, or receive text messages from us. By using this website or giving us your information,
+        you agree to this policy.
+      </p>
+
+      <h2>Information we collect</h2>
+      <ul>
+        <li><strong>Information you give us.</strong> When you use the chat widget, book a call or contact us, you may give us your name, email address, mobile phone number and anything you write in your message, such as what kind of help you are looking for.</li>
+        <li><strong>Information collected automatically.</strong> When you visit the site we may collect technical information such as your IP address, browser and device type, the pages you view and the time of your visit, through cookies and similar tools.</li>
+      </ul>
+
+      <h2>How we use your information</h2>
+      <ul>
+        <li>To answer your questions and give you the information or services you ask for;</li>
+        <li>To schedule, confirm and remind you about calls you book;</li>
+        <li>To follow up with you about the services you asked about;</li>
+        <li>To run, protect and improve this website; and</li>
+        <li>To comply with the law.</li>
+      </ul>
+
+      <h2>Text messages (SMS)</h2>
+      <p>
+        <strong>How you opt in.</strong> You can choose to receive text messages when you start a conversation
+        in the chat widget on this website, enter your mobile number, and check the consent box that the widget
+        shows, or when you book a call on this site and check the text-message box on the booking form. These boxes are never checked for you, and you don't have to check them to chat or book.
+      </p>
+      <p>
+        <strong>What we send.</strong> The {owner.brand} text program sends replies to your questions,
+        appointment confirmations and reminders for calls you book, and follow-up messages about the services
+        you asked about (my mortgage team, my software for loan officers and real estate agents, or custom
+        systems for local service businesses).
+      </p>
+      <ul>
+        <li><strong>Consent is not a condition of purchase.</strong> You do not have to agree to text messages to buy anything or to work with us.</li>
+        <li><strong>Message frequency varies</strong> based on your conversation with us.</li>
+        <li><strong>Message and data rates may apply,</strong> depending on your mobile carrier and plan.</li>
+        <li><strong>To stop,</strong> reply <strong>STOP</strong> to any message. You will get one message confirming you are unsubscribed, and no more after that. You can also tell us any other reasonable way.</li>
+        <li><strong>For help,</strong> reply <strong>HELP</strong>, or contact us at <Contact field="phone" /> or <Contact field="email" />.</li>
+        <li>Mobile carriers are not liable for delayed or undelivered messages.</li>
+      </ul>
+      <p>
+        <strong>No mobile information will be shared with third parties or affiliates for marketing or
+        promotional purposes.</strong> All the categories of sharing described in this policy exclude text
+        messaging originator opt-in data and consent; this information will not be shared with any third parties.
+      </p>
+
+      <h2>How we share information</h2>
+      <p>We do not sell your personal information. We share it only:</p>
+      <ul>
+        <li>With service providers that help us run this website, our CRM, chat, scheduling and messaging, only to provide those services to us and under confidentiality obligations;</li>
+        <li>With my mortgage team at The Brondt Cook Group, a DBA of Acre Mortgage and Financial, Inc. (NMLS 13988), only if you ask us to connect you about a mortgage, and never including your text-message opt-in data or consent;</li>
+        <li>When the law requires it, or to protect our rights, safety or property.</li>
+      </ul>
+
+      <h2>Mortgage applications</h2>
+      <p>
+        This website does not take loan applications. If you apply for a mortgage, the application and the
+        financial information you give with it are handled by Acre Mortgage and Financial, Inc. under its own
+        privacy notice, as required by the federal Gramm-Leach-Bliley Act. Please do not send Social Security
+        numbers, account numbers or other financial details through the chat widget.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>
+        We use cookies and similar tools to make the site work and to understand how it is used. You can block or
+        delete cookies in your browser settings.
+      </p>
+
+      <h2>Your choices and rights</h2>
+      <p>
+        You can ask us what information we have about you, ask us to correct or delete it, or tell us to stop
+        contacting you, by contacting us below. Depending on the state you live in, you may have more rights
+        under state privacy law; we will respond as that law requires and will not treat you differently for
+        using them.
+      </p>
+
+      <h2>Security</h2>
+      <p>
+        We use reasonable safeguards to protect your information. No website or transmission is completely
+        secure, so we cannot guarantee absolute security.
+      </p>
+
+      <h2>Children</h2>
+      <p>This website is for adults. It is not directed to anyone under 18, and we do not knowingly collect their information.</p>
+
+      <h2>Links to other websites</h2>
+      <p>
+        This site links to other websites, including my mortgage team and my software products (Cerberus CRM,
+        WebinarFuse and Scriptesia). Those sites have their own privacy policies, and this policy does not cover them.
+      </p>
+
+      <h2>Use of AI</h2>
+      <p>
+        We may use artificial intelligence tools to help answer chats, schedule calls and write messages. AI does
+        not make lending decisions; loan decisions are made by licensed people at Acre Mortgage and Financial, Inc.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>If we change this policy, we will post the new version here and update the date at the top.</p>
+
+      <h2>Contact us</h2>
+      <p>
+        {owner.name}<br />
+        <Contact field="cityState" /><br />
+        <Contact field="email" /><br />
+        <Contact field="phone" />
+      </p>
+    </div>
+  </section>
+</Base>

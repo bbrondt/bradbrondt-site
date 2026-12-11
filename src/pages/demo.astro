@@ -80,6 +80,7 @@ import talk from '../assets/brad-talk.jpg';
             </div>
           </fieldset>
           <label>Anything I should know first? <span class="opt">(optional)</span><textarea name="notes" rows="3"></textarea></label>
+          <label class="consent"><input type="checkbox" name="sms_consent" value="yes" /><span>I agree to receive text messages from Brad Brondt about my call and the services I asked about. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a></span></label>
           <button class="btn submit" type="submit">Confirm the call</button>
         </form>
 
@@ -236,6 +237,9 @@ import talk from '../assets/brad-talk.jpg';
 
   .done { display: grid; gap: 16px; padding: 20px 0; }
   .done h2 { font-size: 2.6rem; }
+  .consent { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; font-size: .8rem; line-height: 1.5; color: var(--graphite); }
+  .consent input { width: 20px; height: 20px; margin-top: 2px; padding: 0; accent-color: var(--cobalt); }
+  .consent a { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 2px; font-weight: 700; color: var(--ink); }
   .preview-note { font-size: .9rem; color: var(--graphite); max-width: 460px; }
   .again { justify-self: start; background: none; border: 0; cursor: pointer; }
 

@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
+import { owner } from '../site';
+---
+
+<Base title="Terms of Service · Brad Brondt" description="The terms for using bradbrondt.com, including the Brad Brondt text message program.">
+  <section class="legal-page">
+    <div class="wrap legal-prose">
+      <p class="legal-kicker">Legal</p>
+      <h1>Terms of Service</h1>
+      <p class="legal-date">Last updated: {owner.lastUpdated}</p>
+
+      <h2>1. Agreement</h2>
+      <p>
+        These Terms of Service (&ldquo;Terms&rdquo;) cover your use of {owner.site}, run by
+        <strong>{owner.name}</strong>, an individual doing business as &ldquo;{owner.brand}&rdquo;
+        (&ldquo;I,&rdquo; &ldquo;me,&rdquo; &ldquo;we&rdquo; or &ldquo;us&rdquo;). By using the site, you agree to
+        these Terms. If you do not agree, please do not use the site.
+      </p>
+
+      <h2>2. Age</h2>
+      <p>You must be at least 18 to use this site, use the chat widget, book a call or sign up for text messages.</p>
+
+      <h2>3. What this site is</h2>
+      <p>
+        This is my personal website. It explains what I do and points you to the right place: my mortgage team,
+        my software for loan officers and real estate agents, or custom systems for local service businesses.
+      </p>
+
+      <h2>4. Mortgage services</h2>
+      <p>
+        I am a loan officer, {owner.name}, NMLS 242550, licensed in New Jersey and Pennsylvania, and Branch Manager of
+        The Brondt Cook Group, a DBA of Acre Mortgage and Financial, Inc., NMLS 13988. Mortgage loans are offered only
+        through Acre Mortgage and Financial, Inc., under its own terms and disclosures. Nothing on this site is a loan
+        application, a commitment to lend, a pre-approval, or a promise of any rate or term. Loans are subject to
+        underwriting and eligibility. Equal Housing Opportunity.
+      </p>
+
+      <h2>5. Software and services</h2>
+      <p>
+        Cerberus CRM, WebinarFuse and Scriptesia are software products, separate from mortgage lending, and each has
+        its own terms. Anything we build or set up for you is covered by the written agreement for that work. We don't
+        promise any particular number of leads, sales or results.
+      </p>
+
+      <h2>6. Not advice</h2>
+      <p>
+        The content on this site is general information. It is not financial, legal, tax or investment advice.
+        Talk to a qualified professional about your own situation.
+      </p>
+
+      <h2>7. Using the site</h2>
+      <p>
+        Please use the site lawfully. Don't give false information, try to get into parts of the site you aren't
+        allowed into, interfere with how it works, or scrape it with automated tools.
+      </p>
+
+      <h2>8. Contact by phone, email and text</h2>
+      <p>
+        When you give us your contact information and ask us to contact you, you agree that we may reply by phone,
+        email or, if you opted in, by text message, about your question and the services you asked about. Agreeing
+        to text messages is never a condition of buying anything. You can withdraw consent at any time as described
+        below.
+      </p>
+
+      <h2>9. Text message (SMS) terms</h2>
+      <ul>
+        <li><strong>Program:</strong> {owner.brand}. Replies to your questions, appointment confirmations and reminders for calls you book, and follow-up about the services you asked about.</li>
+        <li><strong>How you opt in:</strong> in the chat widget on {owner.site}, or on the booking form when you book a call, by entering your mobile number and checking the text-message consent box. The box is never checked for you, and you don't need it to chat or book. You must be 18 or older.</li>
+        <li><strong>Message frequency varies.</strong></li>
+        <li><strong>Message and data rates may apply.</strong></li>
+        <li><strong>Reply STOP</strong> to any message to opt out. You will get one confirmation message and no more after that.</li>
+        <li><strong>Reply HELP</strong> for help, or contact us at <Contact field="phone" /> or <Contact field="email" />.</li>
+        <li>Carriers are not liable for delayed or undelivered messages.</li>
+        <li>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. See the <a href="/privacy">Privacy Policy</a>.</li>
+      </ul>
+
+      <h2>10. Use of AI</h2>
+      <p>
+        We may use artificial intelligence tools to help answer chats, schedule calls and write messages. AI does not
+        make lending decisions.
+      </p>
+
+      <h2>11. Our content</h2>
+      <p>
+        The text, videos, images, logos and design on this site belong to us or are used with permission. Please don't
+        copy or republish them without our written permission.
+      </p>
+
+      <h2>12. Other websites</h2>
+      <p>
+        This site links to other websites. We aren't responsible for their content or practices, and a link isn't an
+        endorsement.
+      </p>
+
+      <h2>13. No warranties</h2>
+      <p>
+        THIS SITE AND ITS CONTENT ARE PROVIDED &ldquo;AS IS&rdquo; AND &ldquo;AS AVAILABLE,&rdquo; WITHOUT WARRANTIES OF
+        ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+        NON-INFRINGEMENT. WE DON'T PROMISE THE SITE WILL ALWAYS BE AVAILABLE OR ERROR-FREE.
+      </p>
+
+      <h2>14. Limit of liability</h2>
+      <p>
+        TO THE FULLEST EXTENT THE LAW ALLOWS, WE ARE NOT LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR
+        PUNITIVE DAMAGES ARISING FROM YOUR USE OF, OR INABILITY TO USE, THIS SITE.
+      </p>
+
+      <h2>15. Indemnification</h2>
+      <p>
+        You agree to hold us harmless from claims, losses and expenses that come from your misuse of the site or your
+        breaking these Terms.
+      </p>
+
+      <h2>16. Governing law</h2>
+      <p>
+        These Terms are governed by the laws of the State of {owner.state}, without regard to its conflict-of-law rules,
+        and disputes will be handled in the state or federal courts located in {owner.state}.
+      </p>
+
+      <h2>17. Changes</h2>
+      <p>If we change these Terms, we will post the new version here and update the date at the top. Using the site after that means you accept the change.</p>
+
+      <h2>18. Contact us</h2>
+      <p>
+        {owner.name}<br />
+        <Contact field="cityState" /><br />
+        <Contact field="email" /><br />
+        <Contact field="phone" />
+      </p>
+    </div>
+  </section>
+</Base>

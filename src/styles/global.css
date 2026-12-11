@@ -85,15 +85,23 @@ em { font-style: normal; }
 .link:hover { color: var(--cobalt); }
 :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
 
-/* Checkerboard: Ink and White, texture at an edge only. */
-.checker {
-  position: absolute; width: 112px; height: 84px; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Crect width='56' height='56' fill='%23fff'/%3E%3Crect width='28' height='28' fill='%230C0B0B'/%3E%3Crect x='28' y='28' width='28' height='28' fill='%230C0B0B'/%3E%3C/svg%3E") 0 0 / 56px 56px;
-}
-
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 .staging-bar {
   background: var(--pink); color: var(--white); text-align: center;
   font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding: 6px 16px;
 }
+
+/* Legal pages (privacy, terms) and the legal pop-up share these styles. */
+.legal-page { padding: clamp(48px, 7vw, 96px) 0; }
+.legal-prose { max-width: 760px; }
+.legal-kicker { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--graphite); }
+.legal-prose h1 { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: -0.02em; line-height: .92; font-size: clamp(2.4rem, 6vw, 4.4rem); color: var(--cobalt); margin: 16px 0 8px; }
+.legal-date { font-size: .85rem; color: var(--graphite); margin-bottom: 32px; }
+.legal-prose h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.25rem; line-height: 1; margin: 40px 0 16px; padding-top: 16px; border-top: 3px solid var(--ink); }
+.legal-prose p, .legal-prose li { font-size: 1rem; line-height: 1.65; }
+.legal-prose p + p { margin-top: 16px; }
+.legal-prose ul { margin: 16px 0 16px 24px; display: grid; gap: 8px; }
+.legal-prose a { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 4px; font-weight: 700; }
+.needed { background: var(--pink); color: var(--white); padding: 0 6px; font-weight: 800; }
+.chat-stub { position: fixed; right: 16px; bottom: 16px; z-index: 900; background: var(--cobalt); color: var(--white); border: 3px solid var(--ink); padding: 12px 16px; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }

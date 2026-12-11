@@ -1,0 +1,73 @@
+---
+// Blog index. Posts are written in the Brad Brondt Workspace (Content → Video to Blog, or Blog → New post)
+// and pulled in at build time by scripts/fetch-hub.mjs. Publishing in the Workspace rebuilds the site.
+import Base from '../../layouts/Base.astro';
+import { postsFor, postDate, postTeaser, postCategory, postYouTubeId } from '../../lib/hub';
+
+const cards = postsFor('en').map((post) => {
+  const yt = postYouTubeId(post);
+  return { post, href: `/blog/${post.slug}`, date: postDate(post), teaser: postTeaser(post), category: postCategory(post),
+    cover: post.cover_image_url || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : ''), video: Boolean(yt) };
+});
+const fmt = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+
+<Base title="Blog · Brad Brondt" description="Videos and articles from Brad Brondt on marketing, follow-up and building the systems that bring clients to you.">
+  <section class="blog-hero">
+    <div class="wrap">
+      <p class="kicker">The blog</p>
+      <h1 class="serif">What I'm <em>learning,</em> as I build it.</h1>
+      <p class="lede">Every post starts as a video. Watch it, or read the short version.</p>
+    </div>
+  </section>
+
+  <section class="blog-list">
+    <div class="wrap">
+      {cards.length ? (
+        <div class="grid">
+          {cards.map(({ post, href, date, teaser, category, cover, video }) => (
+            <article class="card">
+              <a class="cover" href={href} tabindex="-1" aria-hidden="true">
+                {cover ? <img src={cover} alt="" loading="lazy" decoding="async" /> : <span class="blank">{category || 'Brad Brondt'}</span>}
+                {video && <span class="play">▶ Video</span>}
+              </a>
+              <div class="body">
+                <p class="meta">{category && <span>{category}</span>}{date && <time datetime={date}>{fmt(date)}</time>}</p>
+                <h2><a href={href}>{post.title}</a></h2>
+                {teaser && <p class="teaser">{teaser}</p>}
+                <a class="link" href={href} aria-label={`Read: ${post.title}`}>Read it</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="empty">
+          <h2 class="serif">First post <em>soon.</em></h2>
+          <p>I'm recording the first videos now. Questions in the meantime? Click the chat button on the right side of the screen.</p>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .blog-hero { padding: clamp(56px, 8vw, 112px) 0 clamp(32px, 4vw, 56px); border-bottom: 3px solid var(--ink); }
+  .kicker { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--graphite); margin-bottom: 16px; }
+  .blog-hero h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); max-width: 14ch; }
+  .lede { margin-top: 24px; font-size: 1.15rem; max-width: 44ch; }
+  .blog-list { padding: clamp(48px, 6vw, 88px) 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 32px; }
+  .card { background: var(--white); border: 3px solid var(--ink); display: flex; flex-direction: column; }
+  .cover { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--ink); border-bottom: 3px solid var(--ink); overflow: hidden; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .blank { display: grid; place-items: center; height: 100%; color: var(--yellow); font-family: var(--display); text-transform: uppercase; font-size: 1.4rem; padding: 16px; text-align: center; }
+  .play { position: absolute; left: 12px; bottom: 12px; background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); padding: 4px 10px; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .body { padding: 24px; display: grid; gap: 12px; align-content: start; flex: 1; }
+  .meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--graphite); }
+  .meta span { color: var(--cobalt); }
+  .card h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.35rem; line-height: 1.05; }
+  .teaser { color: var(--graphite); line-height: 1.55; }
+  .card .link { justify-self: start; margin-top: auto; }
+  .empty { max-width: 640px; border: 3px solid var(--ink); background: var(--white); padding: clamp(32px, 5vw, 56px); }
+  .empty h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 16px; }
+</style>

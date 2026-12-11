@@ -3,19 +3,31 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { STAGING, chatWidgetId } from '../site';
+import { hubTracking, hubSnippets, hubBots } from '../lib/hub';
 import LegalModal from '../components/LegalModal.astro';
 
 export interface Props {
   title: string;
   description?: string;
+  /** Social share image (absolute or root-relative) and og:type, for blog posts. */
+  image?: string | null;
+  ogType?: 'website' | 'article';
 }
 
 const {
   title,
+  image = null,
+  ogType = 'website',
   description = 'Brad Brondt: loan officer since 2009 who builds his own systems, tests them on his own mortgage business, then hands them to loan officers and agents.',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image ? new URL(image, Astro.site).href : null;
+// Tracking, header/footer code and the chat widget come from the Brad Brondt Workspace
+// (Website → Tracking & code), pulled in at build time by scripts/fetch-hub.mjs.
+const { metaPixelId, ga4Id, gtmId } = hubTracking;
+const chatEmbed = hubBots.chatWidgetEmbed;
+const hasChat = Boolean(chatEmbed || chatWidgetId);
 ---
 
 <!doctype html>
@@ -29,21 +41,31 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     {STAGING && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="theme-color" content="#0C0B0B" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {gtmId && <script is:inline set:html={`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`} />}
+    {ga4Id && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>}
+    {ga4Id && <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4Id}');`} />}
+    {metaPixelId && <script is:inline set:html={`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixelId}');fbq('track','PageView');`} />}
+    {hubSnippets.head && <Fragment set:html={hubSnippets.head} />}
   </head>
   <body>
+    {gtmId && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>}
+    {hubSnippets.bodyStart && <Fragment set:html={hubSnippets.bodyStart} />}
     {STAGING && <div class="staging-bar">Staging preview · not public yet</div>}
     <Nav />
     <main><slot /></main>
     <Footer />
     <LegalModal />
-    {!chatWidgetId && STAGING && <div class="chat-stub" aria-hidden="true">Chat widget goes here</div>}
-    {chatWidgetId && (
+    {!hasChat && STAGING && <div class="chat-stub" aria-hidden="true">Chat widget goes here</div>}
+    {chatEmbed && <Fragment set:html={chatEmbed} />}
+    {!chatEmbed && chatWidgetId && (
       <script is:inline src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id={chatWidgetId}></script>
     )}
+    {hubSnippets.bodyEnd && <Fragment set:html={hubSnippets.bodyEnd} />}
   </body>
 </html>

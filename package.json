@@ -7,7 +7,9 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "fetch-hub": "node scripts/fetch-hub.mjs",
+    "prebuild": "node scripts/fetch-hub.mjs"
   },
   "dependencies": {
     "astro": "^4.15.0"

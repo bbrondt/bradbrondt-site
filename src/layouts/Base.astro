@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { STAGING, chatWidgetId } from '../site';
-import { hubTracking, hubSnippets, hubBots } from '../lib/hub';
+import { hubTracking, hubSnippets, chatEmbedFor, chatOffFor } from '../lib/hub';
 import LegalModal from '../components/LegalModal.astro';
 
 export interface Props {
@@ -26,7 +26,8 @@ const ogImage = image ? new URL(image, Astro.site).href : null;
 // Tracking, header/footer code and the chat widget come from the Brad Brondt Workspace
 // (Website → Tracking & code), pulled in at build time by scripts/fetch-hub.mjs.
 const { metaPixelId, ga4Id, gtmId } = hubTracking;
-const chatEmbed = hubBots.chatWidgetEmbed;
+const chatEmbed = chatEmbedFor(Astro.url.pathname);
+const chatOff = chatOffFor(Astro.url.pathname);
 const hasChat = Boolean(chatEmbed || chatWidgetId);
 ---
 
@@ -61,9 +62,9 @@ const hasChat = Boolean(chatEmbed || chatWidgetId);
     <main><slot /></main>
     <Footer />
     <LegalModal />
-    {!hasChat && STAGING && <div class="chat-stub" aria-hidden="true">Chat widget goes here</div>}
+    {!chatOff && !hasChat && STAGING && <div class="chat-stub" aria-hidden="true">Chat widget goes here</div>}
     {chatEmbed && <Fragment set:html={chatEmbed} />}
-    {!chatEmbed && chatWidgetId && (
+    {!chatOff && !chatEmbed && chatWidgetId && (
       <script is:inline src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id={chatWidgetId}></script>
     )}
     {hubSnippets.bodyEnd && <Fragment set:html={hubSnippets.bodyEnd} />}

@@ -14,7 +14,7 @@ export interface HubConfig {
   tracking?: { meta_pixel_id?: string | null; ga4_id?: string | null; gtm_container_id?: string | null } | null;
   snippets?: { head?: string | null; body_start?: string | null; body_end?: string | null } | null;
   calendars?: { label: string; ghl_calendar_id: string; url: string }[];
-  bots?: { chat_widget_embed?: string | null; ai_agent_id?: string | null } | null;
+  bots?: { chat_widget_embed?: string | null; ai_agent_id?: string | null; widgets?: { id: string; name?: string; code: string }[]; pages?: Record<string, string | null>; default_widget_id?: string | null } | null;
   /** Workspace → Pages → Logo size: the header logo's height on a computer, in px. */
   appearance?: { logo_height?: number } | null;
   /** Videos uploaded in the Workspace (Website → Pages), by slot. Only "homepage" is read here. */
@@ -163,3 +163,27 @@ export const postUpdatedDate = (p: HubPost): string => {
   const upd = /^\d{4}-\d{2}-\d{2}/.exec(p.updated_at || "")?.[0] || "";
   return upd && pub && upd > pub ? upd : "";
 };
+
+/**
+ * The chat widget code for one page, as chosen in the Workspace (Website → Pages): the page's own pick,
+ * nothing when the page is set to no widget, else the default widget (chat_widget_embed).
+ */
+export function chatEmbedFor(pathname: string): string {
+  const bots = hubConfig.bots || {};
+  const path = pathname.replace(/\/+$/, '') || '/';
+  const pages = bots.pages && typeof bots.pages === 'object' ? bots.pages : {};
+  if (path in pages) {
+    const id = pages[path];
+    if (id === null) return '';
+    const w = (Array.isArray(bots.widgets) ? bots.widgets : []).find((x) => x && x.id === id);
+    if (w && hubStr(w.code)) return hubStr(w.code);
+  }
+  return hubBots.chatWidgetEmbed;
+}
+
+/** True when the Workspace sets this page to show no chat widget at all. */
+export function chatOffFor(pathname: string): boolean {
+  const pages = hubConfig.bots?.pages;
+  const path = pathname.replace(/\/+$/, '') || '/';
+  return Boolean(pages && typeof pages === 'object' && path in pages && pages[path] === null);
+}

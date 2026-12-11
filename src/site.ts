@@ -31,7 +31,7 @@ export const videos = {
 // Brad registers as a sole proprietor, so these must match his A2P registration
 // exactly. An empty value shows a "needed" placeholder on staging.
 export const owner = {
-  name: 'Brad Brondt',            // legal name of the sole proprietor
+  name: 'Bradley Brondt',         // legal name of the sole proprietor
   brand: 'Brad Brondt',           // the SMS program / brand name
   site: 'bradbrondt.com',
   email: 'bbrondt@gmail.com',     // support email (Brad, 2026-12-11; will change later)

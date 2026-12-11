@@ -25,7 +25,7 @@ const beliefs = [
       {hasHero ? (
       <div class="player" id="player">
         <video id="vid" src={hv.loop} poster={hv.poster} data-full={hv.full} autoplay muted loop playsinline preload="auto">
-          <track kind="captions" src={hv.captions} srclang="en" label="English" default />
+          {hv.captions && <track kind="captions" src={hv.captions} srclang="en" label="English" default />}
         </video>
         <p class="cap" id="cap" aria-live="off"></p>
         <button class="sound" id="sound" type="button">▶ Watch with sound <span>{hv.length}</span></button>

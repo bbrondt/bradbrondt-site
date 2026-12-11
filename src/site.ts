@@ -42,3 +42,11 @@ export const owner = {
 // HighLevel (Cerberus CRM) chat widget. Paste the widget ID from the
 // widget's embed code (data-widget-id="..."). Empty = no widget on the page.
 export const chatWidgetId = '';
+
+// Going live without the A2P details would publish policies with no support
+// contact and a chat CTA with no chat. Fail the build instead.
+if (!STAGING) {
+  const missing = (['email', 'phone', 'cityState'] as const).filter((k) => !owner[k]);
+  if (!chatWidgetId) missing.push('chatWidgetId' as never);
+  if (missing.length) throw new Error(`site.ts: set ${missing.join(', ')} before turning STAGING off`);
+}

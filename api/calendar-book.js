@@ -3,6 +3,8 @@
 // consent record with the booking lead (proof of opt-in for A2P). HighLevel sends the confirmations.
 // Required: first name, email, a time. Optional: last name, phone, and the two text-message consent boxes (never
 // required, never pre-checked). A box only counts when a phone number was given.
+import { SMS_TRANSACTIONAL, SMS_MARKETING, CONSENT_LINKS } from '../src/consent.js';
+
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const norm = (p) => { let d = p.replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1); return d.length === 10 ? `+1${d}` : ''; };
 
@@ -39,7 +41,7 @@ export default async function handler(req, res) {
     consent: {
       captured_at: new Date().toISOString(), page: str(b.page, 300) || '/demo', ip, user_agent: ua, phone: phone || null,
       sms_transactional: transactional, sms_marketing: marketing,
-      transactional_text: str(b.transactional_text, 1500) || null, marketing_text: str(b.marketing_text, 1500) || null,
+      transactional_text: SMS_TRANSACTIONAL, marketing_text: SMS_MARKETING, links_shown: CONSENT_LINKS,
       notes: notes || null,
     },
   };

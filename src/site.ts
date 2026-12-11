@@ -46,12 +46,12 @@ export const owner = {
 export const chatWidgetId = '';
 
 /**
- * Booking page (/demo) on or off. OFF while A2P 10DLC review runs (2026-12-11, Brad's call): the chat widget must be
- * the only place on the site that collects text-message consent, and /demo has its own SMS consent box.
+ * Booking page (/demo) on or off. ON (Brad, 2026-12-11): booking is the A2P opt-in, with two optional, unchecked text
+ * boxes (transactional and marketing; wording in src/consent.js). The HighLevel chat widget has its own two boxes.
  * Off = /demo redirects home, every "Book a call" becomes "Chat with me" (opens the chat widget), /demo leaves the
- * sitemap, and the legal pages name only the chat widget as the opt-in. Turn back on once Brad is A2P approved.
+ * sitemap, and the legal pages name only the chat widget as the opt-in.
  */
-export const BOOKING_ON = false;
+export const BOOKING_ON = true;
 export const cta = BOOKING_ON
   ? { href: '/demo', label: 'Book a call with me', short: 'Book a call' }
   : { href: '#chat', label: 'Chat with me', short: 'Chat with me' };

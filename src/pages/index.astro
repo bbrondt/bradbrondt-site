@@ -1,773 +1,383 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
+import point from '../assets/brad-point.jpg';
+import windowShot from '../assets/brad-window.jpg';
+import { STAGING, videos } from '../site';
+const hv = videos.hero;
+const hasHero = Boolean(hv.loop && hv.full);
+const sv = videos.story;
+
+// Copy comes from ~/Second Brain plus Brad's own description of his rings (2026-11-19).
+const beliefs = [
+  { t: 'Trust gets built on video.', b: 'An ad can get attention. People trust you after they’ve seen and heard you.' },
+  { t: 'A CRM doesn’t make leads.', b: 'Loan officers who expected it to, canceled. So I don’t promise it. I promise follow-up.' },
+  { t: 'Some things shouldn’t be automated.', b: 'A holiday touch should be a real video from you, not one more automated email.' },
+  { t: 'I only charge for what’s worth it.', b: 'People offered me $1,000 for my client research. It wasn’t good enough yet, so I kept rebuilding it.' },
+];
 ---
 
-<Base title="Brad Brondt — Mortgage Loan Officer | South Jersey & Philadelphia">
-  <Nav />
-  <main>
-
-    <!-- =====================================================
-         HERO
-         ===================================================== -->
-    <section class="hero" aria-label="Introduction">
-      <!-- Background grid pattern -->
-      <div class="hero__grid" aria-hidden="true"></div>
-      <!-- Glow orb -->
-      <div class="hero__glow" aria-hidden="true"></div>
-
-      <div class="container">
-        <div class="hero__content">
-          <h1 class="hero__heading">
-            <span class="gradient-text">Mortgage.</span><br />
-            With math.<br />
-            No jargon.
-          </h1>
-
-          <p class="hero__sub">
-            I've been closing home loans since 2009. Every rate cycle. Every market. 
-            Thousands of buyers. If you're thinking about buying — let's figure out 
-            exactly where you stand, in plain English.
-          </p>
-
-          <div class="hero__actions">
-            <a href="/webinar" class="btn btn--primary btn--lg">
-              Join the Free Webinar
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/about" class="btn btn--ghost btn--lg">
-              About Brad
-            </a>
-          </div>
-
-          <!-- Trust bar -->
-          <div class="hero__trust">
-            <div class="hero__trust-item">
-              <span class="hero__trust-num">16+</span>
-              <span class="hero__trust-label">Years closing loans</span>
-            </div>
-            <div class="hero__trust-divider" aria-hidden="true"></div>
-            <div class="hero__trust-item">
-              <span class="hero__trust-num">1,000s</span>
-              <span class="hero__trust-label">of buyers helped</span>
-            </div>
-            <div class="hero__trust-divider" aria-hidden="true"></div>
-            <div class="hero__trust-item">
-              <span class="hero__trust-num">NJ + PA</span>
-              <span class="hero__trust-label">Service area</span>
-            </div>
-          </div>
+<Base title="Brad Brondt · I help people build authority, so clients come to them">
+  <!-- HERO / WATCH -->
+  <section class="hero" id="watch">
+    <span class="checker" aria-hidden="true"></span>
+    <div class="wrap hero-inner">
+      {hasHero ? (
+      <div class="player" id="player">
+        <video id="vid" src={hv.loop} poster={hv.poster} data-full={hv.full} autoplay muted loop playsinline preload="auto">
+          {hv.captions && <track kind="captions" src={hv.captions} srclang="en" label="English" default />}
+        </video>
+        <p class="cap" id="cap" aria-live="off"></p>
+        <button class="sound" id="sound" type="button">▶ Watch with sound <span>{hv.length}</span></button>
+        <div class="bar" id="bar" hidden>
+          <button id="pp" type="button" aria-label="Pause">❚❚</button>
+          <div class="track"><b id="prog"></b></div>
+          <span id="time">0:00</span>
         </div>
       </div>
-    </section>
+      ) : STAGING ? (
+        <div class="player player-empty"><div class="slot"><b>VSL goes here</b><span>9:16 hero video · set it in src/site.ts</span></div></div>
+      ) : null}
 
-    <!-- =====================================================
-         TAGLINE MARQUEE
-         ===================================================== -->
-    <div class="marquee-wrap" aria-hidden="true">
-      <div class="marquee">
-        <span>Mortgage with math</span>
-        <span class="marquee__dot">·</span>
-        <span>No jargon, no shame, no "let's see"</span>
-        <span class="marquee__dot">·</span>
-        <span>Closing loans since 2009</span>
-        <span class="marquee__dot">·</span>
-        <span>South Jersey & Philly suburbs</span>
-        <span class="marquee__dot">·</span>
-        <span>Mortgage with math</span>
-        <span class="marquee__dot">·</span>
-        <span>No jargon, no shame, no "let's see"</span>
-        <span class="marquee__dot">·</span>
-        <span>Closing loans since 2009</span>
-        <span class="marquee__dot">·</span>
-        <span>South Jersey & Philly suburbs</span>
-        <span class="marquee__dot">·</span>
+      <div class="hero-copy">
+        <p class="kicker">Loan officer since 2009 · NMLS 242550</p>
+        <h1 class="serif">I help people build <em>authority,</em> so clients come to them.</h1>
+        <p class="lede">I started with my own mortgage business. Now I build the same systems for loan officers, real estate agents and local service businesses: the website, the follow-up, the video.</p>
+        <div class="row">
+          <a href="/demo" class="btn">Book a call with me</a>
+          <a href="#rings" class="link">Find where you fit</a>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- =====================================================
-         WEBINAR SPOTLIGHT
-         ===================================================== -->
-    <section class="section webinar-spot" id="webinar">
-      <div class="container container--narrow">
-        <div class="webinar-card">
-          <div class="webinar-card__badge">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            Free Live Webinar
-          </div>
-          <h2 class="webinar-card__title">Home Buyer Readiness Workshop</h2>
-          <p class="webinar-card__desc">
-            In about an hour, I'll walk you through everything — your credit score targets, 
-            how much you actually need to bring to the table, what the full process looks like, 
-            and how to know if now is the right time. No selling. Just answers.
-          </p>
-          <ul class="webinar-card__points" role="list">
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              Understand your credit score & what it means for your rate
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              Learn exactly how much cash you need to buy
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              See the full process from application to closing in plain English
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              Get your personal readiness score & know your next step
-            </li>
-          </ul>
-          <a href="/webinar" class="btn btn--primary btn--lg">
-            Reserve My Spot — It's Free
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <!-- TODO: Replace with real next webinar date -->
-          <p class="webinar-card__next">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            Next session: <strong>[ADD DATE HERE]</strong> — spots are limited
-          </p>
+  <!-- RINGS -->
+  <section class="rings" id="rings">
+    <div class="wrap rings-inner">
+      <div class="rings-copy">
+        <h2 class="serif">It starts in the middle, with my <em>own</em> business.</h2>
+        <p>Everything gets built and tested on my mortgage business first. Then it moves out a ring.</p>
+        <ol class="ring-list">
+          <li><a href="#mortgage"><span class="dot d1"></span><b>Need a mortgage?</b> My team does loans for a living.</a></li>
+          <li><a href="#pros"><span class="dot d2"></span><b>Loan officer or agent?</b> The systems are already built.</a></li>
+          <li><a href="#local"><span class="dot d3"></span><b>Run a local service business?</b> We build it custom.</a></li>
+        </ol>
+      </div>
+      <svg class="target" viewBox="0 0 520 520" role="img" aria-label="Three rings: my mortgage business in the center, then loan officers and agents, then local service businesses">
+        <defs>
+          <path id="arc3" d="M 260 260 m -228 0 a 228 228 0 1 1 456 0" />
+          <path id="arc2" d="M 260 260 m -158 0 a 158 158 0 1 1 316 0" />
+        </defs>
+        <a href="#local"><circle class="r3" cx="260" cy="260" r="255" /></a>
+        <a href="#pros"><circle class="r2" cx="260" cy="260" r="185" /></a>
+        <a href="#mortgage"><circle class="r1" cx="260" cy="260" r="112" /></a>
+        <text class="arc a3"><textPath href="#arc3" startOffset="50%" text-anchor="middle">Any local service business · custom systems</textPath></text>
+        <text class="arc a2"><textPath href="#arc2" startOffset="50%" text-anchor="middle">Loan officers and real estate agents · prebuilt</textPath></text>
+        <text class="mid" x="260" y="248" text-anchor="middle">My mortgage</text>
+        <text class="mid" x="260" y="276" text-anchor="middle">business</text>
+        <text class="mid-s" x="260" y="304" text-anchor="middle">since 2009</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- RING 1: MORTGAGE -->
+  <section class="door" id="mortgage">
+    <div class="wrap door-inner">
+      <p class="ring-tag"><span class="num">01</span><span class="tag t1">The middle ring</span></p>
+      <h2 class="serif">Buying a home or refinancing?</h2>
+      <div class="door-body">
+        <p>That’s my day job. My team at The Brondt Cook Group, a DBA of Acre Mortgage and Financial, Inc., helps people buy, refinance, invest and renovate. We explain your options with real numbers before you commit to anything.</p>
+        <a class="link" href="https://thebrondtcookgroup.com" target="_blank" rel="noopener">Go to The Brondt Cook Group ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RING 2: PROS -->
+  <section class="door" id="pros">
+    <div class="wrap door-inner">
+      <p class="ring-tag"><span class="num">02</span><span class="tag t2">The second ring</span></p>
+      <h2 class="serif">Loan officer or real estate agent? It’s already <em>built.</em></h2>
+      <div class="door-body">
+        <p>I built these for my own business, and they’re set up and ready for yours.</p>
+        <ul class="built">
+          <li><a href="https://cerberuscrm.com" target="_blank" rel="noopener"><b>Cerberus CRM</b><span>Mortgage and realtor versions, built on HighLevel. Pipelines, 69 automated workflows, referral partner tools and funnels. It won’t make leads for you. It follows up on the ones you get.</span><i>↗</i></a></li>
+          <li><a href="/demo"><b>Your website</b><span>Built on your brand and wired into your CRM, so every lead lands where it should. Mortgage sites come with calculators and NMLS compliance; realtor sites come with home search.</span><i>→</i></a></li>
+          <li><a href="https://webinarfuse.com" target="_blank" rel="noopener"><b>WebinarFuse</b><span>Researches your buyer, writes your webinar word for word, and runs it on a teleprompter while you present.</span><i>↗</i></a></li>
+          <li><a href="https://scriptesia.com" target="_blank" rel="noopener"><b>Scriptesia</b><span>A video a day in your own voice. Talk out the idea, it writes the script, and the teleprompter scrolls when you talk.</span><i>↗</i></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RING 3: LOCAL -->
+  <section class="door" id="local">
+    <div class="wrap door-inner">
+      <p class="ring-tag"><span class="num">03</span><span class="tag t3">The outer ring</span></p>
+      <h2 class="serif">Run a local service business? We’ll build it <em>custom.</em></h2>
+      <div class="door-body">
+        <p>Same playbook, built around how your business actually gets customers: a website that brings in leads, a CRM that catches them, follow-up that runs on its own, and a way to get you on video.</p>
+        <a class="link" href="/demo">Book a call and tell me about your business →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY (cover) -->
+  <section class="cover" id="story">
+    <div class="cover-photo"><Image src={point} alt="Brad Brondt in a tan corduroy jacket" widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 55vw" /></div>
+    <div class="wrap cover-inner">
+      <p class="cover-kicker">Doing loans since 2009 · Grew up in Burlington, NJ</p>
+      <h2 class="poster">Built<br />my <em>own.</em></h2>
+      <div class="lines">
+        <div>
+          <b>2009: I started as a marketer</b>
+          <span>From the start I figured I had to market and think outside the box, instead of relying 100% on realtors.</span>
+        </div>
+        <div>
+          <b>Then the funnel failed silently</b>
+          <span>My leads ran through Zapier into HighLevel. The vendor changed their Zap and my leads quietly stopped. Nobody told me.</span>
+        </div>
+        <div>
+          <b>“Screw it, I’m gonna build my own surveys.”</b>
+          <span>Then landing pages, my own website, and the systems other people run on now.</span>
         </div>
       </div>
-    </section>
+      {sv.src ? (
+        <figure class="vsl">
+          <video src={sv.src} poster={sv.poster || undefined} controls playsinline preload="metadata">
+            {sv.captions && <track kind="captions" src={sv.captions} srclang="en" label="English" />}
+          </video>
+          <figcaption>{sv.label}</figcaption>
+        </figure>
+      ) : STAGING && (
+        <figure class="vsl vsl-empty">
+          <div class="slot"><b>VSL goes here</b><span>16:9 video about Brad · set it in src/site.ts</span></div>
+          <figcaption>{sv.label} · staging only, hidden on the live site until a video is set</figcaption>
+        </figure>
+      )}
+    </div>
+  </section>
 
-    <!-- =====================================================
-         THREE BRANDS
-         ===================================================== -->
-    <section class="section brands" id="brands">
-      <div class="container">
-        <div class="section-header">
-          <div class="tag">What I Do</div>
-          <h2 class="section-title">One person. Three businesses.<br />One story.</h2>
-          <p class="section-desc">
-            I don't just sell tools — I use every one of them every day in a live mortgage business. 
-            That's the difference.
-          </p>
-        </div>
+  <!-- QUOTE -->
+  <section class="quote">
+    <div class="wrap quote-inner">
+      <blockquote class="serif">“A good script doesn’t show. It just <span class="nw"><em>works.</em>”</span></blockquote>
+      <p>Jason Fraser had me on Brokers or Better to talk about webinars. I presented for 30 minutes, live, off the WebinarFuse teleprompter. Nobody knew until the last slide, when I showed them.</p>
+    </div>
+  </section>
 
-        <div class="brands__grid">
-          <!-- Card 1: Mortgage -->
-          <div class="card brands__card brands__card--featured">
-            <div class="brands__card-icon brands__card-icon--cyan">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            </div>
-            <div class="tag" style="margin-bottom:var(--space-3);">Mortgage Lending</div>
-            <h3>The Brondt Cook Group</h3>
-            <p>
-              My mortgage team at Acre Mortgage. I help homebuyers across South Jersey and 
-              the Philadelphia suburbs navigate the buying process — with real math and 
-              zero runaround.
-            </p>
-            <ul class="brands__card-list" role="list">
-              <li>FHA, Conventional, VA, DSCR loans</li>
-              <li>First-time buyers & investors</li>
-              <li>Renovation loans (FHA 203k, Homestyle)</li>
-              <li>HELOCs & buy-before-you-sell</li>
-            </ul>
-            <a href="https://thebrondtcookgroup.com" target="_blank" rel="noopener noreferrer" class="btn btn--outline" style="margin-top:auto;">
-              Visit The Brondt Cook Group
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
+  <!-- BELIEFS -->
+  <section class="beliefs">
+    <div class="wrap beliefs-inner">
+      <h2 class="serif">A few things I <em>believe.</em></h2>
+      <dl>
+        {beliefs.map((x) => (
+          <div><dt class="serif">{x.t}</dt><dd>{x.b}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
 
-          <!-- Card 2: Cerberus -->
-          <div class="card brands__card">
-            <div class="brands__card-icon brands__card-icon--gold">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </div>
-            <div class="tag tag--gold" style="margin-bottom:var(--space-3);">CRM Software</div>
-            <h3>Cerberus CRM</h3>
-            <p>
-              I got frustrated with CRMs that weren't built for loan officers — so I built my own. 
-              Cerberus is what I use every day to run my mortgage business, and now other LOs use it too.
-            </p>
-            <a href="https://cerberuscrm.com" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" style="margin-top:auto;">
-              Learn About Cerberus →
-            </a>
-          </div>
-
-          <!-- Card 3: WebinarFuse -->
-          <div class="card brands__card">
-            <div class="brands__card-icon brands__card-icon--blue">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            </div>
-            <div class="tag tag--blue" style="margin-bottom:var(--space-3);">Webinar Tool</div>
-            <h3>WebinarFuse</h3>
-            <p>
-              An AI-powered voice-activated teleprompter and webinar package generator. 
-              I built it to run my own homebuyer webinars — and it eliminates the biggest 
-              friction point: the production side.
-            </p>
-            <a href="https://webinarfuse.com" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" style="margin-top:auto;">
-              Learn About WebinarFuse →
-            </a>
-          </div>
-        </div>
+  <!-- CLOSE -->
+  <section class="close">
+    <div class="wrap close-inner">
+      <div class="close-photo"><Image src={windowShot} alt="Brad Brondt by a window" widths={[500, 800]} sizes="(max-width: 900px) 90vw, 420px" /></div>
+      <div class="note">
+        <h2 class="serif">Not sure which ring you’re in?</h2>
+        <p>Grab a time. We’ll look at what you run now and where your leads fall through. Then I’ll show you what fits, if anything does.</p>
+        <p class="sig">Brad</p>
+        <a href="/demo" class="btn">Book a call with me</a>
       </div>
-    </section>
-
-    <!-- =====================================================
-         SOCIAL PROOF / TESTIMONIALS
-         ===================================================== -->
-    <section class="section testimonials" id="testimonials">
-      <div class="container">
-        <div class="section-header">
-          <div class="tag">What Clients Say</div>
-          <h2 class="section-title">Real people. Real results.</h2>
-        </div>
-
-        <div class="grid-3 testimonials__grid">
-          <!-- TODO: Replace these with real client testimonials -->
-          <div class="card testimonial-card">
-            <div class="testimonial-card__stars" aria-label="5 stars">★★★★★</div>
-            <p class="testimonial-card__text">
-              "Brad made the whole process so much less intimidating. He explained everything in plain English and I always knew exactly where we were in the process."
-            </p>
-            <div class="testimonial-card__author">
-              <strong>[Client Name]</strong>
-              <span>First-time buyer, South Jersey</span>
-            </div>
-          </div>
-
-          <div class="card testimonial-card">
-            <div class="testimonial-card__stars" aria-label="5 stars">★★★★★</div>
-            <p class="testimonial-card__text">
-              "I'd been told 'no' by two other lenders. Brad found a way to make it work and got us to closing. I can't recommend him enough."
-            </p>
-            <div class="testimonial-card__author">
-              <strong>[Client Name]</strong>
-              <span>Move-up buyer, Philadelphia suburbs</span>
-            </div>
-          </div>
-
-          <div class="card testimonial-card">
-            <div class="testimonial-card__stars" aria-label="5 stars">★★★★★</div>
-            <p class="testimonial-card__text">
-              "I attended the webinar not really expecting much. I left with a clear plan and booked a call the same day. We closed 60 days later."
-            </p>
-            <div class="testimonial-card__author">
-              <strong>[Client Name]</strong>
-              <span>First-time buyer, NJ</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================
-         MEDIA / AS SEEN ON
-         ===================================================== -->
-    <section class="section--tight media-bar">
-      <div class="container">
-        <p class="media-bar__label">As heard on</p>
-        <div class="media-bar__logos">
-          <!-- TODO: Replace with real podcast logos or text names -->
-          <span class="media-bar__item">Millionaire Loan Officer Podcast</span>
-          <span class="media-bar__sep" aria-hidden="true">·</span>
-          <span class="media-bar__item">Second Opinion Loan Officer</span>
-          <span class="media-bar__sep" aria-hidden="true">·</span>
-          <span class="media-bar__item">[Add Podcast Name]</span>
-          <span class="media-bar__sep" aria-hidden="true">·</span>
-          <span class="media-bar__item">[Add Podcast Name]</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================
-         FINAL CTA
-         ===================================================== -->
-    <section class="section cta-section">
-      <div class="container container--narrow">
-        <div class="cta-block">
-          <div class="cta-block__glow" aria-hidden="true"></div>
-          <div class="tag" style="margin-bottom:var(--space-6);">Ready to start?</div>
-          <h2 class="cta-block__title">
-            Find out exactly<br />where you stand.
-          </h2>
-          <p class="cta-block__desc">
-            Register for the free Home Buyer Readiness Webinar. One hour, 
-            plain English, and you'll leave knowing your next step — 
-            whether that's buying in 30 days or building toward 12 months from now.
-          </p>
-          <div class="cta-block__actions">
-            <a href="/webinar" class="btn btn--primary btn--lg">
-              Register Free
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/contact" class="btn btn--ghost btn--lg">
-              Talk to Brad First
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-  <Footer />
+    </div>
+  </section>
 </Base>
 
-<style>
-/* ============================================================
-   HERO
-   ============================================================ */
-.hero {
-  position: relative;
-  min-height: 90vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  padding-block: clamp(var(--space-20), 12vw, var(--space-32));
-}
+<script>
+  const vid = document.getElementById('vid') as HTMLVideoElement | null;
+  if (vid) {
+  const cap = document.getElementById('cap') as HTMLElement;
+  const sound = document.getElementById('sound') as HTMLButtonElement;
+  const bar = document.getElementById('bar') as HTMLElement;
+  const pp = document.getElementById('pp') as HTMLButtonElement;
+  const prog = document.getElementById('prog') as HTMLElement;
+  const time = document.getElementById('time') as HTMLElement;
+  const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-.hero__grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(0,212,212,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,212,212,0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  pointer-events: none;
-}
+  const hook = () => {
+    const tr = vid.textTracks[0];
+    if (!tr) return;
+    tr.mode = 'hidden';
+    tr.oncuechange = () => {
+      const c = tr.activeCues?.[0] as VTTCue | undefined;
+      cap.textContent = c ? c.text : '';
+    };
+  };
+  hook();
 
-.hero__glow {
-  position: absolute;
-  top: -20%;
-  left: -10%;
-  width: 70%;
-  height: 70%;
-  background: radial-gradient(ellipse, rgba(0,212,212,0.08) 0%, transparent 65%);
-  pointer-events: none;
-}
-
-.hero__content {
-  position: relative;
-  z-index: 1;
-  max-width: 760px;
-}
-
-.hero__heading {
-  font-size: var(--text-hero);
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  line-height: 0.95;
-  margin-bottom: var(--space-8);
-}
-
-.hero__sub {
-  font-size: var(--text-lg);
-  color: var(--color-text-muted);
-  line-height: 1.6;
-  margin-bottom: var(--space-10);
-  max-width: 560px;
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  margin-bottom: var(--space-12);
-}
-
-.hero__trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-8);
-  align-items: center;
-  padding-top: var(--space-8);
-  border-top: 1px solid var(--color-border);
-}
-
-.hero__trust-item {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.hero__trust-num {
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: 900;
-  color: var(--color-accent);
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.hero__trust-label {
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
-.hero__trust-divider {
-  width: 1px;
-  height: 36px;
-  background: var(--color-border);
-}
-
-/* ============================================================
-   MARQUEE
-   ============================================================ */
-.marquee-wrap {
-  background: var(--color-surface);
-  border-block: 1px solid var(--color-border);
-  overflow: hidden;
-  padding-block: var(--space-4);
-}
-
-.marquee {
-  display: flex;
-  gap: var(--space-8);
-  align-items: center;
-  white-space: nowrap;
-  animation: marquee 30s linear infinite;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-sm);
-  color: var(--color-text-faint);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-
-.marquee__dot {
-  color: var(--color-accent);
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-/* ============================================================
-   SECTION HEADER (SHARED)
-   ============================================================ */
-.section-header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-4);
-  margin-bottom: var(--space-12);
-  max-width: 640px;
-}
-
-.section-title {
-  font-size: var(--text-2xl);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
-.section-desc {
-  color: var(--color-text-muted);
-  font-size: var(--text-base);
-  line-height: 1.65;
-}
-
-/* ============================================================
-   WEBINAR SPOTLIGHT
-   ============================================================ */
-.webinar-spot {
-  background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-surface) 100%);
-}
-
-.webinar-card {
-  background: var(--color-surface-card);
-  border: 1px solid rgba(0,212,212,0.2);
-  border-radius: var(--radius-xl);
-  padding: clamp(var(--space-8), 5vw, var(--space-16));
-  box-shadow: 0 0 60px rgba(0,212,212,0.08);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
-
-.webinar-card__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  background: var(--color-accent-dim);
-  color: var(--color-accent);
-  border: 1px solid rgba(0,212,212,0.25);
-  border-radius: var(--radius-full);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  width: fit-content;
-}
-
-.webinar-card__title {
-  font-size: var(--text-2xl);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-}
-
-.webinar-card__desc {
-  color: var(--color-text-muted);
-  font-size: var(--text-base);
-  line-height: 1.65;
-}
-
-.webinar-card__points {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.webinar-card__points li {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  font-size: var(--text-base);
-  color: var(--color-text);
-  max-width: 100%;
-}
-
-.webinar-card__next {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  margin-top: var(--space-2);
-}
-
-/* ============================================================
-   THREE BRANDS
-   ============================================================ */
-.brands__grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: var(--space-6);
-  align-items: start;
-}
-
-.brands__card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  height: 100%;
-}
-
-.brands__card--featured {
-  border-color: rgba(0,212,212,0.25);
-  box-shadow: 0 0 40px rgba(0,212,212,0.07);
-}
-
-.brands__card h3 {
-  font-size: var(--text-xl);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.brands__card p {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  line-height: 1.65;
-}
-
-.brands__card-icon {
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-md);
-  flex-shrink: 0;
-}
-
-.brands__card-icon--cyan  { background: var(--color-accent-dim); color: var(--color-accent); }
-.brands__card-icon--gold  { background: var(--color-gold-dim);   color: var(--color-gold); }
-.brands__card-icon--blue  { background: rgba(0,130,255,0.12);    color: #4a9eff; }
-
-.brands__card-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  background: var(--color-surface);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border-subtle);
-}
-
-.brands__card-list li {
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  padding-left: var(--space-4);
-  position: relative;
-  max-width: 100%;
-}
-.brands__card-list li::before {
-  content: '—';
-  position: absolute;
-  left: 0;
-  color: var(--color-accent);
-}
-
-/* Tag variants */
-.tag--gold {
-  background: var(--color-gold-dim);
-  color: var(--color-gold);
-  border-color: rgba(212,160,23,0.25);
-}
-.tag--blue {
-  background: rgba(0,130,255,0.1);
-  color: #4a9eff;
-  border-color: rgba(0,130,255,0.2);
-}
-
-/* ============================================================
-   TESTIMONIALS
-   ============================================================ */
-.testimonial-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.testimonial-card__stars {
-  color: var(--color-gold);
-  font-size: var(--text-sm);
-  letter-spacing: 2px;
-}
-
-.testimonial-card__text {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  line-height: 1.7;
-  font-style: italic;
-  flex: 1;
-}
-
-.testimonial-card__author {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border);
-}
-
-.testimonial-card__author strong {
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.testimonial-card__author span {
-  font-size: var(--text-xs);
-  color: var(--color-text-faint);
-}
-
-/* ============================================================
-   MEDIA BAR
-   ============================================================ */
-.media-bar {
-  background: var(--color-surface);
-  border-block: 1px solid var(--color-border);
-}
-
-.media-bar .container {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4) var(--space-6);
-}
-
-.media-bar__label {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-faint);
-  flex-shrink: 0;
-}
-
-.media-bar__logos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.media-bar__item {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  font-weight: 500;
-}
-
-.media-bar__sep {
-  color: var(--color-text-faint);
-}
-
-/* ============================================================
-   FINAL CTA
-   ============================================================ */
-.cta-section {
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-border);
-}
-
-.cta-block {
-  position: relative;
-  text-align: center;
-  padding: clamp(var(--space-12), 8vw, var(--space-24));
-  background: var(--color-surface-card);
-  border: 1px solid rgba(0,212,212,0.15);
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-}
-
-.cta-block__glow {
-  position: absolute;
-  top: -50%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80%;
-  height: 100%;
-  background: radial-gradient(ellipse, rgba(0,212,212,0.1) 0%, transparent 65%);
-  pointer-events: none;
-}
-
-.cta-block__title {
-  font-size: var(--text-2xl);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  margin-bottom: var(--space-5);
-}
-
-.cta-block__desc {
-  color: var(--color-text-muted);
-  font-size: var(--text-base);
-  line-height: 1.65;
-  max-width: 520px;
-  margin-inline: auto;
-  margin-bottom: var(--space-8);
-}
-
-.cta-block__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  justify-content: center;
-}
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media (max-width: 900px) {
-  .brands__grid {
-    grid-template-columns: 1fr;
+  sound.onclick = () => {
+    vid.loop = false;
+    vid.src = vid.dataset.full!;
+    vid.muted = false;
+    vid.currentTime = 0;
+    vid.play();
+    sound.hidden = true;
+    bar.hidden = false;
+    setTimeout(hook, 50);
+  };
+  pp.onclick = () => (vid.paused ? vid.play() : vid.pause());
+  vid.addEventListener('play', () => { pp.textContent = '❚❚'; pp.ariaLabel = 'Pause'; });
+  vid.addEventListener('pause', () => { pp.textContent = '▶'; pp.ariaLabel = 'Play'; });
+  vid.addEventListener('timeupdate', () => {
+    if (bar.hidden || !vid.duration) return;
+    prog.style.width = `${(vid.currentTime / vid.duration) * 100}%`;
+    time.textContent = fmt(vid.currentTime);
+  });
+  vid.addEventListener('ended', () => { cap.textContent = ''; });
+  (document.querySelector('.track') as HTMLElement).onclick = (e) => {
+    const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    vid.currentTime = ((e.clientX - r.left) / r.width) * vid.duration;
+  };
   }
-}
+</script>
 
-@media (max-width: 600px) {
-  .hero__trust-divider { display: none; }
-  .hero__trust { gap: var(--space-6); }
-}
+<style>
+  /* HERO: Paper, checkerboard at the top right edge, video left, type right */
+  .hero { position: relative; padding: clamp(32px, 4vw, 48px) 0 clamp(64px, 9vw, 96px); overflow: hidden; }
+  .hero .checker { top: 0; right: 0; }
+  .hero-inner { display: grid; grid-template-columns: minmax(300px, 440px) 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .player { position: relative; aspect-ratio: 9 / 16; max-height: 82vh; background: var(--ink); overflow: hidden; border: 3px solid var(--ink); }
+  .player video { width: 100%; height: 100%; object-fit: cover; }
+  .player-empty { display: grid; place-content: center; text-align: center; gap: 8px; padding: 24px; background: var(--char); border: 3px dashed var(--gray); }
+  .player-empty b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.6rem; color: var(--yellow); }
+  .player-empty span { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gray); }
+  .cap {
+    position: absolute; left: 24px; right: 24px; bottom: 96px; text-align: center;
+    font-family: var(--display); text-transform: uppercase; letter-spacing: -0.01em;
+    font-size: clamp(1.1rem, 1.7vw, 1.45rem); line-height: 1.1; color: var(--yellow);
+    text-shadow: 0 2px 14px rgba(0,0,0,.65); pointer-events: none;
+  }
+  .sound {
+    position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; justify-content: space-between; align-items: center;
+    background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); padding: 14px 16px;
+    font-family: var(--display); text-transform: uppercase; font-size: .9rem; cursor: pointer;
+  }
+  .sound span { font-family: var(--sans); font-weight: 800; }
+  .sound:hover { background: var(--white); }
+  .bar { position: absolute; left: 16px; right: 16px; bottom: 24px; display: flex; align-items: center; gap: 16px; color: var(--white); font-size: .85rem; font-weight: 700; }
+  .bar[hidden] { display: none; }
+  .bar button { width: 44px; height: 44px; border: 3px solid var(--ink); background: var(--yellow); color: var(--ink); cursor: pointer; font-size: .85rem; flex: none; }
+  .track { flex: 1; height: 6px; background: rgba(255,255,255,.35); cursor: pointer; }
+  .track b { display: block; height: 100%; width: 0; background: var(--yellow); }
+
+  .hero-copy { display: grid; gap: 24px; justify-items: start; }
+  h1 { font-size: clamp(2.5rem, 5.4vw, 5rem); }
+  .lede { font-size: clamp(1.1rem, 1.4vw, 1.2rem); color: var(--ink); max-width: 560px; }
+  .row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+
+  /* RINGS: a 3px Ink rule on top; rings in Yellow, Cobalt, Ink */
+  .rings { padding: clamp(64px, 10vw, 128px) 0; border-top: 3px solid var(--ink); }
+  .rings-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .rings-copy { display: grid; gap: 24px; }
+  .rings-copy h2 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); color: var(--cobalt); }
+  .rings-copy > p { font-size: 1.15rem; max-width: 520px; }
+  .ring-list { list-style: none; border-top: 3px solid var(--ink); margin-top: 8px; }
+  .ring-list li { border-bottom: 1px solid var(--rule); }
+  .ring-list a { display: flex; gap: 16px; align-items: baseline; padding: 16px 0; color: var(--graphite); transition: padding .2s ease; }
+  .ring-list a:hover { padding-left: 8px; color: var(--ink); }
+  .ring-list b { color: var(--ink); font-weight: 800; margin-right: 4px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; display: inline-block; transform: translateY(1px); border: 2px solid var(--ink); }
+  .d1 { background: var(--ink); }
+  .d2 { background: var(--cobalt); }
+  .d3 { background: var(--yellow); }
+  .target { width: 100%; max-width: 520px; justify-self: center; overflow: visible; }
+  .target circle { transition: opacity .2s ease; cursor: pointer; stroke: var(--ink); stroke-width: 3; }
+  .target a:hover circle { opacity: .88; }
+  .r3 { fill: var(--yellow); }
+  .r2 { fill: var(--cobalt); }
+  .r1 { fill: var(--ink); }
+  .arc { font-family: var(--sans); font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; fill: var(--ink); pointer-events: none; }
+  .a2 { fill: var(--white); }
+  .mid { font-family: var(--display); font-size: 26px; text-transform: uppercase; fill: var(--white); pointer-events: none; }
+  .mid-s { font-family: var(--sans); font-weight: 800; font-size: 12px; fill: var(--yellow); letter-spacing: .16em; text-transform: uppercase; pointer-events: none; }
+
+  /* DOORS: numbered sections on a 3px Ink rule */
+  .door { padding: clamp(56px, 8vw, 96px) 0; border-top: 3px solid var(--ink); scroll-margin-top: 8px; }
+  .door-inner { display: grid; grid-template-columns: .9fr 1.1fr; column-gap: clamp(40px, 6vw, 96px); row-gap: 16px; align-items: start; }
+  .ring-tag { grid-column: 1 / -1; display: flex; gap: 16px; align-items: center; }
+  .num { font-family: var(--display); font-size: 2rem; line-height: 1; color: var(--cobalt); }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding: 6px 10px; transform: rotate(-2deg); }
+  .t1 { background: var(--ink); color: var(--white); }
+  .t2 { background: var(--cobalt); color: var(--white); }
+  .t3 { background: var(--yellow); color: var(--ink); }
+  .door h2 { font-size: clamp(2rem, 3.8vw, 3.3rem); }
+  .door-body { display: grid; gap: 24px; justify-items: start; padding-top: 8px; }
+  .door-body > p { font-size: 1.15rem; max-width: 600px; }
+  #pros { background: var(--white); }
+  .built { list-style: none; width: 100%; border-top: 3px solid var(--ink); }
+  .built li { border-bottom: 1px solid var(--rule); }
+  .built a { display: grid; grid-template-columns: 190px 1fr 20px; gap: 24px; padding: 24px 0; align-items: baseline; transition: padding .2s ease, background .2s ease; }
+  .built a:hover { padding-left: 8px; padding-right: 8px; background: var(--paper); }
+  .built b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.35rem; line-height: 1; letter-spacing: -0.01em; }
+  .built span { color: var(--graphite); }
+  .built i { font-style: normal; font-weight: 800; color: var(--cobalt); }
+
+  /* STORY: Ink statement with a black and white photo bleeding off the right */
+  .cover { position: relative; background: var(--ink); color: var(--white); overflow: hidden; }
+  .cover-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 45%; }
+  .cover-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: grayscale(1) contrast(1.25); }
+  .cover-inner { position: relative; padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp(64px, 9vw, 128px); }
+  .cover-kicker { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gray); }
+  .poster { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(4.2rem, 11vw, 10rem); line-height: .84; margin: 16px 0 clamp(40px, 6vw, 64px); }
+  .poster em { display: inline-block; background: var(--yellow); color: var(--ink); padding: .05em .12em 0; transform: rotate(-2deg); clip-path: polygon(1% 6%, 99% 0, 100% 93%, 0 100%); }
+  .lines { display: grid; gap: 24px; max-width: 520px; }
+  .lines div { border-top: 1px solid rgba(255,255,255,.22); padding-top: 16px; display: grid; gap: 8px; }
+  .lines b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1; color: var(--yellow); }
+  .lines span { color: var(--white); opacity: .88; }
+  .vsl { margin-top: 64px; max-width: 560px; display: grid; gap: 8px; }
+  .vsl video, .vsl .slot { width: 100%; aspect-ratio: 16 / 9; background: var(--char); border: 3px solid var(--yellow); object-fit: cover; }
+  .vsl .slot { display: grid; place-content: center; text-align: center; gap: 8px; padding: 24px; border-style: dashed; border-color: var(--gray); }
+  .vsl .slot b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.6rem; color: var(--yellow); }
+  .vsl .slot span, .vsl figcaption { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gray); }
+
+  /* QUOTE: the one full Cobalt block */
+  .quote { background: var(--cobalt); color: var(--white); padding: clamp(80px, 11vw, 136px) 0; }
+  .quote-inner { display: grid; gap: 32px; max-width: 1040px; }
+  blockquote { font-size: clamp(2.3rem, 5.6vw, 5rem); }
+  .nw { white-space: nowrap; }
+  .quote p { font-size: 1.15rem; max-width: 620px; }
+
+  /* BELIEFS: numbered rows */
+  .beliefs { padding: clamp(80px, 11vw, 136px) 0; }
+  .beliefs-inner { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; }
+  .beliefs h2 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); color: var(--cobalt); }
+  dl { border-top: 3px solid var(--ink); counter-reset: b; }
+  dl div { border-bottom: 1px solid var(--rule); padding: 24px 0 24px 64px; display: grid; gap: 8px; position: relative; counter-increment: b; }
+  dl div::before { content: counter(b, decimal-leading-zero); position: absolute; left: 0; top: 22px; font-family: var(--display); font-size: 1.6rem; color: var(--cobalt); }
+  dt { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+  dd { color: var(--graphite); }
+
+  /* CLOSE: black and white photo with a pink tape strip, the signature in marker */
+  .close { padding: 0 0 clamp(80px, 11vw, 136px); }
+  .close-inner { display: grid; grid-template-columns: 420px 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .close-photo { position: relative; }
+  .close-photo :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.25); border: 3px solid var(--ink); }
+  .close-photo::after { content: ''; position: absolute; top: 14px; right: -26px; width: 132px; height: 30px; background: var(--pink); transform: rotate(8deg); clip-path: polygon(2% 10%, 98% 0, 100% 88%, 0 100%); }
+  .note { display: grid; gap: 24px; justify-items: start; max-width: 600px; }
+  .note h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
+  .note p { font-size: 1.15rem; }
+  .sig { font-family: var(--scrawl); font-size: 2.4rem !important; line-height: 1; color: var(--pink) !important; transform: rotate(-4deg); }
+
+  @media (max-width: 900px) {
+    .hero-inner, .rings-inner, .door-inner { grid-template-columns: 1fr; }
+    .hero .checker { display: none; }
+    .player { max-height: none; width: 100%; max-width: 420px; margin: 0 auto; order: 2; }
+    .hero-copy { order: 1; }
+    .target { max-width: 420px; }
+    .built a { grid-template-columns: 1fr 20px; gap: 8px 16px; }
+    .built span { grid-column: 1 / 2; }
+    .cover-photo { position: relative; width: 100%; height: 72vw; max-height: 520px; }
+    .cover-inner { padding-top: 24px; }
+    .beliefs-inner, .close-inner { grid-template-columns: 1fr; gap: 40px; }
+    .close-photo { max-width: 420px; }
+    .close-photo::after { right: -8px; }
+  }
 </style>

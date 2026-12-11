@@ -32,9 +32,9 @@ export const owner = {
   name: 'Brad Brondt',            // legal name of the sole proprietor
   brand: 'Brad Brondt',           // the SMS program / brand name
   site: 'bradbrondt.com',
-  email: '',                      // support email (TODO: Brad)
-  phone: '',                      // support phone, as people should dial it (TODO: Brad)
-  cityState: '',                  // mailing city and state, as on the A2P registration (TODO: Brad)
+  email: 'bbrondt@gmail.com',     // support email (Brad, 2026-12-11; will change later)
+  phone: '609-220-3744',          // support phone (Brad, 2026-12-11; will change later)
+  cityState: '262 Shingowack Trail, Medford Lakes, New Jersey', // mailing address (Brad, 2026-12-11)
   state: 'New Jersey',            // governing law
   lastUpdated: 'December 11, 2026',
 };

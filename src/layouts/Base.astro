@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { STAGING, chatWidgetId } from '../site';
-import { hubTracking, hubSnippets, chatEmbedFor, chatOffFor } from '../lib/hub';
+import { hubTracking, hubSnippets } from '../lib/hub';
 import LegalModal from '../components/LegalModal.astro';
 
 export interface Props {
@@ -26,9 +26,6 @@ const ogImage = image ? new URL(image, Astro.site).href : null;
 // Tracking, header/footer code and the chat widget come from the Brad Brondt Workspace
 // (Website → Tracking & code), pulled in at build time by scripts/fetch-hub.mjs.
 const { metaPixelId, ga4Id, gtmId } = hubTracking;
-const chatEmbed = chatEmbedFor(Astro.url.pathname);
-const chatOff = chatOffFor(Astro.url.pathname);
-const hasChat = Boolean(chatEmbed || chatWidgetId);
 ---
 
 <!doctype html>
@@ -62,11 +59,31 @@ const hasChat = Boolean(chatEmbed || chatWidgetId);
     <main><slot /></main>
     <Footer />
     <LegalModal />
-    {!chatOff && !hasChat && STAGING && <div class="chat-stub" aria-hidden="true">Chat widget goes here</div>}
-    {chatEmbed && <Fragment set:html={chatEmbed} />}
-    {!chatOff && !chatEmbed && chatWidgetId && (
-      <script is:inline src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id={chatWidgetId}></script>
-    )}
+    {/* Chat widget: looked up live per page from the Workspace (api/site-bots.js), so a new pick shows without a rebuild.
+        The site's own chatWidgetId is the fallback when the Workspace gives this page nothing and hasn't turned it off. */}
+    <div id="chat-stub" class="chat-stub" aria-hidden="true" hidden>Chat widget goes here</div>
+    <script is:inline define:vars={{ fallbackId: chatWidgetId, staging: STAGING }}>
+      (function () {
+        function inject(code) {
+          var box = document.createElement('div'); box.innerHTML = code;
+          box.querySelectorAll('script').forEach(function (old) {
+            var s = document.createElement('script');
+            for (var i = 0; i < old.attributes.length; i++) s.setAttribute(old.attributes[i].name, old.attributes[i].value);
+            s.text = old.text; document.body.appendChild(s);
+          });
+          box.querySelectorAll(':scope > :not(script)').forEach(function (el) { document.body.appendChild(el); });
+        }
+        function fallback(off) {
+          if (!off && fallbackId) {
+            inject('<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="' + fallbackId + '"><\/script>');
+          } else if (!off && staging) { document.getElementById('chat-stub').hidden = false; }
+        }
+        fetch('/api/site-bots?path=' + encodeURIComponent(location.pathname))
+          .then(function (r) { return r.ok ? r.json() : {}; })
+          .then(function (d) { if (d && d.code) inject(d.code); else fallback(d && d.off); })
+          .catch(function () { fallback(false); });
+      })();
+    </script>
     {hubSnippets.bodyEnd && <Fragment set:html={hubSnippets.bodyEnd} />}
   </body>
 </html>

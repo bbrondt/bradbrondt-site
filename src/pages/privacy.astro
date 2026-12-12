@@ -2,154 +2,237 @@
 import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
 import { owner, BOOKING_ON } from '../site';
-// Structure follows the topics a full platform policy covers (overview, collection, use, SMS, sharing, cookies,
-// retention, security, children, rights, changes, contact), written for a sole proprietor. Opt-in places must match
-// the site: the booking form (two optional boxes) when BOOKING_ON, and the chat widget (its own two boxes).
-const optIn = BOOKING_ON ? 'on the booking form when you book a call, or in the chat widget' : 'in the chat widget';
+// Format follows LeadConnector's Privacy Policy (leadconnectorhq.com/privacy-policy, Brad's model, 2026-12-11):
+// same section order, numbering and headings, plus a "How to Contact Us" block. Wording is our own (their text is
+// copyrighted). This site is Brad's coaching, consulting, marketing and AI business: no mortgage content here
+// (Brad, 2026-12-12). Opt-in places must match the site: the booking form when BOOKING_ON, and the chat widget.
+const optIn = BOOKING_ON ? 'the booking form when you book a call, or the chat widget' : 'the chat widget';
 ---
 
-<Base title="Privacy Policy · Brad Brondt" description="How Brad Brondt collects, uses and protects your information on bradbrondt.com, including text messages.">
+<Base title="Privacy Policy · Brad Brondt" description="How Brad Brondt collects, uses, shares and protects your information, including text messages.">
   <section class="legal-page">
     <div class="wrap legal-prose">
-      <p class="legal-kicker">Legal</p>
+      <p class="legal-kicker">{owner.brand}</p>
       <h1>Privacy Policy</h1>
       <p class="legal-date">Last updated: {owner.lastUpdated}</p>
 
-      <h2>1. Who we are and what this policy covers</h2>
+      <h2>1. Overview</h2>
       <p>
-        This Privacy Policy explains how <strong>{owner.name}</strong>, an individual doing business as
-        &ldquo;{owner.brand}&rdquo; (&ldquo;I,&rdquo; &ldquo;me,&rdquo; &ldquo;we&rdquo; or &ldquo;us&rdquo;), collects,
-        uses, shares and protects information about you when you visit {owner.site}, book a call, use the chat widget,
-        or receive text messages, emails or calls from us. It works together with our <a href="/terms">Terms of Service</a>.
-        By using this website or giving us your information, you agree to this policy.
+        {owner.brand} is the business name of <strong>{owner.name}</strong>, a sole proprietor in {owner.state}
+        (&ldquo;{owner.brand},&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo; and &ldquo;our&rdquo;). We provide coaching,
+        consulting, marketing and AI services to business owners. We care about your privacy, and this Privacy Policy
+        explains how we collect, use, share and protect your Personal Information when you visit {owner.site} (the
+        &ldquo;Site&rdquo;), book a call, use the chat widget, work with us, or get emails, calls or text messages from us
+        (together, the &ldquo;Services&rdquo;).
       </p>
-
-      <h2>2. Information we collect</h2>
-      <p><strong>Information you give us.</strong> When you book a call, use the chat widget or contact us, you may give us:</p>
-      <ul>
-        <li>Your name and email address (required to book a call);</li>
-        <li>Your mobile phone number (always optional);</li>
-        <li>What you do for work, what you would like to see, and anything you write in a message or note;</li>
-        <li>Your choices about text messages, including the exact wording you agreed to, the date and time, and the page you were on.</li>
-      </ul>
-      <p><strong>Information collected automatically.</strong> When you visit the site, we and our service providers may collect technical information such as your IP address, browser and device type, the pages you view, the site that sent you here, and the time of your visit, using cookies, pixels and similar tools (see section 7).</p>
-      <p><strong>Information from others.</strong> If someone refers you to us, or you reach us through one of our ads or social media pages, we may receive your name and contact details from that person or platform.</p>
-
-      <h2>3. How we use your information</h2>
-      <ul>
-        <li>To schedule your call, send confirmations and reminders, and reschedule if needed;</li>
-        <li>To answer your questions and give you the information or services you ask for;</li>
-        <li>To follow up about the services you asked about, and, only if you agreed, to send you marketing messages;</li>
-        <li>To keep a record of your consent and your opt-out requests;</li>
-        <li>To run, protect and improve this website, and to measure how our ads and pages perform;</li>
-        <li>To prevent fraud and abuse, and to comply with the law.</li>
-      </ul>
-
-      <h2>4. Text messages (SMS)</h2>
       <p>
-        <strong>Two kinds of texts, two separate choices.</strong> You can opt in {optIn}, by entering your mobile number
-        and checking a box. There are two boxes, and each is optional:
+        Please read it carefully. If you don't agree with it, please don't use the Site or the Services. By using them,
+        you agree to this Privacy Policy.
+      </p>
+      <p>
+        <strong>We may update this Privacy Policy from time to time.</strong> When we do, we will post the new version
+        here and change the date at the top. Using the Site or the Services after an update means you accept it, so
+        please check back now and then.
+      </p>
+      <p>This Privacy Policy is part of, and governed by, our <a href="/terms">Terms of Service</a>.</p>
+
+      <h2>2. The Types of Information {owner.brand} Collects About You and How We Collect It</h2>
+      <p>We collect two kinds of information (together, &ldquo;Information&rdquo;):</p>
+      <ul>
+        <li><strong>&ldquo;Personal Information&rdquo;</strong> is information that identifies you, such as your name, email address, mobile phone number, business name and role.</li>
+        <li><strong>&ldquo;Non-Personal Information&rdquo;</strong> is information about your visit that does not identify you by itself, such as the pages you read and how long you stayed.</li>
+      </ul>
+      <p>We collect Information in three ways:</p>
+      <ul>
+        <li>
+          <strong>Directly from you.</strong> When you book a call, use the chat widget, sign up for an event, buy
+          something from us or contact us, we ask for things like your name and email address (required to book a
+          call), your mobile number (always optional), what you do for work, and what you want help with. We also keep
+          a record of your text-message choices: the exact words you agreed to, the date and time, and the page you
+          were on. If you give us information about someone else, please make sure you have their permission.
+        </li>
+        <li>
+          <strong>From third parties.</strong> We may receive your name and contact details from someone who refers
+          you, from a platform where you reach us (for example, a social media page or one of our ads), or from a
+          partner who runs an event with us.
+        </li>
+        <li>
+          <strong>Automatically, as you use the Site.</strong> We and our service providers use cookies, pixels and
+          similar tools to collect technical information such as your IP address, browser and device type, the pages
+          you view, the site that sent you here and the time of your visit. These may include analytics tools such as
+          Google Analytics and advertising tools such as the Meta pixel. You can block or delete cookies in your browser
+          settings; some parts of the Site may not work without them.
+        </li>
+      </ul>
+
+      <h2>3. How {owner.brand} Uses Personal Information It Collects About You and Why</h2>
+      <p>We use Personal Information for these purposes:</p>
+      <ul>
+        <li><strong>To provide the Services.</strong> To schedule and hold your call, deliver the coaching, consulting, marketing or AI work you ask for, and keep the Site and our tools working.</li>
+        <li><strong>For support and improvement.</strong> To answer your questions, fix problems, and learn what is and isn't working so we can make the Site and the Services better.</li>
+        <li><strong>For business operations.</strong> For billing, accounting and record keeping, to prevent fraud and abuse, to protect our legal rights, and to keep our agreements with you.</li>
+        <li><strong>To communicate with you.</strong> To send confirmations, reminders and replies by email, phone or text, and, only if you agreed, marketing messages. Text messages are covered in detail below.</li>
+        <li><strong>For advertising and marketing.</strong> To show you relevant ads and to measure how our ads and pages perform.</li>
+        <li><strong>For statistics.</strong> To understand, in combined form, how people use the Site.</li>
+      </ul>
+
+      <h3>Text messages (SMS)</h3>
+      <p>
+        You can opt in to text messages on {optIn}, by entering your mobile number and checking a box. There are two
+        boxes, one for each kind of message, and both are optional:
       </p>
       <ul>
         <li><strong>Appointment and service texts (transactional):</strong> confirmations, reminders and rescheduling for calls you book, and replies to questions you ask us.</li>
-        <li><strong>Marketing texts:</strong> news, offers and invitations to events about mortgages and my software.</li>
+        <li><strong>Marketing texts:</strong> news, offers and invitations to events about our coaching, consulting, marketing and AI services.</li>
       </ul>
-      <p>The boxes are never checked for you. You can book a call or chat without checking either one, and without giving a phone number at all.</p>
+      <p>
+        The boxes are never checked for you. You can book a call or chat without checking either one, and without
+        giving a phone number at all. Consent is not a condition of purchase. Message frequency varies. Message and data
+        rates may apply. Reply <strong>STOP</strong> to any message to opt out, or <strong>HELP</strong> for help. More
+        detail is in section 4A of our <a href="/terms">Terms of Service</a>.
+      </p>
+
+      <h3>Legal basis for our use (visitors in the EEA, the United Kingdom and Switzerland only)</h3>
+      <p>
+        If you are in one of these places, we use your Personal Information only when we have a legal reason to: your
+        consent, a contract with you, a legal obligation, or our legitimate interests (such as running and protecting
+        our business and marketing to you), where those interests are not outweighed by your rights. We are the
+        controller of the Personal Information we collect through the Site. To ask which legal basis applies to a
+        specific use, see <a href="#contact">How to Contact Us</a>.
+      </p>
+
+      <h3>Retention of your Personal Information</h3>
+      <p>
+        We keep Personal Information only as long as we reasonably need it for the purposes in this Privacy Policy,
+        including legal, tax, accounting and reporting requirements. We keep records of text-message consent and
+        opt-outs for as long as the law requires us to be able to show them, and we may keep information longer if
+        there is a complaint or a possible legal claim. To set how long we keep something, we consider what it is, how
+        sensitive it is, the risk of harm if it were misused, and why we have it. When we no longer need information, we
+        delete it or make it so it no longer identifies you. You can also ask us to delete it; see section 9.
+      </p>
+
+      <h2>4. How {owner.brand} Protects Your Information</h2>
+      <p>
+        We use reasonable administrative, technical and physical safeguards to protect your Personal Information from
+        loss, misuse and unauthorized access, and we expect the service providers we use to do the same. No website,
+        transmission or storage system is completely secure, so we cannot promise absolute security. If you think your
+        information with us has been compromised, please tell us right away (see <a href="#contact">How to Contact Us</a>).
+      </p>
+
+      <h2>5. When {owner.brand} Shares Your Information</h2>
+      <p>We share Personal Information only as described here:</p>
       <ul>
-        <li><strong>Consent is not a condition of purchase.</strong> You do not have to agree to text messages to buy anything or to work with us.</li>
-        <li><strong>Message frequency varies</strong> based on your appointments and your conversation with us.</li>
-        <li><strong>Message and data rates may apply,</strong> depending on your mobile carrier and plan.</li>
-        <li><strong>To stop,</strong> reply <strong>STOP</strong> to any message. You will get one message confirming you are unsubscribed, and no more after that. You can also tell us any other reasonable way. To start again, reply <strong>START</strong> or opt in again.</li>
-        <li><strong>For help,</strong> reply <strong>HELP</strong>, or contact us at <Contact field="phone" /> or <Contact field="email" />.</li>
-        <li>Mobile carriers are not liable for delayed or undelivered messages.</li>
+        <li><strong>With service providers.</strong> Companies that help us run the Site and the Services, such as our CRM and messaging platform, website host, scheduling, chat, email, payment, analytics and advertising tools. They may use it only to provide their services to us, and must protect it.</li>
+        <li><strong>With partners.</strong> If we run an event or offer with a partner and you sign up for it, we may share what is needed for that event or offer, and we will tell you when you sign up.</li>
+        <li><strong>For advertising and marketing.</strong> Our advertising tools may receive information about your visit (for example, through cookies and pixels) to show you ads and measure them.</li>
+        <li><strong>With connected services.</strong> If you choose to connect another service to work you do with us, that service receives information under its own terms and privacy policy.</li>
+        <li><strong>If the business changes hands.</strong> As part of a sale, merger or other transfer of all or part of this business, subject to this Privacy Policy.</li>
+        <li><strong>With your consent,</strong> or at your direction.</li>
+        <li><strong>When the law requires it,</strong> to respond to legal process, or to protect the rights, safety or property of you, us or others.</li>
       </ul>
+      <p class="note">
+        <strong>We do not share your phone number or text-message opt-in consent with third parties or affiliates for
+        marketing or promotional purposes.</strong> All of the categories of sharing above exclude text messaging
+        originator opt-in data and consent; this information will not be shared with any third parties, except the
+        text-message service providers and carriers that deliver our messages to you.
+      </p>
+      <p>We may share information that has been combined or de-identified so that it no longer identifies you.</p>
+      <p><strong>{owner.brand} does not sell your Personal Information.</strong></p>
+
+      <h2>6. Information From Children</h2>
       <p>
-        <strong>No mobile information will be shared with third parties or affiliates for marketing or promotional
-        purposes.</strong> All the categories of sharing described in this policy exclude text messaging originator
-        opt-in data and consent; this information will not be shared with any third parties, except the text-message
-        service providers and carriers that deliver our messages to you.
+        The Site and the Services are for adults. We do not knowingly collect Personal Information from anyone under 18.
+        If you are under 18, please don't give us any information about yourself. If we learn we have collected
+        information from a child, we will delete it. If you think we have, please tell us.
       </p>
 
-      <h2>5. How we share information</h2>
-      <p>We do not sell your personal information, and we do not share it for other companies' advertising. We share it only:</p>
+      <h2>7. Links to Other Websites and Services</h2>
+      <p>
+        The Site links to other websites and services, including software products we work with and our social media
+        pages. We are not responsible for their content or their privacy practices, a link is not an endorsement, and
+        this Privacy Policy does not cover them. Please read their policies before giving them your information.
+      </p>
+
+      <h2>8. Do Not Track</h2>
+      <p>Some browsers can send a &ldquo;Do Not Track&rdquo; signal. The Site does not currently respond to these signals.</p>
+
+      <h2>9. Your Legal Rights</h2>
+      <p>
+        Depending on where you live, you may have the right to ask what Personal Information we have about you, to get
+        a copy, to correct it, to delete it, and to choose which marketing you get from us, or to get none. We extend
+        these choices to everyone where we reasonably can. Sections 10 and 13 to 17 add detail for specific places.
+      </p>
       <ul>
-        <li><strong>With service providers</strong> that help us run this website, our CRM, scheduling, chat, email, text messaging and analytics (for example, our CRM and messaging platform, our website host, and analytics and advertising tools), only so they can provide those services to us, and under obligations to protect it;</li>
-        <li><strong>With my mortgage team</strong> at The Brondt Cook Group, a DBA of Acre Mortgage and Financial, Inc. (NMLS 13988), only if you ask us to connect you about a mortgage, and never including your text-message opt-in data or consent;</li>
-        <li><strong>With your permission,</strong> or at your direction;</li>
-        <li><strong>If the business changes hands,</strong> as part of a sale, merger or transfer of this business, subject to this policy;</li>
-        <li><strong>When the law requires it,</strong> to respond to legal process, or to protect our rights, safety or property, or that of others.</li>
+        <li><strong>Marketing choices.</strong> Reply STOP to opt out of marketing texts, use the unsubscribe link in any marketing email, or contact us. We may still send messages about a call you booked or work you asked for, unless you opt out of those too.</li>
+        <li><strong>How to make a request.</strong> Use the details in <a href="#contact">How to Contact Us</a>. We may need to confirm your identity first, and you may use an authorized agent where the law allows. We will answer within 45 days, or tell you if we need more time as the law allows. If we decline, we will tell you why and how to appeal. We will not treat you differently for using your rights.</li>
       </ul>
-      <p>We may share information that has been combined or de-identified so it no longer identifies you.</p>
 
-      <h2>6. Mortgage applications</h2>
+      <h2>10. European Privacy Rights</h2>
       <p>
-        This website does not take loan applications. If you apply for a mortgage, the application and the financial
-        information you give with it are handled by Acre Mortgage and Financial, Inc. under its own privacy notice, as
-        required by the federal Gramm-Leach-Bliley Act. Please do not send Social Security numbers, account numbers or
-        other financial details through the booking form or the chat widget.
+        If you are in the European Economic Area, the United Kingdom or Switzerland, you may also object to how we use
+        your Personal Information, ask us to limit it, ask for your information in a portable format, and withdraw your
+        consent at any time (this does not affect what we did before you withdrew it). You may also complain to your
+        local data protection authority, though we'd appreciate the chance to fix the problem first.
       </p>
 
-      <h2>7. Cookies, pixels and tracking</h2>
+      <h2>11. International Compliance</h2>
       <p>
-        We use cookies and similar tools to make the site work, remember your choices, understand how the site is used,
-        and measure our ads. These may include analytics tools such as Google Analytics and advertising tools such as the
-        Meta pixel, which may collect information about your visit. You can block or delete cookies in your browser
-        settings, and you can opt out of interest-based ads through your ad settings on those platforms. Some parts of
-        the site may not work without cookies. Our site does not respond to &ldquo;Do Not Track&rdquo; browser signals.
+        We are based in the United States, and your Information is stored and processed in the United States by us and
+        our service providers. If you use the Site from outside the United States, your Information will be transferred
+        to the United States, where privacy laws may differ from yours. We handle it as this Privacy Policy describes
+        wherever it is.
       </p>
 
-      <h2>8. How long we keep information</h2>
+      <h2>12. Data Privacy Framework</h2>
       <p>
-        We keep your information for as long as we need it for the purposes in this policy: to serve you, to keep our
-        business records, to resolve disputes, and to meet legal requirements. We keep records of your text-message
-        consent and opt-outs for as long as the law requires us to be able to show them. When we no longer need
-        information, we delete it or make it so it no longer identifies you.
+        {owner.brand} does not participate in the EU-U.S. Data Privacy Framework or its UK and Swiss extensions. Where
+        the law requires a safeguard for a transfer described in section 11, we rely on the safeguards our service
+        providers offer, such as standard contractual clauses.
       </p>
 
-      <h2>9. Security</h2>
+      <h2>13. California Privacy Rights</h2>
       <p>
-        We use reasonable administrative, technical and physical safeguards to protect your information, and we expect
-        our service providers to do the same. No website, transmission or storage system is completely secure, so we
-        cannot guarantee absolute security. If you think your information with us has been compromised, contact us right away.
+        If you live in California, you may have the right to know what Personal Information we collect, use and
+        disclose; to get a copy of it; to correct it; to delete it; and to opt out of the &ldquo;sale&rdquo; of your
+        Personal Information or its &ldquo;sharing&rdquo; for cross-context behavioral advertising. We do not sell
+        Personal Information. To opt out of sharing for advertising, contact us or use your browser and ad-platform
+        settings. The categories of information we collect, where we get it, why we use it and who receives it are in
+        sections 2, 3 and 5. You may use an authorized agent, and we will not discriminate against you for using your
+        rights.
       </p>
 
-      <h2>10. Children</h2>
-      <p>This website is for adults. It is not directed to anyone under 18, and we do not knowingly collect information from children. If we learn we have, we will delete it.</p>
-
-      <h2>11. Your choices and rights</h2>
-      <ul>
-        <li><strong>Access, correction and deletion.</strong> You can ask what information we have about you, and ask us to correct it or delete it.</li>
-        <li><strong>Marketing.</strong> You can opt out of marketing texts by replying STOP, and out of marketing emails with the unsubscribe link. We may still send messages about an appointment you booked, unless you opt out of those too.</li>
-        <li><strong>State privacy rights.</strong> Depending on where you live (for example, New Jersey, California, Colorado, Connecticut, Virginia or Utah), you may have more rights, such as to know what we collect, to get a copy, to opt out of targeted advertising or profiling, and to appeal if we decline your request. We will honor these requests as the law where you live requires.</li>
-      </ul>
+      <h2>14. Colorado Privacy Rights</h2>
       <p>
-        To make a request, contact us using the details below. We may need to confirm your identity first, and you can
-        use an authorized agent if your state allows it. We will answer within 45 days, or tell you if we need more time
-        as the law allows. If we decline, we will tell you why and how to appeal. We will not treat you differently for
-        using your rights.
+        If you live in Colorado, you may have the right to know whether we process your Personal Information, to see it,
+        correct it, delete it and get a copy, and to opt out of targeted advertising, sale and profiling. You may appeal
+        if we decline your request.
       </p>
 
-      <h2>12. Links to other websites</h2>
+      <h2>15. Connecticut Privacy Rights</h2>
       <p>
-        This site links to other websites, including my mortgage team and my software products (Cerberus CRM,
-        WebinarFuse and Scriptesia). Those sites have their own privacy policies, and this policy does not cover them.
+        If you live in Connecticut, you may have the right to see, correct and delete your Personal Information, get a
+        copy, and opt out of targeted advertising, sale and profiling. You may appeal if we decline your request.
       </p>
 
-      <h2>13. Use of AI</h2>
+      <h2>16. Utah Privacy Rights</h2>
       <p>
-        We may use artificial intelligence tools to help answer chats, schedule calls and write messages. AI does not make
-        lending decisions; loan decisions are made by licensed people at Acre Mortgage and Financial, Inc.
+        If you live in Utah, you may have the right to see and delete Personal Information you gave us, get a copy, and
+        opt out of targeted advertising and sale.
       </p>
 
-      <h2>14. Where information is stored</h2>
-      <p>We are based in the United States, and your information is stored and processed in the United States.</p>
-
-      <h2>15. Changes to this policy</h2>
-      <p>If we change this policy, we will post the new version here and update the date at the top. If a change is significant, we may also tell you by email or text where we have your consent to contact you that way.</p>
-
-      <h2>16. Contact us</h2>
+      <h2>17. Virginia Privacy Rights</h2>
       <p>
-        {owner.name}<br />
+        If you live in Virginia, you may have the right to see, correct and delete your Personal Information, get a
+        copy, and opt out of targeted advertising, sale and profiling. You may appeal if we decline your request.
+      </p>
+      <p>
+        Residents of other states with similar laws, including New Jersey, have similar rights, and we honor them the
+        same way. To use any of these rights, see <a href="#contact">How to Contact Us</a>.
+      </p>
+
+      <h2 id="contact">How to Contact Us</h2>
+      <p>
+        {owner.name} ({owner.brand})<br />
         <Contact field="cityState" /><br />
         <Contact field="email" /><br />
         <Contact field="phone" />

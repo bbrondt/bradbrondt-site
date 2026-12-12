@@ -40,7 +40,7 @@ export const owner = {
   phone: '609-220-3744',          // support phone (Brad, 2026-12-11; will change later)
   cityState: '262 Shingowack Trail, Medford Lakes, New Jersey', // mailing address (Brad, 2026-12-11)
   state: 'New Jersey',            // governing law
-  lastUpdated: 'December 11, 2026',
+  lastUpdated: 'December 12, 2026',
 };
 
 // The chat widget normally comes from the Workspace (Website → Tracking & code →

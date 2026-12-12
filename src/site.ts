@@ -24,6 +24,7 @@ export const videos = {
   // Story section: the long video about Brad.
   story: { src: '/video/vsl.mp4', poster: '/video/vsl-poster.jpg', captions: '/video/vsl.vtt', label: 'Watch my story', ratio: '9:16', script: 'Brad Brondt site: my story (long video)' },
   // One short video per service section (9:16, recorded on the phone).
+  mortgage: { src: '/video/vsl.mp4', poster: '/video/vsl-poster.jpg', captions: '/video/vsl.vtt', label: 'Watch my story', ratio: '9:16', script: 'Brad Brondt site: buying or refinancing' },
   pros: { src: '/video/vsl.mp4', poster: '/video/vsl-poster.jpg', captions: '/video/vsl.vtt', label: 'Watch my story', ratio: '9:16', script: 'Brad Brondt site: loan officers and agents' },
   local: { src: '/video/vsl.mp4', poster: '/video/vsl-poster.jpg', captions: '/video/vsl.vtt', label: 'Watch my story', ratio: '9:16', script: 'Brad Brondt site: local service businesses' },
 };

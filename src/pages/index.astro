@@ -42,7 +42,7 @@ const beliefs = [
       <div class="hero-copy">
         <p class="kicker">Coaching · Consulting · Marketing · AI</p>
         <h1 class="serif">I help people build <em>authority,</em> so clients come to them.</h1>
-        <p class="lede">I started by building the marketing for my own business. Now I build the same systems for loan officers, real estate agents and local service businesses: the website, the follow-up, the video.</p>
+        <p class="lede">I started with my own mortgage business. Now I build the same systems for loan officers, real estate agents and local service businesses: the website, the follow-up, the video.</p>
         <div class="row">
           <a href={cta.href} class="btn">{cta.label}</a>
           <a href="#rings" class="link">Find where you fit</a>
@@ -56,27 +56,40 @@ const beliefs = [
     <div class="wrap rings-inner">
       <div class="rings-copy">
         <h2 class="serif">It starts in the middle, with my <em>own</em> business.</h2>
-        <p>Everything gets built and tested in my own businesses first. Then it moves out a ring.</p>
+        <p>Everything gets built and tested on my mortgage business first. Then it moves out a ring.</p>
         <ol class="ring-list">
-          <li><a href="#story"><span class="dot d1"></span><b>Where it starts.</b> Every system runs in my own businesses first.</a></li>
+          <li><a href="#mortgage"><span class="dot d1"></span><b>Need a mortgage?</b> My team does loans for a living.</a></li>
           <li><a href="#pros"><span class="dot d2"></span><b>Loan officer or agent?</b> The systems are already built.</a></li>
           <li><a href="#local"><span class="dot d3"></span><b>Run a local service business?</b> We build it custom.</a></li>
         </ol>
       </div>
-      <svg class="target" viewBox="0 0 520 520" role="img" aria-label="Three rings: my own businesses in the center, then loan officers and agents, then local service businesses">
+      <svg class="target" viewBox="0 0 520 520" role="img" aria-label="Three rings: my mortgage business in the center, then loan officers and agents, then local service businesses">
         <defs>
           <path id="arc3" d="M 260 260 m -228 0 a 228 228 0 1 1 456 0" />
           <path id="arc2" d="M 260 260 m -158 0 a 158 158 0 1 1 316 0" />
         </defs>
         <a href="#local"><circle class="r3" cx="260" cy="260" r="255" /></a>
         <a href="#pros"><circle class="r2" cx="260" cy="260" r="185" /></a>
-        <a href="#story"><circle class="r1" cx="260" cy="260" r="112" /></a>
+        <a href="#mortgage"><circle class="r1" cx="260" cy="260" r="112" /></a>
         <text class="arc a3"><textPath href="#arc3" startOffset="50%" text-anchor="middle">Any local service business · custom systems</textPath></text>
         <text class="arc a2"><textPath href="#arc2" startOffset="50%" text-anchor="middle">Loan officers and real estate agents · prebuilt</textPath></text>
-        <text class="mid" x="260" y="248" text-anchor="middle">My own</text>
-        <text class="mid" x="260" y="276" text-anchor="middle">businesses</text>
+        <text class="mid" x="260" y="248" text-anchor="middle">My mortgage</text>
+        <text class="mid" x="260" y="276" text-anchor="middle">business</text>
         <text class="mid-s" x="260" y="304" text-anchor="middle">since 2009</text>
       </svg>
+    </div>
+  </section>
+
+  <!-- RING 1: MORTGAGE -->
+  <section class="door" id="mortgage">
+    <div class="wrap door-inner">
+      <p class="ring-tag"><span class="num">01</span><span class="tag t1">The middle ring</span></p>
+      <h2 class="serif">Buying a home or refinancing?</h2>
+      <div class="door-body">
+        <p>That’s my day job. My team at The Brondt Cook Group helps people buy, refinance, invest and renovate. We explain your options with real numbers before you commit to anything.</p>
+        <a class="link" href="https://thebrondtcookgroup.com" target="_blank" rel="noopener">Go to The Brondt Cook Group ↗</a>
+        <Vsl v={videos.mortgage} />
+      </div>
     </div>
   </section>
 
@@ -89,8 +102,8 @@ const beliefs = [
         <p>I built these for my own business, and they’re set up and ready for yours.</p>
         <Vsl v={videos.pros} />
         <ul class="built">
-          <li><a href="https://cerberuscrm.com" target="_blank" rel="noopener"><b>Cerberus CRM</b><span>Loan officer and realtor versions, built on HighLevel. Pipelines, 69 automated workflows, referral partner tools and funnels. It won’t make leads for you. It follows up on the ones you get.</span><i>↗</i></a></li>
-          <li><a href={cta.href}><b>Your website</b><span>Built on your brand and wired into your CRM, so every lead lands where it should. Loan officer sites come with calculators and compliance built in; realtor sites come with home search.</span><i>→</i></a></li>
+          <li><a href="https://cerberuscrm.com" target="_blank" rel="noopener"><b>Cerberus CRM</b><span>Mortgage and realtor versions, built on HighLevel. Pipelines, 69 automated workflows, referral partner tools and funnels. It won’t make leads for you. It follows up on the ones you get.</span><i>↗</i></a></li>
+          <li><a href={cta.href}><b>Your website</b><span>Built on your brand and wired into your CRM, so every lead lands where it should. Mortgage sites come with calculators and NMLS compliance; realtor sites come with home search.</span><i>→</i></a></li>
           <li><a href="https://webinarfuse.com" target="_blank" rel="noopener"><b>WebinarFuse</b><span>Researches your buyer, writes your webinar word for word, and runs it on a teleprompter while you present.</span><i>↗</i></a></li>
           <li><a href="https://scriptesia.com" target="_blank" rel="noopener"><b>Scriptesia</b><span>A video a day in your own voice. Talk out the idea, it writes the script, and the teleprompter scrolls when you talk.</span><i>↗</i></a></li>
         </ul>
@@ -115,7 +128,7 @@ const beliefs = [
   <section class="cover" id="story">
     <div class="cover-photo"><Image src={point} alt="Brad Brondt in a tan corduroy jacket" widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 55vw" /></div>
     <div class="wrap cover-inner">
-      <p class="cover-kicker">Building my own since 2009 · Grew up in Burlington, NJ</p>
+      <p class="cover-kicker">Doing loans since 2009 · Grew up in Burlington, NJ</p>
       <h2 class="poster">Built<br />my <em>own.</em></h2>
       <div class="lines">
         <div>

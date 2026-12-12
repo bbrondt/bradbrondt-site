@@ -30,7 +30,7 @@ export default async function handler(req, res) {
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || undefined;
   const ua = req.headers['user-agent'] || undefined;
   const tags = ['website-booking', ...(transactional ? ['sms-consent-transactional'] : []), ...(marketing ? ['sms-consent-marketing'] : [])];
-  const notes = [str(b.role, 80) && `Role: ${str(b.role, 80)}`, Array.isArray(b.interest) && b.interest.length && `Wants to see: ${b.interest.map((x) => str(x, 40)).filter(Boolean).join(', ')}`, str(b.notes, 1000) && `Notes: ${str(b.notes, 1000)}`].filter(Boolean).join('\n');
+  const notes = [str(b.role, 200) && `What they do: ${str(b.role, 200)}`, str(b.notes, 1000) && `Anything to know first: ${str(b.notes, 1000)}`].filter(Boolean).join('\n');
   const payload = {
     name, first_name, last_name: last_name || undefined, email, phone: phone || undefined, slot,
     timezone: str(b.timezone, 64) || undefined, page: str(b.page, 300) || '/demo', language: 'en',

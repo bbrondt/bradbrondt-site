@@ -35,7 +35,29 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
       </aside>
 
       <div class="booker" id="booker">
-        <div class="step" data-step="1">
+        <form class="step" data-step="1" id="details">
+          <p class="step-tag"><b>Step 1 of 2</b> · Your details</p>
+          <div class="row">
+            <label>First name<input name="first" required autocomplete="given-name" /></label>
+            <label>Last name <span class="opt">(optional)</span><input name="last" autocomplete="family-name" /></label>
+          </div>
+          <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+          <label>Mobile phone <span class="opt">(optional)</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
+          <label>What do you do? <span class="opt">(optional)</span><input name="role" autocomplete="organization-title" placeholder="For example: I run a cleaning company" /></label>
+          <label>Anything I should know first? <span class="opt">(optional)</span><textarea name="notes" rows="3"></textarea></label>
+          <div class="consents">
+            <p class="consent-head">Text messages <span class="opt">(both optional)</span></p>
+            <label class="consent"><input type="checkbox" name="sms_transactional" value="yes" /><span>{SMS_TRANSACTIONAL} <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></span></label>
+            <label class="consent"><input type="checkbox" name="sms_marketing" value="yes" /><span>{SMS_MARKETING} <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></span></label>
+            <p class="consent-foot">You can book without checking either box.</p>
+          </div>
+          <p class="form-error" id="details-error" role="alert" hidden></p>
+          <button class="btn submit" type="submit">Next: pick a time →</button>
+        </form>
+
+        <div class="step" data-step="2" hidden>
+          <button type="button" class="back" id="back">← Edit my details</button>
+          <p class="step-tag"><b>Step 2 of 2</b> · Pick a time</p>
           <div class="cal-head">
             <h2 class="serif" id="month-label"></h2>
             <div class="cal-nav">
@@ -50,48 +72,12 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
             <div class="times" id="times"></div>
           </div>
           <p class="tz">Times shown in <b id="tz"></b></p>
+          <div class="confirm" id="confirm" hidden>
+            <div class="picked" id="picked"></div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button class="btn submit" type="button" id="book">Confirm the call</button>
+          </div>
         </div>
-
-        <form class="step" data-step="2" id="details" hidden>
-          <button type="button" class="back" id="back">← Change time</button>
-          <div class="picked" id="picked"></div>
-          <div class="row">
-            <label>First name<input name="first" required autocomplete="given-name" /></label>
-            <label>Last name <span class="opt">(optional)</span><input name="last" autocomplete="family-name" /></label>
-          </div>
-          <label>Email<input name="email" type="email" required autocomplete="email" /></label>
-          <label>Mobile phone <span class="opt">(optional)</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
-          <label>What do you do? <span class="opt">(optional)</span>
-            <select name="role">
-              <option value="">Choose one</option>
-              <option>Loan officer</option>
-              <option>Branch manager or team lead</option>
-              <option>Real estate agent</option>
-              <option>Local service business owner</option>
-              <option>Other</option>
-            </select>
-          </label>
-          <fieldset>
-            <legend>What do you want to see? <span class="opt">(optional)</span></legend>
-            <div class="chips">
-              <label class="chip"><input type="checkbox" name="interest" value="Cerberus CRM" /><span>Cerberus CRM</span></label>
-              <label class="chip"><input type="checkbox" name="interest" value="WebinarFuse" /><span>WebinarFuse</span></label>
-              <label class="chip"><input type="checkbox" name="interest" value="Scriptesia" /><span>Scriptesia</span></label>
-              <label class="chip"><input type="checkbox" name="interest" value="Website" /><span>A website</span></label>
-              <label class="chip"><input type="checkbox" name="interest" value="Custom system" /><span>A custom system</span></label>
-              <label class="chip"><input type="checkbox" name="interest" value="Not sure" /><span>Not sure yet</span></label>
-            </div>
-          </fieldset>
-          <label>Anything I should know first? <span class="opt">(optional)</span><textarea name="notes" rows="3"></textarea></label>
-          <div class="consents">
-            <p class="consent-head">Text messages <span class="opt">(both optional)</span></p>
-            <label class="consent"><input type="checkbox" name="sms_transactional" value="yes" /><span>{SMS_TRANSACTIONAL} <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></span></label>
-            <label class="consent"><input type="checkbox" name="sms_marketing" value="yes" /><span>{SMS_MARKETING} <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></span></label>
-            <p class="consent-foot">You can book without checking either box.</p>
-          </div>
-          <p class="form-error" id="form-error" role="alert" hidden></p>
-          <button class="btn submit" type="submit">Confirm the call</button>
-        </form>
 
         <div class="step done" data-step="3" hidden>
           <h2 class="serif">You're on my calendar.</h2>
@@ -154,11 +140,13 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = new Date(iso).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+      if (iso === selSlot) b.classList.add('sel');
       b.onclick = () => {
         selSlot = iso;
         $('picked').innerHTML = `<span class="eyebrow">Your call</span><b>${fmtWhen(iso)}</b>`;
-        show(2);
-        $('booker').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        $('confirm').hidden = false; $('form-error').hidden = true;
+        renderTimes();
+        $('confirm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       };
       wrap.appendChild(b);
     });
@@ -184,19 +172,35 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
 
   $('prev').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderMonth(); };
   $('next').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderMonth(); };
-  $('back').onclick = () => show(1);
-  $('again').onclick = () => { selDay = null; selSlot = ''; ($('details') as HTMLFormElement).reset(); $('times').innerHTML = ''; show(1); loadSlots(); };
+  $('back').onclick = () => { show(1); $('booker').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  $('again').onclick = () => { selDay = null; selSlot = ''; ($('details') as HTMLFormElement).reset(); $('times').innerHTML = ''; $('confirm').hidden = true; show(1); loadSlots(); };
 
   const errMsg: Record<string, string> = {
     name_email: 'Please enter your first name and a valid email.',
     phone: 'That phone number doesn\u2019t look right. Use a 10-digit US number, or leave it blank.',
     slot: 'Please pick a time again.',
   };
-  $('details').addEventListener('submit', async (e) => {
+  // Step 1 checks the details here (the server checks them again when the time is booked), then shows the calendar.
+  const phoneOk = (p: string) => { let d = p.replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1); return d.length === 10; };
+  let details: FormData | null = null;
+  $('details').addEventListener('submit', (e) => {
     e.preventDefault();
-    const form = e.target as HTMLFormElement;
-    const f = new FormData(form);
-    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    const f = new FormData(e.target as HTMLFormElement);
+    const errEl = $('details-error'); errEl.hidden = true;
+    const email = String(f.get('email') || '').trim(), phone = String(f.get('phone') || '').trim();
+    let msg = '';
+    if (!String(f.get('first') || '').trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) msg = errMsg.name_email;
+    else if (phone && !phoneOk(phone)) msg = errMsg.phone;
+    if (msg) { errEl.textContent = msg; errEl.hidden = false; return; }
+    details = f;
+    show(2);
+    $('booker').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('book').addEventListener('click', async () => {
+    const f = details;
+    if (!f) { show(1); return; }
+    const btn = $('book') as HTMLButtonElement;
     const errEl = $('form-error'); errEl.hidden = true;
     btn.disabled = true; btn.textContent = 'Booking…';
     try {
@@ -204,7 +208,7 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           first_name: f.get('first'), last_name: f.get('last'), email: f.get('email'), phone: f.get('phone'),
-          role: f.get('role'), interest: f.getAll('interest'), notes: f.get('notes'),
+          role: f.get('role'), notes: f.get('notes'),
           sms_transactional: f.get('sms_transactional') === 'yes', sms_marketing: f.get('sms_marketing') === 'yes',
           slot: selSlot, timezone: tz, page: location.pathname,
         }),
@@ -213,9 +217,11 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
       if (!r.ok || !d.ok) throw new Error(d.error || 'failed');
       $('done-when').textContent = `${f.get('first')}, you're set for ${fmtWhen(selSlot)}.`;
       show(3);
+      $('booker').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (err: any) {
-      errEl.textContent = errMsg[err?.message] || 'Something went wrong booking that time. Please try another time, or message me in the chat.';
-      errEl.hidden = false;
+      const code = err?.message;
+      if (code === 'name_email' || code === 'phone') { show(1); $('details-error').textContent = errMsg[code]; $('details-error').hidden = false; }
+      else { errEl.textContent = errMsg[code] || 'Something went wrong booking that time. Please try another time, or message me in the chat.'; errEl.hidden = false; }
     } finally {
       btn.disabled = false; btn.textContent = 'Confirm the call';
     }
@@ -257,7 +263,11 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
   .times-label { font-weight: 600; margin-bottom: 14px; }
   .times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .times :global(button) { height: 48px; border: 1px solid var(--rule); background: var(--paper); cursor: pointer; font-weight: 500; }
-  .times :global(button:hover) { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .times :global(button:hover), .times :global(button.sel) { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .step-tag { font-size: .85rem; color: var(--muted); margin-bottom: 18px; }
+  .step-tag b { color: var(--ink); }
+  form .step-tag { margin-bottom: 0; }
+  .confirm { display: grid; gap: 14px; margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--rule); }
   .tz { margin-top: 18px; font-size: .85rem; color: var(--muted); }
 
   form { display: grid; gap: 16px; }
@@ -272,14 +282,6 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
   .opt { color: var(--muted); font-weight: 400; }
   input, select, textarea { width: 100%; padding: 13px 14px; border: 1px solid var(--rule); background: var(--white); color: var(--ink); font-size: 1rem; border-radius: 0; }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ink); }
-  fieldset { border: 0; }
-  legend { font-size: .9rem; font-weight: 500; color: var(--ink-2); margin-bottom: 8px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { display: inline-flex; cursor: pointer; }
-  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .chip span { padding: 9px 15px; border: 1px solid var(--rule); background: var(--white); font-size: .92rem; }
-  .chip input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .chip input:focus-visible + span { outline: 2px solid var(--olive); }
   .submit { margin-top: 6px; justify-content: center; }
 
   .done { display: grid; gap: 16px; padding: 20px 0; }

@@ -3,9 +3,9 @@ import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
 import { owner, BOOKING_ON } from '../site';
 // Format follows LeadConnector's Terms of Service (leadconnectorhq.com/terms, Brad's model, 2026-12-11): same
-// numbering style and section order, with the SMS program as section 4A. Sections that only fit a software platform
-// (export control, commercial items) are left out. Wording is our own (their text is copyrighted). No mortgage
-// content here (Brad, 2026-12-12). Disputes stay in New Jersey courts: no arbitration clause unless Brad asks for one.
+// numbering, section order and headings (1 to 24, SMS program as 4A). Wording is our own (their text is copyrighted).
+// No mortgage content here (Brad, 2026-12-12). Section 19 keeps disputes in New Jersey courts: LeadConnector's heading
+// says "Binding Arbitration", but adding arbitration is a legal choice for Brad, so ours has none until he asks.
 const optIn = BOOKING_ON ? 'the booking form when you book a call, or the chat widget on ' + owner.site : 'the chat widget on ' + owner.site;
 ---
 
@@ -73,7 +73,7 @@ const optIn = BOOKING_ON ? 'the booking form when you book a call, or the chat w
       </ul>
 
       <h2>5) Prohibited Conduct</h2>
-      <h3>5.1) Prohibited activities</h3>
+      <h3>5.1) Prohibited Activities on the Services</h3>
       <p>You agree not to:</p>
       <ul>
         <li>Give false information, or book a call or opt someone in without their permission;</li>
@@ -82,26 +82,26 @@ const optIn = BOOKING_ON ? 'the booking form when you book a call, or the chat w
         <li>Scrape, copy or collect information from the Site with automated tools;</li>
         <li>Use the Services to harass anyone, send spam, or break any law.</li>
       </ul>
-      <h3>5.2) Compliance with laws</h3>
+      <h3>5.2) Compliance with Laws</h3>
       <p>You agree to follow all laws that apply to your use of the Services, including laws about marketing, calls, texts and privacy in anything you run with our help.</p>
-      <h3>5.3) Chat and AI tools</h3>
+      <h3>5.3) Web Personalization and AI Features</h3>
       <p>
-        We may use AI tools to help answer chats, schedule calls and write messages. AI replies can be wrong, so please
+        The Site may show content based on how you reached it, and we may use AI tools to help answer chats, schedule calls and write messages. AI replies can be wrong, so please
         check anything important with us directly.
       </p>
-      <h3>5.4) Reporting abuse</h3>
-      <p>If you see something on the Site that breaks these Terms, please tell us using the details in section 21.</p>
+      <h3>5.4) Reporting Abuse</h3>
+      <p>If you see something on the Site that breaks these Terms, please tell us using the details in section 25.</p>
 
       <h2>6) Terms of Sale</h2>
       <h3>6.1) Subscriptions</h3>
       <p>If you buy an ongoing service from us, it renews as described in your agreement or checkout until you cancel.</p>
       <h3>6.2) Cancellation</h3>
       <p>You can cancel as described in your agreement or checkout. Unless it says otherwise, cancelling stops future charges, and fees already paid are not refunded.</p>
-      <h3>6.3) One-time purchases</h3>
+      <h3>6.3) One-Time Purchases</h3>
       <p>One-time services, events and products are described, priced and delivered as shown when you buy them.</p>
-      <h3>6.4) Free trials and free calls</h3>
+      <h3>6.4) Free Trials</h3>
       <p>A free call or trial is offered as described when you sign up. We may end free offers at any time.</p>
-      <h3>6.5) Payment and billing information</h3>
+      <h3>6.5) Payment and Billing Information</h3>
       <p>Payments are handled by our payment processor. You agree to give accurate billing information and to pay the prices and taxes shown when you buy.</p>
 
       <h2>7) Limited License; Copyright and Trademark</h2>
@@ -125,7 +125,7 @@ const optIn = BOOKING_ON ? 'the booking form when you book a call, or the chat w
       <p>We will not use your name, your business's name or your words in our marketing without your permission.</p>
 
       <h2>11) Copyright Complaints</h2>
-      <p>If you believe something on the Site infringes your copyright, send us the details using section 21 and we will look into it promptly.</p>
+      <p>If you believe something on the Site infringes your copyright, send us the details using section 25 and we will look into it promptly.</p>
 
       <h2>12) Indemnification</h2>
       <p>
@@ -162,33 +162,45 @@ const optIn = BOOKING_ON ? 'the booking form when you book a call, or the chat w
         allows.
       </p>
 
-      <h2>16) Transfer and Processing of Data</h2>
+      <h2>16) Transfer and Processing Data</h2>
       <p>We are based in the United States. By using the Services, you agree that your information may be stored and processed in the United States, as our <a href="/privacy">Privacy Policy</a> describes.</p>
 
-      <h2>17) Sanctions Compliance</h2>
-      <p>You confirm that you are not on any U.S. government list of restricted or sanctioned people, and that you won't use the Services in violation of U.S. sanctions laws.</p>
+      <h2>17) Export Control, Sanctions Compliance and Anti-Corruption Compliance</h2>
+      <h3>17.1) Export Control and Sanctions Compliance</h3>
+      <p>You confirm that you are not on any U.S. government list of restricted or sanctioned people, and that you won't use the Services in violation of U.S. export control or sanctions laws.</p>
+      <h3>17.2) Anti-Corruption Compliance</h3>
+      <p>You agree not to offer or give anything of value to anyone to improperly influence a decision connected with the Services.</p>
 
-      <h2>18) Dispute Resolution; Governing Law and Venue</h2>
+      <h2>18) Commercial Items</h2>
+      <p>If you use the Services for or on behalf of a government agency, they are provided as commercial services on these Terms only.</p>
+
+      <h2>19) Dispute Resolution</h2>
+      <p>If you have a problem, please contact us first and give us 30 days to try to work it out. Most issues can be resolved quickly that way. Either of us may bring a claim in small claims court if it qualifies.</p>
+
+      <h2>20) Governing Law and Venue</h2>
       <p>
-        If you have a problem, please contact us first; most issues can be worked out quickly. These Terms are governed
-        by the laws of the State of {owner.state}, without regard to its conflict-of-law rules. Any dispute will be
-        handled in the state or federal courts located in {owner.state}, and you and we agree to those courts'
-        jurisdiction. Either of us may bring a claim in small claims court if it qualifies.
+        These Terms are governed by the laws of the State of {owner.state}, without regard to its conflict-of-law rules.
+        Any dispute not resolved under section 19 will be handled in the state or federal courts located in {owner.state},
+        and you and we agree to those courts' jurisdiction.
       </p>
 
-      <h2>19) Changes to these Terms</h2>
+      <h2>21) Changes to these Terms</h2>
       <p>If we change these Terms, we will post the new version here and update the date at the top. Using the Services after that means you accept the change.</p>
 
-      <h2>20) Termination; Severability; Miscellaneous</h2>
+      <h2>22) Termination</h2>
+      <p>We may suspend or end your access to the Site at any time. Sections that by their nature should last, such as disclaimers, limits of liability and indemnification, continue after that.</p>
+
+      <h2>23) Severability</h2>
+      <p>If any part of these Terms is found unenforceable, the rest stays in effect.</p>
+
+      <h2>24) Miscellaneous</h2>
       <p>
-        We may suspend or end your access to the Site at any time. Sections that by their nature should last, such as
-        disclaimers, limits of liability and indemnification, continue after that. If any part of these Terms is found
-        unenforceable, the rest stays in effect. Our not enforcing a part right away isn't a waiver. These Terms, our
-        Privacy Policy and any separate agreement for paid services are the whole agreement between you and us about the
-        Services. You may not transfer these Terms; we may transfer them as part of a transfer of this business.
+        Our not enforcing a part of these Terms right away isn't a waiver. These Terms, our Privacy Policy and any
+        separate agreement for paid services are the whole agreement between you and us about the Services. You may not
+        transfer these Terms; we may transfer them as part of a transfer of this business.
       </p>
 
-      <h2 id="contact">21) How to Contact Us</h2>
+      <h2 id="contact">25) How to Contact Us</h2>
       <p>
         {owner.name} ({owner.brand})<br />
         <Contact field="cityState" /><br />

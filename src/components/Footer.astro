@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { owner } from '../site';
 const year = new Date().getFullYear();
 ---
 
@@ -19,6 +20,12 @@ const year = new Date().getFullYear();
           <a href="https://thebrondtcookgroup.com" target="_blank" rel="noopener">The Brondt Cook Group</a>
         </div>
         <div>
+          <span class="kicker">Talk to me</span>
+          <a href={`mailto:${owner.email}`}>{owner.email}</a>
+          <a href={`tel:+1${owner.phone.replace(/\D/g, '')}`}>{owner.phone}</a>
+          <span class="note">Call or text</span>
+        </div>
+        <div>
           <span class="kicker">Find me</span>
           <a href="https://www.facebook.com/brad.brondt" target="_blank" rel="noopener">Facebook</a>
           <a href="https://www.instagram.com/brad_brondt" target="_blank" rel="noopener">Instagram</a>
@@ -36,7 +43,9 @@ const year = new Date().getFullYear();
 <style>
   .footer { background: var(--ink); color: var(--white); padding: 72px 0 40px; }
   .top { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .cols { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 24px 32px; }
+  .cols .note { color: var(--gray); font-size: .85rem; }
+  .cols a { overflow-wrap: anywhere; }
   .cols div { display: grid; gap: 8px; align-content: start; }
   .footer .kicker { color: var(--gray); }
   .cols a { color: var(--white); font-weight: 700; }

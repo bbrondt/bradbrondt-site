@@ -36,11 +36,11 @@ export const owner = {
   name: 'Bradley Brondt',         // legal name of the sole proprietor
   brand: 'Brad Brondt',           // the SMS program / brand name
   site: 'bradbrondt.com',
-  email: 'bbrondt@gmail.com',     // support email (Brad, 2026-12-11; will change later)
-  phone: '609-220-3744',          // support phone (Brad, 2026-12-11; will change later)
+  email: 'talktome@bradbrondt.com', // public contact email (Brad, 2026-12-14, after A2P approval)
+  phone: '856-702-5403',          // public phone, call or text (Brad, 2026-12-14, after A2P approval)
   cityState: '262 Shingowack Trail, Medford Lakes, New Jersey', // mailing address (Brad, 2026-12-11)
   state: 'New Jersey',            // governing law
-  lastUpdated: 'December 12, 2026',
+  lastUpdated: 'December 14, 2026',
 };
 
 // The chat widget normally comes from the Workspace (Website → Tracking & code →

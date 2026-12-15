@@ -19,7 +19,7 @@ const year = new Date().getFullYear();
           <span class="kicker">Buying a home?</span>
           <a href="https://thebrondtcookgroup.com" target="_blank" rel="noopener">The Brondt Cook Group</a>
         </div>
-        <div>
+        <div class="talk">
           <span class="kicker">Talk to me</span>
           <a href={`mailto:${owner.email}`}>{owner.email}</a>
           <a href={`tel:+1${owner.phone.replace(/\D/g, '')}`}>{owner.phone}</a>
@@ -45,7 +45,7 @@ const year = new Date().getFullYear();
   .top { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
   .cols { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 24px 32px; }
   .cols .note { color: var(--gray); font-size: .85rem; }
-  .cols a { overflow-wrap: anywhere; }
+  .cols .talk a { white-space: nowrap; }
   .cols div { display: grid; gap: 8px; align-content: start; }
   .footer .kicker { color: var(--gray); }
   .cols a { color: var(--white); font-weight: 700; }
@@ -57,5 +57,6 @@ const year = new Date().getFullYear();
   @media (max-width: 820px) {
     .top { grid-template-columns: 1fr; }
     .cols { grid-template-columns: 1fr 1fr; }
+    .cols .talk { grid-column: 1 / -1; }
   }
 </style>

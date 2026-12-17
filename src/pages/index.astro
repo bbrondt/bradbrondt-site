@@ -1,13 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import point from '../assets/brad-point.jpg';
-import windowShot from '../assets/brad-window.jpg';
 import { STAGING, videos, cta, BOOKING_ON } from '../site';
-import Vsl from '../components/Vsl.astro';
 const hv = videos.hero;
 const hasHero = Boolean(hv.loop && hv.full);
-const sv = videos.story;
 
 // Copy comes from ~/Second Brain plus Brad's own description of his rings (2026-11-19).
 const beliefs = [
@@ -88,7 +84,6 @@ const beliefs = [
       <div class="door-body">
         <p>That’s my day job. My team at The Brondt Cook Group helps people buy, refinance, invest and renovate. We explain your options with real numbers before you commit to anything.</p>
         <a class="link" href="https://thebrondtcookgroup.com" target="_blank" rel="noopener">Go to The Brondt Cook Group ↗</a>
-        <Vsl v={videos.mortgage} />
       </div>
     </div>
   </section>
@@ -100,7 +95,6 @@ const beliefs = [
       <h2 class="serif">Loan officer or real estate agent? It’s already <em>built.</em></h2>
       <div class="door-body">
         <p>I built these for my own business, and they’re set up and ready for yours.</p>
-        <Vsl v={videos.pros} />
         <ul class="built">
           <li><a href="https://cerberuscrm.com" target="_blank" rel="noopener"><b>Cerberus CRM</b><span>Mortgage and realtor versions, built on HighLevel. Pipelines, 69 automated workflows, referral partner tools and funnels. It won’t make leads for you. It follows up on the ones you get.</span><i>↗</i></a></li>
           <li><a href={cta.href}><b>Your website</b><span>Built on your brand and wired into your CRM, so every lead lands where it should. Mortgage sites come with calculators and NMLS compliance; realtor sites come with home search.</span><i>→</i></a></li>
@@ -119,14 +113,12 @@ const beliefs = [
       <div class="door-body">
         <p>Same playbook, built around how your business actually gets customers: a website that brings in leads, a CRM that catches them, follow-up that runs on its own, and a way to get you on video.</p>
         <a class="link" href={cta.href}>{BOOKING_ON ? 'Book a call and tell me about your business →' : 'Chat with me about your business →'}</a>
-        <Vsl v={videos.local} />
       </div>
     </div>
   </section>
 
   <!-- STORY (cover) -->
   <section class="cover" id="story">
-    <div class="cover-photo"><Image src={point} alt="Brad Brondt in a tan corduroy jacket" widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 55vw" /></div>
     <div class="wrap cover-inner">
       <p class="cover-kicker">Doing loans since 2009 · Grew up in Burlington, NJ</p>
       <h2 class="poster">Built<br />my <em>own.</em></h2>
@@ -144,7 +136,6 @@ const beliefs = [
           <span>Then landing pages, my own website, and the systems other people run on now.</span>
         </div>
       </div>
-      <div class="story-vsl"><Vsl v={sv} dark /></div>
     </div>
   </section>
 
@@ -163,7 +154,6 @@ const beliefs = [
   <!-- CLOSE -->
   <section class="close">
     <div class="wrap close-inner">
-      <div class="close-photo"><Image src={windowShot} alt="Brad Brondt by a window" widths={[500, 800]} sizes="(max-width: 900px) 90vw, 420px" /></div>
       <div class="note">
         <h2 class="serif">Not sure which ring you’re in?</h2>
         <p>{BOOKING_ON ? 'Grab a time.' : 'Send me a message in the chat.'} We’ll look at what you run now and where your leads fall through. Then I’ll show you what fits, if anything does.</p>
@@ -307,17 +297,14 @@ const beliefs = [
 
   /* STORY: Ink statement with a black and white photo bleeding off the right */
   .cover { position: relative; background: var(--ink); color: var(--white); overflow: hidden; }
-  .cover-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 45%; }
-  .cover-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: grayscale(1) contrast(1.25); }
   .cover-inner { position: relative; padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp(64px, 9vw, 128px); }
   .cover-kicker { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gray); }
   .poster { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(4.2rem, 11vw, 10rem); line-height: .84; margin: 16px 0 clamp(40px, 6vw, 64px); }
   .poster em { display: inline-block; background: var(--yellow); color: var(--ink); padding: .05em .12em 0; transform: rotate(-2deg); clip-path: polygon(1% 6%, 99% 0, 100% 93%, 0 100%); }
-  .lines { display: grid; gap: 24px; max-width: 520px; }
+  .lines { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 48px); }
   .lines div { border-top: 1px solid rgba(255,255,255,.22); padding-top: 16px; display: grid; gap: 8px; }
   .lines b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1; color: var(--yellow); }
   .lines span { color: var(--white); opacity: .88; }
-  .story-vsl { margin-top: 64px; }
 
   /* BELIEFS: numbered rows */
   .beliefs { padding: clamp(80px, 11vw, 136px) 0; }
@@ -331,10 +318,8 @@ const beliefs = [
 
   /* CLOSE: black and white photo with a pink tape strip, the signature in marker */
   .close { padding: 0 0 clamp(80px, 11vw, 136px); }
-  .close-inner { display: grid; grid-template-columns: 420px 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
-  .close-photo { position: relative; }
-  .close-photo :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.25); border: 3px solid var(--ink); }
-  .close-photo::after { content: ''; position: absolute; top: 14px; right: -26px; width: 132px; height: 30px; background: var(--pink); transform: rotate(8deg); clip-path: polygon(2% 10%, 98% 0, 100% 88%, 0 100%); }
+  .close-inner { display: grid; justify-items: center; text-align: center; }
+  .close-inner .note { justify-items: center; }
   .note { display: grid; gap: 24px; justify-items: start; max-width: 600px; }
   .note h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
   .note p { font-size: 1.15rem; }
@@ -347,10 +332,8 @@ const beliefs = [
     .target { max-width: 420px; }
     .built a { grid-template-columns: 1fr 20px; gap: 8px 16px; }
     .built span { grid-column: 1 / 2; }
-    .cover-photo { position: relative; width: 100%; height: 72vw; max-height: 520px; }
     .cover-inner { padding-top: 24px; }
-    .beliefs-inner, .close-inner { grid-template-columns: 1fr; gap: 40px; }
-    .close-photo { max-width: 420px; }
-    .close-photo::after { right: -8px; }
+    .beliefs-inner { grid-template-columns: 1fr; gap: 40px; }
+    .lines { grid-template-columns: 1fr; }
   }
 </style>

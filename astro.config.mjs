@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://bradbrondt.com',
+  site: 'https://www.bradbrondt.com',
 });

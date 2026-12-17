@@ -2,10 +2,10 @@ import { hubChatIsWidget } from './lib/hub';
 
 // One place for the things that change on this site.
 
-// Staging until bradbrondt.com is pointed here. Flip to false at launch:
+// Live on www.bradbrondt.com since A2P approval (Brad, 2026-12-17). true brings back:
 // it removes the pink "staging preview" bar, the noindex tag and the
 // empty video placeholders.
-export const STAGING = true;
+export const STAGING = false;
 
 // VSLs. Drop the file in public/video/ and put its path here.
 // An empty `src` hides that spot on the live site (it shows a placeholder on staging).
@@ -62,6 +62,7 @@ export const cta = BOOKING_ON
 // contact and a chat CTA with no chat. Fail the build instead.
 if (!STAGING) {
   const missing = (['email', 'phone', 'cityState'] as const).filter((k) => !owner[k]);
-  if (!chatWidgetId && !hubChatIsWidget) missing.push('chat widget (Workspace → Tracking & code)' as never);
+  // The chat widget is only required when the site's buttons open it (BOOKING_ON false); with booking on they go to /demo.
+  if (!BOOKING_ON && !chatWidgetId && !hubChatIsWidget) missing.push('chat widget (Workspace → Tracking & code)' as never);
   if (missing.length) throw new Error(`site.ts: set ${missing.join(', ')} before turning STAGING off`);
 }

@@ -35,7 +35,7 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
         <p class="meta">Looking for a mortgage? <a class="link" href="https://thebrondtcookgroup.com" target="_blank" rel="noopener">Talk to my team at The Brondt Cook Group</a>.</p>
       </aside>
 
-      <div class="booker" id="booker">
+      <div class="booker" id="booker" data-phone={owner.phone}>
         <form class="step" data-step="1" id="details">
           <p class="step-tag"><b>Step 1 of 2</b> · Your details</p>
           <div class="row">
@@ -105,6 +105,8 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
   let open: Record<string, string[]> = {};
 
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
+  const phone = $('booker').dataset.phone || '';
+  const reach = `Call or text me at <a href="tel:+1${phone.replace(/\D/g, '')}" class="link">${phone}</a>`;
   const steps = document.querySelectorAll<HTMLElement>('.step');
   const show = (n: number) => steps.forEach((s) => (s.hidden = s.dataset.step !== String(n)));
   const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -161,12 +163,12 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
       for (const [day, v] of Object.entries(d.slots || {})) open[day] = Array.isArray(v) ? (v as string[]) : ((v as any)?.slots || []);
       const any = Object.values(open).some((x) => x.length);
       $('times-label').innerHTML = any ? 'Pick a day to see open times'
-        : d.configured === false ? 'Online booking isn\u2019t open yet. <a href="#chat" class="link">Message me in the chat</a> and I\u2019ll find you a time.'
-        : 'No open times in the next 30 days. <a href="#chat" class="link">Message me in the chat</a> and I\u2019ll find you a time.';
+        : d.configured === false ? `Online booking isn\u2019t open yet. ${reach} and I\u2019ll find you a time.`
+        : `No open times in the next 30 days. ${reach} and I\u2019ll find you a time.`;
       const firstOpen = Object.keys(open).sort().find((k) => open[k].length);
       if (firstOpen) { const [y, m] = firstOpen.split('-').map(Number); view = new Date(y, m - 1, 1); }
     } catch {
-      $('times-label').innerHTML = 'Couldn\u2019t load open times. <a href="#chat" class="link">Message me in the chat</a> and I\u2019ll find you a time.';
+      $('times-label').innerHTML = `Couldn\u2019t load open times. ${reach} and I\u2019ll find you a time.`;
     }
     renderMonth();
   }
@@ -222,7 +224,7 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
     } catch (err: any) {
       const code = err?.message;
       if (code === 'name_email' || code === 'phone') { show(1); $('details-error').textContent = errMsg[code]; $('details-error').hidden = false; }
-      else { errEl.textContent = errMsg[code] || 'Something went wrong booking that time. Please try another time, or message me in the chat.'; errEl.hidden = false; }
+      else { errEl.textContent = errMsg[code] || `Something went wrong booking that time. Please try another time, or call or text me at ${phone}.`; errEl.hidden = false; }
     } finally {
       btn.disabled = false; btn.textContent = 'Confirm the call';
     }

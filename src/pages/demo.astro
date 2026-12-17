@@ -40,12 +40,11 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
           <p class="step-tag"><b>Step 1 of 2</b> · Your details</p>
           <div class="row">
             <label>First name<input name="first" required autocomplete="given-name" /></label>
-            <label>Last name <span class="opt">(optional)</span><input name="last" autocomplete="family-name" /></label>
+            <label>Last name<input name="last" required autocomplete="family-name" /></label>
           </div>
           <label>Email<input name="email" type="email" required autocomplete="email" /></label>
-          <label>Mobile phone <span class="opt">(optional)</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
-          <label>What do you do? <span class="opt">(optional)</span><input name="role" autocomplete="organization-title" placeholder="For example: I run a cleaning company" /></label>
-          <label>Anything I should know first? <span class="opt">(optional)</span><textarea name="notes" rows="3"></textarea></label>
+          <label>Mobile phone<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" /></label>
+          <label>Why are we meeting?<textarea name="reason" rows="4" required minlength="5" maxlength="1000" placeholder="For example: I run a cleaning company and my leads go nowhere after the first call."></textarea></label>
           <div class="consents">
             <p class="consent-head">Text messages <span class="opt">(both optional)</span></p>
             <label class="consent"><input type="checkbox" name="sms_transactional" value="yes" /><span>{SMS_TRANSACTIONAL} <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></span></label>
@@ -179,8 +178,9 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
   $('again').onclick = () => { selDay = null; selSlot = ''; ($('details') as HTMLFormElement).reset(); $('times').innerHTML = ''; $('confirm').hidden = true; show(1); loadSlots(); };
 
   const errMsg: Record<string, string> = {
-    name_email: 'Please enter your first name and a valid email.',
-    phone: 'That phone number doesn\u2019t look right. Use a 10-digit US number, or leave it blank.',
+    name_email: 'Please enter your first and last name and a valid email.',
+    reason: 'Please tell me a little about why we\u2019re meeting.',
+    phone: 'Please enter a 10-digit US mobile number.',
     slot: 'Please pick a time again.',
   };
   // Step 1 checks the details here (the server checks them again when the time is booked), then shows the calendar.
@@ -192,8 +192,9 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
     const errEl = $('details-error'); errEl.hidden = true;
     const email = String(f.get('email') || '').trim(), phone = String(f.get('phone') || '').trim();
     let msg = '';
-    if (!String(f.get('first') || '').trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) msg = errMsg.name_email;
-    else if (phone && !phoneOk(phone)) msg = errMsg.phone;
+    if (!String(f.get('first') || '').trim() || !String(f.get('last') || '').trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) msg = errMsg.name_email;
+    else if (!phoneOk(phone)) msg = errMsg.phone;
+    else if (String(f.get('reason') || '').trim().length < 5) msg = errMsg.reason;
     if (msg) { errEl.textContent = msg; errEl.hidden = false; return; }
     details = f;
     show(2);
@@ -211,7 +212,7 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           first_name: f.get('first'), last_name: f.get('last'), email: f.get('email'), phone: f.get('phone'),
-          role: f.get('role'), notes: f.get('notes'),
+          reason: f.get('reason'),
           sms_transactional: f.get('sms_transactional') === 'yes', sms_marketing: f.get('sms_marketing') === 'yes',
           slot: selSlot, timezone: tz, page: location.pathname,
         }),
@@ -223,7 +224,7 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
       $('booker').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (err: any) {
       const code = err?.message;
-      if (code === 'name_email' || code === 'phone') { show(1); $('details-error').textContent = errMsg[code]; $('details-error').hidden = false; }
+      if (code === 'name_email' || code === 'phone' || code === 'reason') { show(1); $('details-error').textContent = errMsg[code]; $('details-error').hidden = false; }
       else { errEl.textContent = errMsg[code] || `Something went wrong booking that time. Please try another time, or call or text me at ${phone}.`; errEl.hidden = false; }
     } finally {
       btn.disabled = false; btn.textContent = 'Confirm the call';

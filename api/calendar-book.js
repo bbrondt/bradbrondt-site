@@ -1,8 +1,8 @@
 // POST /api/calendar-book — books a time through the Cerberus Sites Hub (site key stays on the server). The hub adds or
 // updates the contact in Brad's HighLevel, creates the appointment on the Workspace's booking calendar, and stores the
 // consent record with the booking lead (proof of opt-in for A2P). HighLevel sends the confirmations.
-// Required: first name, email, a time. Optional: last name, phone, and the two text-message consent boxes (never
-// required, never pre-checked). A box only counts when a phone number was given.
+// Required (Brad, 2026-12-17): first and last name, email, a 10-digit US mobile, "Why are we meeting?" and a time.
+// The two text-message consent boxes stay optional and never pre-checked: a phone number is not SMS consent.
 import { SMS_TRANSACTIONAL, SMS_MARKETING, CONSENT_LINKS } from '../src/consent.js';
 
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -16,8 +16,10 @@ export default async function handler(req, res) {
   const name = [first_name, last_name].filter(Boolean).join(' ');
   const email = str(b.email, 254), slot = str(b.slot, 60);
   const rawPhone = str(b.phone, 40), phone = rawPhone ? norm(rawPhone) : '';
-  if (first_name.length < 1 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ ok: false, error: 'name_email' });
-  if (rawPhone && !phone) return res.status(400).json({ ok: false, error: 'phone' });
+  const reason = str(b.reason, 1000);
+  if (first_name.length < 1 || last_name.length < 1 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ ok: false, error: 'name_email' });
+  if (!phone) return res.status(400).json({ ok: false, error: 'phone' });
+  if (reason.length < 5) return res.status(400).json({ ok: false, error: 'reason' });
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(\.\d+)?([+-]\d{2}:\d{2}|Z)$/.test(slot)) return res.status(400).json({ ok: false, error: 'slot' });
 
   const transactional = Boolean(phone) && b.sms_transactional === true;
@@ -30,9 +32,9 @@ export default async function handler(req, res) {
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || undefined;
   const ua = req.headers['user-agent'] || undefined;
   const tags = ['website-booking', ...(transactional ? ['sms-consent-transactional'] : []), ...(marketing ? ['sms-consent-marketing'] : [])];
-  const notes = [str(b.role, 200) && `What they do: ${str(b.role, 200)}`, str(b.notes, 1000) && `Anything to know first: ${str(b.notes, 1000)}`].filter(Boolean).join('\n');
+  const notes = `Why we're meeting: ${reason}`;
   const payload = {
-    name, first_name, last_name: last_name || undefined, email, phone: phone || undefined, slot,
+    name, first_name, last_name, email, phone, slot,
     timezone: str(b.timezone, 64) || undefined, page: str(b.page, 300) || '/demo', language: 'en',
     event_id: str(b.event_id, 100) || crypto.randomUUID(),
     fbp: /_fbp=([^;]+)/.exec(cookies)?.[1], fbc: /_fbc=([^;]+)/.exec(cookies)?.[1],

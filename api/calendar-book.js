@@ -40,11 +40,11 @@ export default async function handler(req, res) {
     fbp: /_fbp=([^;]+)/.exec(cookies)?.[1], fbc: /_fbc=([^;]+)/.exec(cookies)?.[1],
     referer: req.headers.referer || undefined, ip, user_agent: ua,
     tags, source: 'bradbrondt.com booking',
+    notes, // saved by the hub as a note on the HighLevel contact
     consent: {
       captured_at: new Date().toISOString(), page: str(b.page, 300) || '/demo', ip, user_agent: ua, phone: phone || null,
       sms_transactional: transactional, sms_marketing: marketing,
       transactional_text: SMS_TRANSACTIONAL, marketing_text: SMS_MARKETING, links_shown: CONSENT_LINKS,
-      notes: notes || null,
     },
   };
   try {

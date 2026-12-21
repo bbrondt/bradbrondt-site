@@ -1,0 +1,286 @@
+---
+import Clone from '../layouts/Clone.astro';
+
+const joinUrl = 'https://www.skool.com/straight-as/about';
+const includes = [
+  { title: 'AI Clone Setup', body: 'Deliver your message in your real voice without living on camera.' },
+  { title: 'AI Video Editor', body: 'Turn raw clips into cut, captioned videos in minutes.' },
+  { title: 'Second Brain Installation Package', body: 'Download the starter folder so AI knows your business and writes in your real voice. No coding required.' },
+  { title: 'Grandfathered Access', body: 'Every upcoming automation and advertising course included at the same one-time price.' },
+];
+---
+
+<Clone title="Straight A's · Watch the AI clone" description="This video is Brad Brondt's AI clone, in his real voice. Straight A's gives you the exact system.">
+  <div class="page">
+    <header class="brand" aria-label="Straight A's">
+      <p class="wordmark">
+        <span class="straight">Straight</span>
+        <span class="aes">A's</span>
+      </p>
+      <p class="tagline">AI · Automation · Advertising · + Video</p>
+    </header>
+
+    <div class="stage">
+      <div class="player">
+        <video
+          id="clone-vsl"
+          src="/clone/vsl-90s-web.mp4"
+          poster="/clone/vsl-90s-poster.jpg"
+          controls
+          playsinline
+          preload="metadata"
+        >
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <aside class="offer">
+        <p class="label">Straight A's</p>
+        <h1>This is my AI clone, in my real voice.</h1>
+        <p class="lead">Straight A's gives you the exact system.</p>
+
+        <div class="card">
+          <p class="card-head">What you get</p>
+          <ol>
+            {includes.map((item) => (
+              <li>
+                <strong>{item.title}</strong>
+                <span>{item.body}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="price">
+          <p class="amount">$97 One-Time</p>
+          <p class="price-note">No monthly subscription. Grandfathered in.</p>
+        </div>
+
+        <a class="join" id="join-straight-as" href={joinUrl}>Join Straight A's ($97 One-Time)</a>
+      </aside>
+    </div>
+  </div>
+</Clone>
+
+<script is:inline>
+  (function () {
+    var video = document.getElementById('clone-vsl');
+    var join = document.getElementById('join-straight-as');
+    var viewKey = 'clone-vsl-viewcontent';
+
+    function track(event, params) {
+      if (typeof window.fbq === 'function') window.fbq('track', event, params || {});
+    }
+
+    if (video) {
+      video.addEventListener('play', function () {
+        try {
+          if (sessionStorage.getItem(viewKey)) return;
+          sessionStorage.setItem(viewKey, '1');
+        } catch (err) {}
+        track('ViewContent', { content_name: "Straight A's VSL", content_category: 'clone' });
+      });
+    }
+
+    if (join) {
+      join.addEventListener('click', function () {
+        track('InitiateCheckout', {
+          content_name: "Straight A's",
+          value: 97,
+          currency: 'USD',
+        });
+      });
+    }
+  })();
+</script>
+
+<style>
+  .page {
+    min-height: 100vh;
+    padding: 16px 24px 20px;
+    display: grid;
+    align-content: start;
+    gap: 16px;
+  }
+
+  .brand {
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+  }
+  .wordmark {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 10px;
+    line-height: 0.9;
+  }
+  .straight {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(36px, 5vw, 52px);
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .aes {
+    font-family: var(--pen);
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 52px);
+    color: var(--red);
+    line-height: 1;
+  }
+  .tagline {
+    margin-top: 8px;
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--umber);
+  }
+
+  .stage {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .player {
+    justify-self: center;
+    width: min(100%, 420px);
+    border: 2px solid var(--ink);
+    background: var(--ink);
+  }
+  .player video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    max-height: calc(100vh - 132px);
+    object-fit: contain;
+    background: var(--ink);
+  }
+
+  .offer {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .label {
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--umber);
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(30px, 3vw, 40px);
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .lead {
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .card {
+    background: var(--parchment);
+    border: 2px solid var(--ink);
+    padding: 12px 16px 12px;
+    position: relative;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--ink);
+    pointer-events: none;
+  }
+  .card-head {
+    position: relative;
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 8px 8px 12px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .card ol {
+    position: relative;
+    list-style: none;
+  }
+  .card li {
+    display: grid;
+    gap: 4px;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--tan);
+  }
+  .card li:last-child { border-bottom: 0; }
+  .card strong {
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  .card span {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--umber);
+  }
+
+  .price { display: grid; gap: 4px; }
+  .amount {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    font-variant-numeric: lining-nums;
+  }
+  .price-note {
+    font-size: 14px;
+    color: var(--umber);
+  }
+
+  .join {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 15px 24px;
+    background: var(--red);
+    color: var(--paper);
+    border: 2px solid var(--red);
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+  .join:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .join:focus-visible { outline-color: var(--ink); }
+
+  @media (max-width: 900px) {
+    .page { padding: 16px 16px 32px; gap: 16px; }
+    .stage {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .player { width: min(100%, 360px); }
+    .player video { max-height: none; }
+    .offer { gap: 16px; }
+    h1 { font-size: 32px; }
+    .lead { font-size: 17px; }
+    .join { min-height: 60px; font-size: 16px; }
+  }
+</style>

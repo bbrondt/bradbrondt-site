@@ -14,8 +14,8 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
 ---
 
 <Base title="Book a call · Brad Brondt" description="Pick a time to see Cerberus CRM, WebinarFuse or Scriptesia with Brad Brondt.">
-  <section class="demo">
-    <div class="wrap demo-inner">
+  <section class="booking">
+    <div class="wrap booking-inner">
       <aside class="side">
         <p class="kicker">Book a call</p>
         <h1 class="serif">See it running on a <em>real</em> business.</h1>
@@ -235,8 +235,8 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
   loadSlots();
 </script>
 <style>
-  .demo { padding: clamp(36px, 6vw, 80px) 0 clamp(80px, 10vw, 130px); }
-  .demo-inner { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 6vw, 90px); align-items: start; }
+  .booking { padding: clamp(36px, 6vw, 80px) 0 clamp(80px, 10vw, 130px); }
+  .booking-inner { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 6vw, 90px); align-items: start; }
   .side { display: grid; gap: 26px; position: sticky; top: 30px; }
   .side h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); }
   .host { display: flex; align-items: center; gap: 14px; }
@@ -302,7 +302,7 @@ import { SMS_TRANSACTIONAL, SMS_MARKETING } from '../consent.js';
   .again { justify-self: start; background: none; border: 0; cursor: pointer; }
 
   @media (max-width: 900px) {
-    .demo-inner { grid-template-columns: 1fr; }
+    .booking-inner { grid-template-columns: 1fr; }
     .side { position: relative; top: 0; }
   }
   @media (max-width: 480px) {

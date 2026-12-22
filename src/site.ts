@@ -41,21 +41,21 @@ export const owner = {
 export const chatWidgetId = '';
 
 /**
- * Booking page (/demo) on or off. ON (Brad, 2026-12-11): booking is the A2P opt-in, with two optional, unchecked text
+ * Booking page (/book; the old /demo address forwards here, see vercel.json) on or off. ON (Brad, 2026-12-11): booking is the A2P opt-in, with two optional, unchecked text
  * boxes (transactional and marketing; wording in src/consent.js). The HighLevel chat widget has its own two boxes.
- * Off = /demo redirects home, every "Book a call" becomes "Chat with me" (opens the chat widget), /demo leaves the
+ * Off = /book redirects home, every "Book a call" becomes "Chat with me" (opens the chat widget), /book leaves the
  * sitemap, and the legal pages name only the chat widget as the opt-in.
  */
 export const BOOKING_ON = true;
 export const cta = BOOKING_ON
-  ? { href: '/demo', label: 'Book a call with me', short: 'Book a call' }
+  ? { href: '/book', label: 'Book a call with me', short: 'Book a call' }
   : { href: '#chat', label: 'Chat with me', short: 'Chat with me' };
 
 // Going live without the A2P details would publish policies with no support
 // contact and a chat CTA with no chat. Fail the build instead.
 if (!STAGING) {
   const missing = (['email', 'phone', 'cityState'] as const).filter((k) => !owner[k]);
-  // The chat widget is only required when the site's buttons open it (BOOKING_ON false); with booking on they go to /demo.
+  // The chat widget is only required when the site's buttons open it (BOOKING_ON false); with booking on they go to /book.
   if (!BOOKING_ON && !chatWidgetId && !hubChatIsWidget) missing.push('chat widget (Workspace → Tracking & code)' as never);
   if (missing.length) throw new Error(`site.ts: set ${missing.join(', ')} before turning STAGING off`);
 }

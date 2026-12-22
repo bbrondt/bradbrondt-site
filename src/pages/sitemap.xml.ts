@@ -4,7 +4,7 @@ import type { APIRoute } from 'astro';
 import { postsFor, postDate } from '../lib/hub';
 import { BOOKING_ON } from '../site';
 
-const PAGES = ['/', '/blog/', ...(BOOKING_ON ? ['/demo/'] : []), '/clone/', '/privacy/', '/terms/'];
+const PAGES = ['/', '/blog/', ...(BOOKING_ON ? ['/book/'] : []), '/clone/', '/privacy/', '/terms/'];
 
 export const GET: APIRoute = ({ site }) => {
   const base = (site?.href || 'https://bradbrondt.vercel.app/').replace(/\/$/, '');

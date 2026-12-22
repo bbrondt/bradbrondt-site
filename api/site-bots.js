@@ -4,6 +4,9 @@
 // Same rule as the mortgage template's /api/site-bots: the page's own pick, "none" = no widget, else the default.
 // The site key stays on the server. Widget code is public: it is injected into public pages anyway.
 let cache = { at: 0, bots: null };
+// Pages that moved: until the new address has its own pick in the Workspace, it keeps the old address's pick
+// (the chat widget is off on the booking page, which was /demo until 2026-12-22).
+const MOVED = { '/book': '/demo' };
 
 export default async function handler(req, res) {
   const raw = String(req.query?.path || '/');
@@ -20,14 +23,15 @@ export default async function handler(req, res) {
     const b = cache.bots || {};
     const widgets = Array.isArray(b.widgets) ? b.widgets : [];
     const pages = b.pages && typeof b.pages === 'object' ? b.pages : {};
+    const page = !(path in pages) && MOVED[path] in pages ? MOVED[path] : path;
     let code = null;
     if (widgets.length) {
-      const id = path in pages ? pages[path] : b.default_widget_id;
+      const id = page in pages ? pages[page] : b.default_widget_id;
       code = id ? widgets.find((w) => w && w.id === id)?.code || null : null;
     } else if (typeof b.chat_widget_embed === 'string' && b.chat_widget_embed.trim()) {
       code = b.chat_widget_embed;
     }
-    return res.status(200).json({ code, off: widgets.length > 0 && path in pages && pages[path] === null });
+    return res.status(200).json({ code, off: widgets.length > 0 && page in pages && pages[page] === null });
   } catch {
     return res.status(200).json({ code: null });
   }

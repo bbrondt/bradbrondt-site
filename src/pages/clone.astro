@@ -1,6 +1,8 @@
 ---
 import Clone from '../layouts/Clone.astro';
+import { owner } from '../site';
 
+const year = new Date().getFullYear();
 const joinUrl = 'https://www.skool.com/straight-as/about';
 const includes = [
   { title: 'AI Clone Setup', body: 'Deliver your message in your real voice without living on camera.' },
@@ -10,7 +12,7 @@ const includes = [
 ];
 ---
 
-<Clone title="Straight A's · Watch the AI clone" description="This video is Brad Brondt's AI clone, in his real voice. Straight A's gives you the exact system.">
+<Clone title="How I built my clone · Straight A's" description="Brad Brondt shows how he built his clone. Straight A's gives you the exact system.">
   <div class="page">
     <header class="brand" aria-label="Straight A's">
       <p class="wordmark">
@@ -20,12 +22,17 @@ const includes = [
       <p class="tagline">AI · Automation · Advertising · + Video</p>
     </header>
 
-    <div class="stage">
+    {/* The headline must not say the presenter is the clone: the video reveals it at 2:39. */}
+    <main class="stage">
+      <h1>How I built my clone</h1>
+
       <div class="player">
         <video
           id="clone-vsl"
-          src="/clone/vsl-90s-web.mp4"
-          poster="/clone/vsl-90s-poster.jpg"
+          src="/clone/how-i-built-my-clone.mp4"
+          poster="/clone/how-i-built-my-clone-poster.jpg"
+          width="1920"
+          height="1080"
           controls
           playsinline
           preload="metadata"
@@ -34,31 +41,37 @@ const includes = [
         </video>
       </div>
 
-      <aside class="offer">
-        <p class="label">Straight A's</p>
-        <h1>This is my AI clone, in my real voice.</h1>
-        <p class="lead">Straight A's gives you the exact system.</p>
-
-        <div class="card">
-          <p class="card-head">What you get</p>
-          <ol>
-            {includes.map((item) => (
-              <li>
-                <strong>{item.title}</strong>
-                <span>{item.body}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <div class="price">
-          <p class="amount">$97 One-Time</p>
-          <p class="price-note">No monthly subscription. Grandfathered in.</p>
-        </div>
-
+      {/* The video says "the link is right below this video", so the button stays directly under it. */}
+      <div class="cta">
         <a class="join" id="join-straight-as" href={joinUrl}>Join Straight A's ($97 One-Time)</a>
-      </aside>
-    </div>
+        <p class="price-note">No monthly subscription. Grandfathered in.</p>
+      </div>
+
+      <section class="card" aria-labelledby="what-you-get">
+        <h2 class="card-head" id="what-you-get">What you get</h2>
+        <ul>
+          {includes.map((item) => (
+            <li>
+              <strong>{item.title}</strong>
+              <span>{item.body}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+
+    {/* Ads point here, so the page carries its own privacy, terms and contact details. New tabs keep the video open. */}
+    <footer class="legal">
+      <p class="legal-links">
+        <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="/terms" target="_blank" rel="noopener">Terms of Service</a>
+      </p>
+      <p class="legal-links">
+        <a href={`mailto:${owner.email}`}>{owner.email}</a>
+        <a href={`tel:+1${owner.phone.replace(/\D/g, '')}`}>{owner.phone}</a>
+      </p>
+      <p>© {year} {owner.brand}</p>
+    </footer>
   </div>
 </Clone>
 
@@ -140,60 +153,40 @@ const includes = [
   }
 
   .stage {
-    width: min(1120px, 100%);
+    /* Wide video sized so the button under it is on screen without scrolling. */
+    width: min(960px, 100%, max(480px, calc((100vh - 330px) * 16 / 9)));
     margin: 0 auto;
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr);
-    gap: 32px;
-    align-items: start;
+    gap: 20px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    text-align: center;
+    color: var(--ink);
   }
 
   .player {
-    justify-self: center;
-    width: min(100%, 420px);
     border: 2px solid var(--ink);
     background: var(--ink);
   }
   .player video {
     width: 100%;
     height: auto;
-    aspect-ratio: 9 / 16;
-    max-height: calc(100vh - 132px);
-    object-fit: contain;
+    aspect-ratio: 16 / 9;
     background: var(--ink);
   }
 
-  .offer {
-    display: grid;
-    gap: 12px;
-    align-content: start;
-  }
-  .label {
-    font-family: var(--body);
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--umber);
-  }
-  h1 {
-    font-family: var(--display);
-    font-weight: 900;
-    font-size: clamp(30px, 3vw, 40px);
-    line-height: 0.95;
-    letter-spacing: -0.015em;
-    color: var(--ink);
-  }
-  .lead {
-    font-size: 20px;
-    line-height: 1.45;
-    color: var(--ink);
-  }
+  .cta { display: grid; gap: 10px; }
 
   .card {
     background: var(--parchment);
     border: 2px solid var(--ink);
     padding: 12px 16px 12px;
+    margin-top: 12px;
     position: relative;
   }
   .card::before {
@@ -214,7 +207,7 @@ const includes = [
     padding: 8px 8px 12px;
     border-bottom: 2px solid var(--ink);
   }
-  .card ol {
+  .card ul {
     position: relative;
     list-style: none;
   }
@@ -237,17 +230,9 @@ const includes = [
     color: var(--umber);
   }
 
-  .price { display: grid; gap: 4px; }
-  .amount {
-    font-family: var(--display);
-    font-weight: 900;
-    font-size: 32px;
-    line-height: 1;
-    letter-spacing: -0.015em;
-    font-variant-numeric: lining-nums;
-  }
   .price-note {
-    font-size: 14px;
+    font-size: 15px;
+    text-align: center;
     color: var(--umber);
   }
 
@@ -255,32 +240,41 @@ const includes = [
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 56px;
+    min-height: 60px;
     padding: 15px 24px;
     background: var(--red);
     color: var(--paper);
     border: 2px solid var(--red);
     font-family: var(--body);
     font-weight: 700;
-    font-size: 15px;
-    letter-spacing: 0.04em;
+    font-size: 18px;
+    letter-spacing: 0.02em;
     text-align: center;
   }
   .join:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
   .join:focus-visible { outline-color: var(--ink); }
 
-  @media (max-width: 900px) {
-    .page { padding: 16px 16px 32px; gap: 16px; }
-    .stage {
-      grid-template-columns: 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-    .player { width: min(100%, 360px); }
-    .player video { max-height: none; }
-    .offer { gap: 16px; }
-    h1 { font-size: 32px; }
-    .lead { font-size: 17px; }
-    .join { min-height: 60px; font-size: 16px; }
+  .legal {
+    width: min(960px, 100%);
+    margin: 16px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--tan);
+    text-align: center;
+    font-size: 15px;
+    color: var(--umber);
+  }
+  .legal-links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 24px; }
+  .legal-links a { padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; }
+  .legal-links a:hover { color: var(--ink); }
+
+  @media (min-width: 760px) {
+    .card ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+    .card li:nth-last-child(2) { border-bottom: 0; }
+  }
+
+  @media (max-width: 759px) {
+    .page { padding: 16px 16px 32px; }
+    .stage { width: 100%; gap: 16px; }
+    .player { margin: 0 -16px; border-width: 2px 0; }
   }
 </style>
